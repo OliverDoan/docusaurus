@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sổ tay ghi chú JavaScript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="so-tay.css">
+<style>
+  @page { @bottom-right { content: "Sổ tay JavaScript"; } }
+  :root { --accent: #a77500; --accent-soft: #fff4d1; }
+</style>
+<script>if (location.hash === "#in") document.documentElement.classList.add("bw");</script>
+</head>
+<body>
+
+<!-- ================= BÌA ================= -->
+<section class="cover">
+  <div class="tape"></div>
+  <div class="inner">
+    <div class="kicker">sổ tay ghi chú · bản tóm gọn</div>
+    <h1>Học <span>JavaScript</span><br>từ gốc đến ngọn</h1>
+    <div class="sub">34 bài trong 6 chương, mỗi bài gói lại thành một trang ghi chú: ý chính được <mark>tô dạ quang</mark>, code ví dụ ngắn, những "cú lừa" của JS đóng khung đỏ.</div>
+    <svg class="graph" width="118mm" height="40mm" viewBox="0 0 520 175">
+      <g stroke="#1f2430" stroke-width="3" fill="#fff">
+        <rect x="20" y="20" width="130" height="140" rx="8"/>
+        <rect x="200" y="20" width="130" height="60" rx="8"/>
+        <rect x="200" y="100" width="130" height="60" rx="8"/>
+        <rect class="soft" x="380" y="60" width="120" height="60" rx="30" fill="#fff08a"/>
+      </g>
+      <g fill="#fff" stroke="#1f2430" stroke-width="2">
+        <rect class="acc" x="35" y="110" width="100" height="22" rx="4" fill="#a77500"/>
+        <rect x="35" y="82" width="100" height="22" rx="4"/>
+      </g>
+      <g stroke="#a77500" stroke-width="3" fill="none" class="lbl">
+        <path d="M330 50 C360 50 360 75 380 80" /><path d="M330 130 C360 130 360 105 380 100"/>
+        <path d="M440 120 C440 175 85 185 85 135"/>
+      </g>
+      <g font-family="JetBrains Mono" font-size="14" text-anchor="middle" fill="#1f2430">
+        <text x="85" y="45">Call Stack</text><text x="265" y="55">Microtask</text>
+        <text x="265" y="135">Macrotask</text><text x="440" y="95">Event Loop</text>
+        <text x="85" y="126" fill="#fff">main()</text><text x="85" y="98">log()</text>
+      </g>
+    </svg>
+  </div>
+  <div class="stamp">BIẾN → KIỂU → HÀM<br>→ ASYNC → DOM<br>→ NÂNG CAO</div>
+  <div class="meta">Tóm từ chuỗi bài <b>JavaScript</b> trên site học tập · bản in 12/2026</div>
+</section>
+
+<!-- ================= HƯỚNG DẪN ĐỌC + MỤC LỤC ================= -->
+<section>
+  <div class="section-title"><small>trước khi đọc</small>Cách dùng cuốn sổ này</div>
+  <p>Mỗi bài được viết theo kiểu <b>ghi chú Cornell</b>: cột trái là <span class="hand">câu hỏi gợi nhớ</span>, cột phải là ghi chú. Ôn bài thì <mark>che cột phải lại</mark>, đọc câu hỏi bên trái rồi tự trả lời.</p>
+  <div class="legend">
+    <div><mark><span class="c-only">Vàng</span><span class="bw-only">Nền xám, chữ đậm</span></mark> khái niệm cốt lõi, phải thuộc.</div>
+    <div><mark class="g"><span class="c-only">Xanh lá</span><span class="bw-only">Gạch chân</span></mark> cách viết nên dùng.</div>
+    <div><mark class="p"><span class="c-only">Hồng</span><span class="bw-only">Đậm, gạch chân đôi</span></mark> "cú lừa" của JS, dễ gây bug.</div>
+    <div><mark class="b"><span class="c-only">Xanh dương</span><span class="bw-only">Nghiêng, gạch chấm</span></mark> thuật ngữ, tên API.</div>
+    <div class="key" style="border-style:none;">Hộp <b>Ghi nhớ</b><span class="bw-only"> (khung mảnh)</span>: một câu đúc kết của bài.</div>
+    <div class="warn" style="border-style:none;">Hộp <b>Cẩn thận</b><span class="bw-only"> (khung có lề trái đậm)</span>: lỗi người mới hay mắc.</div>
+  </div>
+  <div class="sticky">Gặp câu hỏi phỏng vấn kiểu "đoạn code này in ra gì?" thì lật Phụ lục B.</div>
+
+  <div class="section-title" style="margin-top:6mm;"><small>lộ trình</small>Mục lục</div>
+  <div class="toc">
+    <div class="ch"><b>Chương 1 · Khởi đầu &amp; biến</b><ol>
+      <li>JavaScript là gì, lịch sử</li><li>Cách chạy JavaScript</li><li>var, let, const</li><li>Hoisting &amp; đặt tên</li><li>Scope</li></ol></div>
+    <div class="ch"><b>Chương 2 · Kiểu dữ liệu</b><ol>
+      <li>Primitive types</li><li>Object &amp; typeof</li><li>Prototype</li><li>Built-in objects</li><li>Type casting</li><li>So sánh bằng</li></ol></div>
+    <div class="ch"><b>Chương 3 · Dữ liệu &amp; điều khiển</b><ol>
+      <li>Map, Set, WeakMap</li><li>Arrays</li><li>Vòng lặp</li><li>Rẽ nhánh</li><li>Xử lý lỗi</li><li>Toán tử</li></ol></div>
+    <div class="ch"><b>Chương 4 · Hàm &amp; this</b><ol>
+      <li>Tham số</li><li>Arrow function &amp; IIFE</li><li>arguments &amp; call stack</li><li>Closure &amp; đệ quy</li><li>this</li><li>call, apply, bind</li><li>Strict mode</li></ol></div>
+    <div class="ch"><b>Chương 5 · Bất đồng bộ &amp; trình duyệt</b><ol>
+      <li>Event loop</li><li>Promise &amp; async/await</li><li>Fetch API</li><li>DOM &amp; events</li></ol></div>
+    <div class="ch"><b>Chương 6 · Nâng cao</b><ol>
+      <li>Classes</li><li>Iterators &amp; generators</li><li>Modules</li><li>Quản lý bộ nhớ</li><li>DevTools</li></ol></div>
+    <div class="ch"><b>Phụ lục</b><ol style="list-style:upper-alpha;">
+      <li>Cheat sheet</li><li>Kết quả bất ngờ của JS</li></ol></div>
+  </div>
+</section>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<div class="chapter">
+  <div class="num">Chương 1</div>
+  <h2>Khởi đầu &amp; biến</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Biết JS chạy ở đâu, chạy bằng gì</li><li>Chọn đúng var, let, const</li><li>Giải thích hoisting, TDZ, scope</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>ECMAScript · ES6 · engine V8</li><li>defer · async · Node.js</li><li>TDZ · block scope · lexical scope</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.1</div><div class="q">JS khác Java?</div><div class="q">ES6 và ES2015?</div><div class="q">4 đặc điểm cốt lõi?</div></div>
+  <div class="body">
+    <h3>JavaScript là gì? Lịch sử</h3>
+    <ul>
+      <li>Ngôn ngữ <mark>thông dịch</mark> (engine biên dịch JIT khi chạy), chạy ở trình duyệt, server (<code>Node.js</code>), mobile, desktop. Cùng HTML (cấu trúc) và CSS (giao diện), JS lo phần <b>hành vi</b> của web.</li>
+      <li>Cần <mark class="b">engine</mark> để chạy: V8 (Chrome, Node), SpiderMonkey (Firefox), JavaScriptCore (Safari).</li>
+      <li><b>4 đặc điểm:</b> <mark>kiểu động, đơn luồng (dùng event loop), hàm là giá trị (first-class), kế thừa qua prototype</mark>.</li>
+      <li>Brendan Eich tạo JS năm 1995 trong 10 ngày. <mark class="b">ECMAScript</mark> là chuẩn, JavaScript là bản cài đặt. ES6 = ES2015, <mark>bước ngoặt lớn nhất</mark> (let/const, arrow, class, Promise, module). Từ đó mỗi năm ra một bản.</li>
+      <li>Node.js (2009) đưa JS ra khỏi trình duyệt, biến JS thành ngôn ngữ fullstack.</li>
+    </ul>
+    <div class="warn"><mark class="p">JavaScript không liên quan gì đến Java</mark>, chỉ trùng tên vì lý do marketing năm 1995.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.2</div><div class="q"><code>defer</code> khác <code>async</code>?</div><div class="q"><code>document</code> có trong Node không?</div></div>
+  <div class="body">
+    <h3>Cách chạy JavaScript</h3>
+    <ul>
+      <li>Trình duyệt: Console (F12), thẻ <code>&lt;script&gt;</code> inline, hoặc <mark class="g">file JS riêng</mark> (nên dùng).</li>
+      <li>Ngoài trình duyệt: <code>node app.js</code> (thêm <code>--watch</code> để tự chạy lại). Runtime khác: Bun, Deno, Cloudflare Workers.</li>
+      <li><mark class="b">REPL</mark> (<code>node</code>, console trình duyệt) để thử nhanh từng dòng.</li>
+    </ul>
+    <table>
+      <tr><th>Thuộc tính</th><th>Tải file</th><th>Chạy khi</th><th>Dùng cho</th></tr>
+      <tr><td><code>defer</code></td><td>Song song với HTML</td><td>HTML parse xong, <mark>đúng thứ tự</mark></td><td><mark class="g">Hầu hết script</mark></td></tr>
+      <tr><td><code>async</code></td><td>Song song với HTML</td><td>Tải xong là chạy, không theo thứ tự</td><td>Analytics, quảng cáo</td></tr>
+    </table>
+    <div class="key">Web API (<code>document</code>, <code>window</code>, <code>localStorage</code>) chỉ có ở trình duyệt. Node API (<code>fs</code>, <code>process</code>) chỉ có ở Node. <code>fetch</code> có ở cả hai (Node 18+).</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.3</div><div class="q">Quy tắc vàng khai báo biến?</div><div class="q">const có làm object bất biến?</div></div>
+  <div class="body">
+    <h3>var, let, const</h3>
+    <div class="sticky" style="transform:rotate(.8deg)">Mặc định <b>const</b> · cần gán lại mới dùng <b>let</b> · không dùng <b>var</b></div>
+    <table>
+      <tr><th></th><th><code>var</code></th><th><code>let</code></th><th><code>const</code></th></tr>
+      <tr><td>Phạm vi</td><td>Function</td><td>Block <code>{ }</code></td><td>Block <code>{ }</code></td></tr>
+      <tr><td>Gán lại</td><td>Được</td><td>Được</td><td>Không</td></tr>
+      <tr><td>Khai báo lại</td><td>Được</td><td>Không</td><td>Không</td></tr>
+      <tr><td>Dùng trước khai báo</td><td><code>undefined</code></td><td colspan="2"><code>ReferenceError</code> (TDZ)</td></tr>
+    </table>
+    <div class="warn"><mark class="p"><code>const</code> không làm object bất biến</mark>: chỉ chặn gán lại biến. <code>const a = []; a.push(1)</code> vẫn chạy. Muốn khoá thì dùng <code>Object.freeze()</code> (chỉ khoá một tầng).</div>
+    <p>Bật ESLint <code>no-var</code> và <code>prefer-const</code> để tự ép quy tắc.</p>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.4</div><div class="q">let có được hoist không?</div><div class="q">TDZ là gì?</div></div>
+  <div class="body">
+    <h3>Hoisting &amp; quy tắc đặt tên</h3>
+    <p><mark>Mọi khai báo đều được hoist</mark> (đưa lên đầu phạm vi), nhưng khác nhau ở cách khởi tạo:</p>
+    <table>
+      <tr><th>Khai báo</th><th>Khi dùng trước dòng khai báo</th></tr>
+      <tr><td><code>var x</code></td><td>Được khởi tạo <code>undefined</code></td></tr>
+      <tr><td><code>let</code> / <code>const</code> / <code>class</code></td><td>Nằm trong <mark class="b">TDZ</mark> (temporal dead zone): ném <code>ReferenceError</code></td></tr>
+      <tr><td><code>function f() {}</code></td><td><mark>Hoist cả thân hàm</mark>: gọi trước vẫn chạy</td></tr>
+      <tr><td><code>const f = () =&gt; {}</code></td><td>Theo luật của <code>const</code>: chưa gọi được</td></tr>
+    </table>
+    <p><b>Đặt tên:</b> <code>camelCase</code> cho biến/hàm, <code>PascalCase</code> cho class, <code>UPPER_SNAKE_CASE</code> cho hằng, boolean bắt đầu bằng <code>is</code>/<code>has</code>/<code>can</code>. Tên không được bắt đầu bằng số.</p>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.5</div><div class="q">Lexical scope nghĩa là gì?</div><div class="q">Vì sao <code>var</code> trong vòng lặp in ra 3,3,3?</div></div>
+  <div class="body">
+    <h3>Scope (phạm vi biến)</h3>
+    <ul>
+      <li>3 loại: <b>global</b>, <b>function</b> (<code>var</code>), <b>block</b> (<code>let</code>/<code>const</code> trong <code>{ }</code>).</li>
+      <li><mark>Lexical scope</mark>: hàm nhìn thấy biến nào là do <mark>nơi hàm được viết</mark>, không phải nơi được gọi. Đây là nền tảng của closure.</li>
+      <li><mark class="b">Scope chain</mark>: tìm biến từ trong ra ngoài đến global. Không thấy thì ném <code>ReferenceError</code>.</li>
+    </ul>
+<pre><span class="c">// in ra 3 3 3</span>
+<span class="y">for</span> (<span class="y">var</span> i = <span class="g">0</span>; i &lt; <span class="g">3</span>; i++) setTimeout(() =&gt; console.log(i));
+<span class="c">// in ra 0 1 2</span>
+<span class="y">for</span> (<span class="y">let</span> i = <span class="g">0</span>; i &lt; <span class="g">3</span>; i++) setTimeout(() =&gt; console.log(i));</pre>
+    <div class="key"><code>let</code> tạo <mark>một biến <code>i</code> mới cho mỗi vòng lặp</mark>, còn <code>var</code> chỉ có một <code>i</code> dùng chung. Đặt biến càng gần nơi dùng càng tốt, tránh biến global.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 1</h4>
+  <ol>
+    <li>Script phụ thuộc DOM và phụ thuộc lẫn nhau nên dùng <code>defer</code> hay <code>async</code>?</li>
+    <li><code>console.log(a); let a = 1;</code> báo gì? Đổi <code>let</code> thành <code>var</code> thì sao?</li>
+    <li>Gọi hàm trước dòng khai báo: function declaration chạy được, arrow function thì không. Vì sao?</li>
+    <li>Giải thích kết quả 3 3 3 của vòng lặp dùng <code>var</code>.</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<div class="chapter">
+  <div class="num">Chương 2</div>
+  <h2>Kiểu dữ liệu</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Phân biệt primitive và object (giá trị / tham chiếu)</li><li>Hiểu prototype chain</li><li>Không bị ép kiểu "lừa"</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>7 primitive · falsy · IEEE-754</li><li>typeof · structuredClone · Object.hasOwn</li><li>coercion · <code>===</code> · Object.is</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.1</div><div class="q">7 kiểu primitive?</div><div class="q">8 giá trị falsy?</div><div class="q">Vì sao 0.1 + 0.2 ≠ 0.3?</div></div>
+  <div class="body">
+    <h3>Primitive types</h3>
+    <p><mark>7 kiểu: string, number, boolean, null, undefined, symbol, bigint</mark>. Tất cả bất biến và so sánh theo giá trị.</p>
+    <ul>
+      <li><code>number</code> theo chuẩn <mark class="b">IEEE-754</mark> nên <mark class="p"><code>0.1 + 0.2 !== 0.3</code></mark>. Tính tiền thì dùng số nguyên (đơn vị nhỏ nhất) hoặc <code>bigint</code>.</li>
+      <li><code>bigint</code> (hậu tố <code>n</code>) cho số vượt <code>Number.MAX_SAFE_INTEGER</code>, không cộng trực tiếp với <code>number</code>.</li>
+      <li><code>symbol</code> tạo key duy nhất, ví dụ <code>Symbol.iterator</code>.</li>
+      <li><code>undefined</code> = "chưa gán", <code>null</code> = "cố ý để trống".</li>
+    </ul>
+    <div class="key"><b>8 giá trị falsy:</b> <mark><code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code></mark>. Mọi thứ khác đều truthy, kể cả <code>"0"</code>, <code>"false"</code>, <code>[]</code>, <code>{}</code>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.2</div><div class="q">Copy object thế nào cho đúng?</div><div class="q">Kiểm tra mảng bằng gì?</div></div>
+  <div class="body">
+    <h3>Object &amp; typeof</h3>
+    <p>Object là <mark>kiểu tham chiếu</mark>: gán sang biến khác chỉ copy địa chỉ, sửa bên này thì bên kia cũng đổi.</p>
+<pre><span class="y">const</span> b = { ...a };              <span class="c">// copy nông (shallow)</span>
+<span class="y">const</span> c = structuredClone(a);    <span class="c">// copy sâu (deep)</span>
+user?.address?.city             <span class="c">// truy cập an toàn</span>
+{ [key]: value }                <span class="c">// computed property</span></pre>
+    <div class="warn"><mark class="p"><code>typeof null === "object"</code></mark> (lỗi lịch sử) và <code>typeof [] === "object"</code>. Kiểm tra mảng bằng <code>Array.isArray()</code>.</div>
+    <div class="key"><code>"k" in obj</code> tính cả property kế thừa từ prototype. <mark class="g"><code>Object.hasOwn(obj, "k")</code></mark> chỉ xét property của chính object, an toàn hơn <code>hasOwnProperty</code>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.3</div><div class="q">Prototype chain kết thúc ở đâu?</div><div class="q"><code>__proto__</code> khác <code>prototype</code>?</div></div>
+  <div class="body">
+    <h3>Prototype &amp; kế thừa</h3>
+    <p><span class="hand">dog → Dog.prototype → Animal.prototype → Object.prototype → null</span></p>
+    <ul>
+      <li>Mỗi object có liên kết <code>[[Prototype]]</code> tới object cha, tạo thành <mark>prototype chain kết thúc ở <code>null</code></mark>. Không thấy property thì JS tìm ngược lên chuỗi này.</li>
+      <li>Gắn method vào <code>Constructor.prototype</code> để <mark>mọi instance dùng chung một bản</mark>, tiết kiệm bộ nhớ.</li>
+      <li><mark><code>class</code> chỉ là cú pháp bọc ngoài prototype</mark>, không phải cơ chế mới.</li>
+      <li><code>__proto__</code> có ở mọi object (nên dùng <code>Object.getPrototypeOf</code>). <code>prototype</code> chỉ có ở function dùng làm constructor.</li>
+      <li><code>Object.create(proto)</code> tạo object với prototype tuỳ chọn. <code>Object.create(null)</code> tạo dictionary không kế thừa gì.</li>
+    </ul>
+    <div class="warn"><mark class="p">Đừng sửa <code>Object.prototype</code></mark>: gây lỗ hổng prototype pollution khi merge dữ liệu người dùng chưa làm sạch.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.4</div><div class="q">JSON.stringify bỏ mất gì?</div><div class="q">Random cho bảo mật dùng gì?</div></div>
+  <div class="body">
+    <h3>Built-in objects</h3>
+    <table>
+      <tr><th>Object</th><th>Dùng để</th><th>Lưu ý</th></tr>
+      <tr><td><code>JSON</code></td><td><code>stringify</code> / <code>parse</code></td><td><mark class="p">Bỏ qua function, undefined, symbol</mark>. Lỗi với bigint. Date thành chuỗi ISO</td></tr>
+      <tr><td><code>Math</code></td><td>Làm tròn, max/min, random</td><td><code>Math.random()</code> không dùng cho bảo mật, hãy dùng <code>crypto</code></td></tr>
+      <tr><td><code>Date</code></td><td>Ngày giờ</td><td><code>getMonth()</code> trả 0–11, object bị sửa tại chỗ. Nên dùng date-fns, Day.js hoặc Temporal</td></tr>
+      <tr><td><code>RegExp</code></td><td>Khớp mẫu</td><td>Flag <code>g i m s u y</code>, named group <code>(?&lt;year&gt;\d{4})</code></td></tr>
+      <tr><td><code>Intl</code></td><td>Định dạng số, tiền, ngày theo ngôn ngữ</td><td><code>new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" })</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.5</div><div class="q">Conversion khác coercion?</div><div class="q">Vì sao <code>"5" + 1</code> khác <code>"5" - 1</code>?</div></div>
+  <div class="body">
+    <h3>Type casting (ép kiểu)</h3>
+    <ul>
+      <li><b>Conversion</b>: bạn chủ động ép, như <code>Number("42")</code>. <b>Coercion</b>: JS tự ép ngầm, như <code>"42" * 1</code>.</li>
+      <li><mark>Toán tử <code>+</code> là ngoại lệ</mark>: chỉ cần một bên là string thì nối chuỗi. Các toán tử <code>- * / % **</code> luôn ép về số.</li>
+    </ul>
+<pre><span class="g">"5"</span> + <span class="g">1</span>      <span class="c">// "51"</span>          Number(<span class="g">""</span>)      <span class="c">// 0</span>
+<span class="g">"5"</span> - <span class="g">1</span>      <span class="c">// 4</span>             Number(<span class="g">"12px"</span>)  <span class="c">// NaN</span>
+<span class="g">"5"</span> * <span class="g">"2"</span>    <span class="c">// 10</span>            parseInt(<span class="g">"12px"</span>) <span class="c">// 12</span>
+<span class="g">true</span> + <span class="g">1</span>     <span class="c">// 2</span>             Boolean(<span class="g">"0"</span>)    <span class="c">// true</span></pre>
+    <div class="key"><mark class="g">Ép kiểu tường minh</mark> bằng <code>Number()</code>, <code>String()</code>, <code>Boolean()</code>, rồi so sánh bằng <code>===</code>, để JS không phải "đoán" giúp bạn.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.6</div><div class="q">Khi nào được dùng <code>==</code>?</div><div class="q"><code>NaN === NaN</code>?</div></div>
+  <div class="body">
+    <h3>So sánh bằng</h3>
+    <table>
+      <tr><th>Cách so sánh</th><th>Ép kiểu?</th><th><code>NaN</code> với <code>NaN</code></th><th><code>+0</code> với <code>-0</code></th></tr>
+      <tr><td><code>==</code></td><td><mark class="p">Có</mark></td><td>false</td><td>true</td></tr>
+      <tr><td><mark class="g"><code>===</code></mark></td><td>Không</td><td>false</td><td>true</td></tr>
+      <tr><td><code>Object.is</code></td><td>Không</td><td><mark>true</mark></td><td><mark>false</mark></td></tr>
+      <tr><td>SameValueZero (<code>includes</code>, Map, Set)</td><td>Không</td><td>true</td><td>true</td></tr>
+    </table>
+    <ul>
+      <li><mark class="g">Luôn dùng <code>===</code> / <code>!==</code></mark>. Bật ESLint <code>eqeqeq</code>.</li>
+      <li>Ngoại lệ chấp nhận được: <code>x == null</code> để bắt cùng lúc <code>null</code> và <code>undefined</code>.</li>
+      <li>So sánh nội dung hai object: không có sẵn, phải dùng <code>isDeepStrictEqual</code> (Node) hoặc thư viện.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 2</h4>
+  <ol>
+    <li>Kể 8 giá trị falsy. <code>[]</code> và <code>"0"</code> truthy hay falsy?</li>
+    <li><code>const b = a</code> rồi sửa <code>b.name</code>: <code>a.name</code> có đổi không? Muốn tách hẳn thì làm sao?</li>
+    <li>Method khai báo trong <code>class</code> thực ra nằm ở đâu?</li>
+    <li>Kết quả: <code>"3" + 4 + 5</code> và <code>3 + 4 + "5"</code>?</li>
+    <li>Kiểm tra một giá trị có phải <code>NaN</code> bằng cách nào cho chắc?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<div class="chapter">
+  <div class="num">Chương 3</div>
+  <h2>Dữ liệu &amp; điều khiển</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Chọn Map/Set/Object/Array đúng chỗ</li><li>Biết method nào sửa mảng gốc</li><li>Rẽ nhánh, lặp, xử lý lỗi gọn gàng</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>Map · Set · WeakMap</li><li>map/filter/reduce · toSorted</li><li>for...of · <code>??</code> · <code>?.</code> · try/catch</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.1</div><div class="q">Khi nào dùng Map thay Object?</div><div class="q">Loại trùng một dòng?</div></div>
+  <div class="body">
+    <h3>Map, Set, WeakMap, WeakSet</h3>
+    <ul>
+      <li><mark class="b">Map</mark>: key–value với <mark>key thuộc kiểu bất kỳ</mark> (không bị ép thành chuỗi như object), giữ thứ tự chèn, có <code>.size</code>, duyệt thẳng bằng <code>for...of</code>.</li>
+      <li><mark class="b">Set</mark>: tập giá trị duy nhất. Loại trùng: <code>[...new Set(arr)]</code>. Set so sánh object theo tham chiếu, không theo nội dung.</li>
+      <li><mark class="b">WeakMap/WeakSet</mark>: key phải là object, không duyệt được, không có <code>size</code>. Object key không còn ai dùng thì GC tự dọn.</li>
+    </ul>
+    <table>
+      <tr><th>Dùng <code>Map</code> khi</th><th>Dùng <code>Object</code> khi</th></tr>
+      <tr><td>Key động, key không phải string, thêm xoá nhiều</td><td>Cấu trúc cố định, cần JSON</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.2</div><div class="q">Method nào sửa mảng gốc?</div><div class="q"><code>toSorted</code> để làm gì?</div></div>
+  <div class="body">
+    <h3>Arrays</h3>
+    <table>
+      <tr><th><mark class="p">Sửa mảng gốc</mark></th><th><mark class="g">Trả về mảng mới</mark></th></tr>
+      <tr><td><code>push pop shift unshift</code></td><td><code>map filter slice concat flat</code></td></tr>
+      <tr><td><code>sort reverse splice fill</code></td><td><code>toSorted toReversed toSpliced with</code> (ES2023)</td></tr>
+    </table>
+<pre>orders.filter((o) =&gt; o.paid)
+      .map((o) =&gt; o.total)
+      .reduce((s, x) =&gt; s + x, <span class="g">0</span>);
+users.find((u) =&gt; u.id === id);
+users.some(isAdmin);   users.every(isActive);
+[<span class="g">10</span>, <span class="g">9</span>, <span class="g">1</span>].sort();                 <span class="c">// [1, 10, 9]  sắp theo chuỗi!</span>
+[<span class="g">10</span>, <span class="g">9</span>, <span class="g">1</span>].toSorted((a, b) =&gt; a - b); <span class="c">// [1, 9, 10]</span></pre>
+    <div class="key"><mark class="g">Ưu tiên method bậc cao</mark> (<code>map</code>, <code>filter</code>, <code>reduce</code>, <code>find</code>): rõ ý, không sai chỉ số. Nhóm <code>to*</code> hợp với state của React vì không sửa mảng gốc.</div>
+    <div class="warn"><mark class="p"><code>sort()</code> không truyền hàm so sánh sẽ sắp theo chuỗi</mark>. Tránh mảng có lỗ (sparse), V8 sẽ chuyển sang chế độ chậm.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.3</div><div class="q">for...of khác for...in?</div><div class="q">Vì sao forEach không break được?</div></div>
+  <div class="body">
+    <h3>Vòng lặp</h3>
+    <table>
+      <tr><th>Vòng lặp</th><th>Duyệt</th><th>Dùng khi</th></tr>
+      <tr><td><mark class="g"><code>for...of</code></mark></td><td><mark>Giá trị</mark> của iterable</td><td>Array, String, Map, Set, NodeList</td></tr>
+      <tr><td><code>for...in</code></td><td><mark>Key</mark> của object</td><td>Chỉ cho object. <mark class="p">Không dùng cho mảng</mark></td></tr>
+      <tr><td><code>for (let i…)</code></td><td>Theo chỉ số</td><td>Cần index số</td></tr>
+      <tr><td><code>while</code> / <code>do…while</code></td><td>Theo điều kiện</td><td><code>do…while</code> chạy ít nhất 1 lần</td></tr>
+      <tr><td><code>forEach</code></td><td>Giá trị + index</td><td>Không dừng sớm, không cần await</td></tr>
+    </table>
+    <div class="warn"><mark class="p"><code>forEach</code> không <code>break</code>/<code>continue</code> được và không chờ <code>await</code></mark>. Cần dừng sớm hoặc chạy async lần lượt thì dùng <code>for...of</code>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.4</div><div class="q"><code>||</code> khác <code>??</code>?</div><div class="q">Quên <code>break</code> trong switch?</div></div>
+  <div class="body">
+    <h3>Rẽ nhánh</h3>
+    <ul>
+      <li><code>if/else</code> cho logic tuần tự. <code>switch</code> cho nhiều nhánh theo <b>một</b> giá trị (so sánh bằng <code>===</code>). Ternary <code>? :</code> cho gán nhanh một dòng.</li>
+      <li><mark class="g">Early return (guard clause)</mark> dễ đọc hơn <code>if</code> lồng nhiều tầng.</li>
+    </ul>
+<pre>count || <span class="g">10</span>     <span class="c">// count = 0 → 10   (|| bỏ qua mọi giá trị falsy)</span>
+count ?? <span class="g">10</span>     <span class="c">// count = 0 → 0    (?? chỉ thay khi null/undefined)</span>
+isAdmin &amp;&amp; showPanel();          user?.profile?.name</pre>
+    <div class="warn">Quên <code>break</code> trong <code>switch</code> thì <mark class="p">chạy luôn xuống case dưới</mark> (fall-through). Case có khai báo biến thì bọc trong <code>{ }</code>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.5</div><div class="q">Có nên throw một chuỗi?</div><div class="q">Khi nào được catch?</div></div>
+  <div class="body">
+    <h3>Xử lý lỗi</h3>
+<pre><span class="y">try</span> {
+  <span class="y">const</span> data = <span class="y">await</span> loadConfig();
+} <span class="y">catch</span> (err) {
+  <span class="c">// biết cách xử lý thì xử lý</span>
+  <span class="y">if</span> (err <span class="y">instanceof</span> NotFoundError) <span class="y">return</span> DEFAULTS;
+  <span class="c">// không thì ném tiếp, kèm lỗi gốc</span>
+  <span class="y">throw new</span> Error(<span class="g">"Không đọc được config"</span>, { cause: err });
+} <span class="y">finally</span> {
+  closeFile();                                        <span class="c">// luôn chạy</span>
+}</pre>
+    <ul>
+      <li><mark class="g">Luôn <code>throw new Error(...)</code></mark>, không ném chuỗi hay số, để giữ <code>message</code> và <code>stack</code>.</li>
+      <li><mark>Chỉ catch khi biết cách xử lý</mark>. Không thì ném tiếp lên nơi xử lý được. Gắn lỗi gốc bằng <code>{ cause }</code>.</li>
+      <li>Tự tạo lớp lỗi (kế thừa <code>Error</code>) để phân loại bằng <code>instanceof</code>.</li>
+      <li>Promise dùng <code>.catch()</code>, async/await dùng <code>try/catch</code>. <mark class="p">Promise bị reject mà không ai bắt có thể làm sập Node</mark> (từ v15).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.6</div><div class="q">Spread khác rest?</div><div class="q">Default có áp cho null không?</div></div>
+  <div class="body">
+    <h3>Toán tử</h3>
+    <table>
+      <tr><th>Toán tử</th><th>Ví dụ</th><th>Ý nghĩa</th></tr>
+      <tr><td>Spread <code>...</code></td><td><code>{ ...a, ...b }</code>, <code>[...xs, y]</code></td><td>Sao chép, gộp</td></tr>
+      <tr><td>Rest <code>...</code></td><td><code>const { id, ...rest } = obj</code></td><td>Gom phần còn lại</td></tr>
+      <tr><td>Optional chaining</td><td><code>a?.b?.c</code>, <code>fn?.()</code></td><td>Trả <code>undefined</code> thay vì lỗi</td></tr>
+      <tr><td>Nullish</td><td><code>x ?? def</code></td><td>Giữ đúng <code>0</code> và <code>""</code></td></tr>
+      <tr><td>Gán có điều kiện</td><td><code>a ??= 1</code>, <code>a ||= 1</code>, <code>a &amp;&amp;= 1</code></td><td>Gán khi thoả điều kiện</td></tr>
+      <tr><td>Template literal</td><td><code>`Xin chào ${name}`</code></td><td>Chèn biến, viết nhiều dòng</td></tr>
+    </table>
+    <div class="warn">Giá trị mặc định khi destructure <mark class="p">chỉ áp khi giá trị là <code>undefined</code>, không áp cho <code>null</code></mark>. Destructure từ <code>null</code>/<code>undefined</code> ném <code>TypeError</code>.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 3</h4>
+  <ol>
+    <li>Cần đếm số lần xuất hiện của từng object (dùng object làm key): Map hay Object?</li>
+    <li>Sắp xếp mảng số mà không sửa mảng gốc: viết thế nào?</li>
+    <li>Duyệt mảng mà cần <code>await</code> từng phần tử lần lượt: dùng vòng lặp nào?</li>
+    <li><code>const port = config.port || 3000</code> sai khi nào? Sửa ra sao?</li>
+    <li>Viết <code>catch</code> rỗng <code>catch {}</code> có vấn đề gì?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<div class="chapter">
+  <div class="num">Chương 4</div>
+  <h2>Hàm &amp; this</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Viết tham số rõ ràng: default, rest, destructuring</li><li>Hiểu closure và call stack</li><li>Đoán đúng <code>this</code> trong mọi cách gọi</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>rest · arrow · IIFE · arguments</li><li>closure · đệ quy · stack overflow</li><li>this · call · apply · bind · strict</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.1</div><div class="q">Default param áp khi nào?</div><div class="q">Hàm nhiều tham số nên viết sao?</div></div>
+  <div class="body">
+    <h3>Tham số của hàm</h3>
+<pre><span class="y">function</span> greet(name = <span class="g">"bạn"</span>) {}   <span class="c">// áp khi là undefined</span>
+<span class="y">function</span> sum(...nums) { <span class="y">return</span> nums.reduce((s, n) =&gt; s + n, <span class="g">0</span>); }
+<span class="y">function</span> createUser({ name, age = <span class="g">18</span>, isAdmin = <span class="g">false</span> } = {}) {}</pre>
+    <ul>
+      <li>Default parameter <mark>chỉ áp khi đối số là <code>undefined</code></mark>. Truyền <code>null</code>, <code>0</code>, <code>""</code> thì giữ nguyên.</li>
+      <li><mark class="b">Rest parameter</mark> gom đối số thành <mark>mảng thật</mark> (dùng được <code>map</code>, <code>filter</code>), phải đặt cuối.</li>
+      <li>Hàm từ 3 tham số trở lên, hoặc có tham số boolean: <mark class="g">nhận một object rồi destructure</mark> (JS không có named arguments). Thêm <code>= {}</code> để gọi không truyền gì vẫn chạy.</li>
+      <li><code>fn.length</code> đếm số tham số không có default và không phải rest.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.2</div><div class="q">Khi nào KHÔNG dùng arrow function?</div><div class="q">Trả về object từ arrow?</div></div>
+  <div class="body">
+    <h3>Arrow function &amp; IIFE</h3>
+    <ul>
+      <li>Arrow function <mark>không có <code>this</code> riêng</mark>, lấy <code>this</code> từ nơi được viết. Vì vậy rất hợp làm callback (<code>setTimeout</code>, <code>.then</code>, <code>.map</code>), không cần <code>bind</code> hay <code>const self = this</code>.</li>
+      <li>Cú pháp: một tham số có thể bỏ <code>()</code>. <mark class="p">Trả về object phải bọc ngoặc</mark>: <code>name =&gt; ({ name })</code>.</li>
+    </ul>
+    <div class="warn"><mark class="p">Không dùng arrow cho</mark>: method của object, constructor (không gọi được với <code>new</code>), method gắn vào prototype, event handler cần <code>this</code> là element. Arrow cũng không có <code>arguments</code>.</div>
+    <p><b>IIFE</b> <code>(() =&gt; { … })()</code> từng dùng để tạo phạm vi riêng. Nay đã có <code>let</code>/<code>const</code> và module nên hầu như không cần, trừ khi muốn khởi tạo một hằng phức tạp trong một biểu thức.</p>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.3</div><div class="q"><code>arguments</code> có phải mảng?</div><div class="q">Đọc stack trace thế nào?</div></div>
+  <div class="body">
+    <h3>arguments &amp; call stack</h3>
+    <ul>
+      <li><code>arguments</code> <mark class="p">giống mảng nhưng không phải mảng</mark>: không có <code>map</code>/<code>filter</code>, không tồn tại trong arrow function. <mark class="g">Dùng rest parameter thay thế.</mark></li>
+      <li><mark class="b">Call stack</mark>: mỗi lời gọi hàm đẩy vào một frame, return thì lấy ra (vào sau ra trước). Stack trace đọc từ trên xuống để biết hàm nào gọi hàm nào.</li>
+      <li><code>RangeError: Maximum call stack size exceeded</code>: đệ quy thiếu điều kiện dừng hoặc dữ liệu lồng quá sâu. Đa số engine không tối ưu đệ quy đuôi, nên khi cần thì viết bằng vòng lặp.</li>
+      <li>JS chỉ có một call stack: code đồng bộ chạy lâu sẽ <mark>đứng giao diện</mark>. Chia nhỏ việc, dùng async hoặc Web Worker.</li>
+    </ul>
+    <div class="key">Dùng <code>Number.isNaN</code> / <code>Number.isFinite</code> thay cho <code>isNaN</code> / <code>isFinite</code>: bản <code>Number.*</code> không tự ép kiểu (<code>isNaN("abc")</code> là true, <code>Number.isNaN("abc")</code> là false).</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.4</div><div class="q">Closure là gì, dùng làm gì?</div><div class="q">Stale closure trong React?</div></div>
+  <div class="body">
+    <h3>Closure &amp; đệ quy</h3>
+<pre><span class="y">function</span> createCounter() {
+  <span class="y">let</span> count = <span class="g">0</span>;   <span class="c">// bên ngoài không chạm được</span>
+  <span class="y">return</span> { inc: () =&gt; ++count, get: () =&gt; count };
+}
+<span class="y">const</span> c = createCounter(); c.inc(); c.get();   <span class="c">// 1</span></pre>
+    <ul>
+      <li><mark>Closure</mark>: hàm con <mark>vẫn nhớ và dùng được biến của hàm cha sau khi hàm cha đã chạy xong</mark>.</li>
+      <li>Ứng dụng: state riêng tư, memoization (cache), currying, event handler nhớ ngữ cảnh, và chính React hooks.</li>
+      <li>Đệ quy cần <mark>điều kiện dừng</mark> (base case) và lời gọi lại với đầu vào nhỏ hơn.</li>
+    </ul>
+    <div class="warn">Bẫy: closure giữ biến lớn gây <mark class="p">rò rỉ bộ nhớ</mark> (gán <code>null</code> khi xong). <mark class="p">Stale closure</mark> trong React: <code>useEffect</code> với deps <code>[]</code> giữ state cũ, sửa bằng updater <code>setCount(c =&gt; c + 1)</code>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.5</div><div class="q"><code>this</code> được quyết định lúc nào?</div><div class="q">Tách method ra thì <code>this</code> ra sao?</div></div>
+  <div class="body">
+    <h3>this</h3>
+    <p><mark><code>this</code> được quyết định lúc GỌI hàm, không phải lúc viết</mark> (trừ arrow function).</p>
+    <table>
+      <tr><th>Cách gọi</th><th><code>this</code> là</th></tr>
+      <tr><td><code>obj.method()</code></td><td><code>obj</code></td></tr>
+      <tr><td><code>fn()</code> gọi trơn</td><td><code>undefined</code> (strict) · <code>globalThis</code> (sloppy)</td></tr>
+      <tr><td><code>new Fn()</code></td><td>Object mới được tạo</td></tr>
+      <tr><td><code>fn.call(x)</code> / <code>apply</code> / <code>bind</code></td><td><code>x</code></td></tr>
+      <tr><td>Arrow function</td><td><code>this</code> của phạm vi bên ngoài</td></tr>
+      <tr><td>Event handler (function thường)</td><td>Element gắn listener</td></tr>
+    </table>
+    <div class="warn"><code>const g = obj.method; g()</code> thì <mark class="p"><code>this</code> không còn là <code>obj</code></mark>. Truyền method làm callback cũng bị như vậy. Trong handler, dùng <code>e.currentTarget</code> để lấy đúng element.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.6</div><div class="q">call khác apply?</div><div class="q">bind trả về gì?</div></div>
+  <div class="body">
+    <h3>call, apply, bind</h3>
+    <table>
+      <tr><th>Method</th><th>Gọi ngay?</th><th>Truyền đối số</th></tr>
+      <tr><td><code>fn.call(ctx, a, b)</code></td><td>Có</td><td>Từng cái</td></tr>
+      <tr><td><code>fn.apply(ctx, [a, b])</code></td><td>Có</td><td>Một mảng</td></tr>
+      <tr><td><code>fn.bind(ctx, a)</code></td><td><mark>Không, trả về hàm mới</mark></td><td>Gắn sẵn trước (partial)</td></tr>
+    </table>
+    <ul>
+      <li>Cả ba để <mark>tự chỉ định <code>this</code></mark>, giải quyết chuyện mất <code>this</code> khi tách method.</li>
+      <li><b>Mượn hàm</b>: <code>Object.prototype.toString.call(x)</code> để kiểm tra kiểu chính xác.</li>
+      <li><mark class="p">Không có tác dụng với arrow function</mark>: <code>this</code> của arrow đã cố định.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.7</div><div class="q">Code nào tự động strict?</div></div>
+  <div class="body">
+    <h3>Strict mode</h3>
+    <p>Strict mode biến các lỗi vốn bị bỏ qua lặng lẽ thành <mark>lỗi rõ ràng ngay khi chạy</mark>. Bật bằng <code>"use strict"</code> ở đầu file hoặc đầu hàm.</p>
+    <ul>
+      <li>Cấm dùng biến chưa khai báo (không còn vô tình tạo biến global).</li>
+      <li><code>this</code> khi gọi hàm trơn là <code>undefined</code> thay vì <code>window</code>.</li>
+      <li>Gán vào property chỉ đọc sẽ báo lỗi. Cấm tham số trùng tên, cấm <code>with</code>.</li>
+    </ul>
+    <div class="key"><mark>ES Module, thân <code>class</code> và <code>&lt;script type="module"&gt;</code> luôn tự động strict</mark>. Code hiện đại gần như không cần viết <code>"use strict"</code>.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 4</h4>
+  <ol>
+    <li><code>greet(null)</code> với <code>greet(name = "bạn")</code> in ra gì?</li>
+    <li>Viết hàm <code>once(fn)</code> chỉ cho <code>fn</code> chạy một lần, dùng closure.</li>
+    <li><code>setTimeout(obj.method, 0)</code>: <code>this</code> bên trong là gì? Sửa thế nào?</li>
+    <li>Vì sao không dùng arrow function làm method của object literal?</li>
+    <li><code>bind</code> khác <code>call</code> ở điểm nào?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<div class="chapter">
+  <div class="num">Chương 5</div>
+  <h2>Bất đồng bộ &amp; trình duyệt</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Đoán đúng thứ tự chạy của code async</li><li>Dùng Promise và async/await không sai</li><li>Gọi API, thao tác DOM an toàn</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>event loop · microtask · macrotask</li><li>Promise.all · allSettled · race · any</li><li>fetch · res.ok · AbortController · delegation</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.1</div><div class="q">Microtask hay macrotask chạy trước?</div><div class="q"><code>setTimeout(fn, 0)</code> có chạy ngay?</div></div>
+  <div class="body">
+    <h3>Event loop</h3>
+    <div class="flow">
+      <div class="area"><b>Call stack</b><i>chạy code đồng bộ</i></div>
+      <div class="arr">rỗng →</div>
+      <div class="area"><b>Microtask</b><i>Promise.then, queueMicrotask: chạy HẾT</i></div>
+      <div class="arr">→</div>
+      <div class="area"><b>Macrotask</b><i>setTimeout, sự kiện: lấy MỘT cái</i></div>
+    </div>
+<pre>console.log(<span class="g">"1"</span>);
+setTimeout(() =&gt; console.log(<span class="g">"4"</span>), <span class="g">0</span>);
+Promise.resolve().then(() =&gt; console.log(<span class="g">"3"</span>));
+console.log(<span class="g">"2"</span>);                    <span class="c">// in ra: 1 2 3 4</span></pre>
+    <ul>
+      <li>JS đơn luồng nhưng không bị treo: việc phải chờ (timer, mạng, I/O) được đẩy ra ngoài, chỉ đăng ký callback.</li>
+      <li><mark>Microtask luôn chạy trước macrotask kế tiếp.</mark> <code>setTimeout(fn, 0)</code> phải đợi call stack rỗng và hết microtask (trình duyệt còn ép tối thiểu ~4ms khi lồng nhiều cấp).</li>
+      <li><code>setInterval</code> bị trôi giờ: tính theo <code>Date.now()</code>. Animation dùng <code>requestAnimationFrame</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.2</div><div class="q">3 trạng thái của Promise?</div><div class="q">4 hàm gộp Promise?</div><div class="q">await trong vòng lặp?</div></div>
+  <div class="body">
+    <h3>Promise &amp; async/await</h3>
+    <p><span class="hand">callback (lồng nhau) → Promise (chuỗi .then) → async/await (đọc như code đồng bộ)</span></p>
+    <ul>
+      <li>Promise: <mark>pending → fulfilled hoặc rejected, và chỉ chốt một lần</mark>. <code>.finally()</code> chạy ở cả hai nhánh.</li>
+      <li><mark><code>async function</code> luôn trả về Promise</mark>, phải <code>await</code> mới lấy được giá trị.</li>
+    </ul>
+    <table>
+      <tr><th>Hàm</th><th>Xong khi</th><th>Dùng cho</th></tr>
+      <tr><td><code>Promise.all</code></td><td>Tất cả thành công. <mark class="p">Một cái lỗi là reject ngay</mark></td><td>Cần đủ mọi kết quả</td></tr>
+      <tr><td><code>Promise.allSettled</code></td><td>Tất cả xong, không bao giờ reject</td><td>Lấy báo cáo từng cái</td></tr>
+      <tr><td><code>Promise.race</code></td><td>Cái đầu tiên xong (dù lỗi hay không)</td><td>Timeout</td></tr>
+      <tr><td><code>Promise.any</code></td><td>Cái đầu tiên thành công</td><td>Lấy nguồn nhanh nhất</td></tr>
+    </table>
+<pre><span class="y">for</span> (<span class="y">const</span> id <span class="y">of</span> ids) <span class="y">await</span> load(id);           <span class="c">// lần lượt: chậm</span>
+<span class="y">await</span> Promise.all(ids.map((id) =&gt; load(id)));  <span class="c">// song song: nhanh</span></pre>
+    <div class="warn">Chỉ chạy lần lượt khi bước sau cần kết quả bước trước. <mark class="p">Đừng nuốt lỗi bằng <code>catch {}</code> rỗng.</mark></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.3</div><div class="q">fetch có reject khi server trả 404?</div><div class="q">Huỷ request thế nào?</div></div>
+  <div class="body">
+    <h3>Fetch API</h3>
+<pre><span class="y">const</span> res = <span class="y">await</span> fetch(<span class="g">"/api/users"</span>, {
+  signal: AbortSignal.timeout(<span class="g">5000</span>),
+});
+<span class="c">// BẮT BUỘC tự kiểm tra</span>
+<span class="y">if</span> (!res.ok) <span class="y">throw new</span> Error(<span class="g">`HTTP ${res.status}`</span>);
+<span class="y">const</span> users = <span class="y">await</span> res.json();</pre>
+    <div class="warn"><mark class="p"><code>fetch</code> không reject khi gặp lỗi HTTP 4xx/5xx</mark>, chỉ reject khi lỗi mạng. Luôn kiểm tra <code>res.ok</code>.</div>
+    <ul>
+      <li>Body chỉ đọc được <mark>một lần</mark>: <code>res.json()</code>, <code>res.text()</code>, <code>res.blob()</code>.</li>
+      <li>Huỷ request: <mark class="b">AbortController</mark>, <code>AbortSignal.timeout(ms)</code>, <code>AbortSignal.any([...])</code>.</li>
+      <li><code>fetch</code> đã thay <code>XMLHttpRequest</code>. XHR chỉ còn cần khi muốn theo dõi tiến độ upload.</li>
+      <li>Project lớn: gom vào một hàm <code>api()</code> chung để xử lý token, lỗi, thử lại.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.4</div><div class="q">innerHTML nguy hiểm vì sao?</div><div class="q">3 pha của event?</div><div class="q">Event delegation?</div></div>
+  <div class="body">
+    <h3>DOM &amp; events</h3>
+    <ul>
+      <li>DOM là <mark>cây object</mark> do trình duyệt dựng từ HTML để JS đọc và sửa.</li>
+      <li>Chọn phần tử bằng <mark class="g"><code>querySelector</code> / <code>querySelectorAll</code></mark> (cú pháp CSS selector).</li>
+      <li><mark class="g"><code>textContent</code> an toàn</mark>, <mark class="p"><code>innerHTML</code> với dữ liệu người dùng gây XSS</mark>. Bắt buộc dùng thì làm sạch bằng DOMPurify trước.</li>
+      <li><code>addEventListener(type, fn, { once, passive, signal })</code>. Gỡ nhiều listener cùng lúc bằng <code>AbortController</code>.</li>
+      <li>Event đi qua 3 pha: <mark>capture → target → bubble</mark>. <code>stopPropagation()</code> chặn lan, <code>preventDefault()</code> chặn hành vi mặc định.</li>
+    </ul>
+<pre><span class="c">// một listener cho mọi &lt;li&gt;</span>
+list.addEventListener(<span class="g">"click"</span>, (e) =&gt; {
+  <span class="y">const</span> item = e.target.closest(<span class="g">"li"</span>);
+  <span class="y">if</span> (item) select(item.dataset.id);
+});</pre>
+    <div class="key"><mark>Event delegation</mark>: gắn một listener ở phần tử cha để xử lý cho mọi con, tốn ít bộ nhớ và tự áp dụng cho phần tử thêm sau. React cũng dùng cơ chế này bên dưới.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 5</h4>
+  <ol>
+    <li>Thứ tự in ra: <code>setTimeout(A)</code>, <code>Promise.resolve().then(B)</code>, <code>console.log(C)</code>?</li>
+    <li>Tải 10 file độc lập: dùng <code>for</code> + <code>await</code> hay <code>Promise.all</code>? Muốn biết file nào lỗi mà không dừng cả lô?</li>
+    <li>Viết hàm <code>getJSON(url)</code> ném lỗi khi server trả 500.</li>
+    <li>Hiện bình luận của người dùng lên trang: dùng <code>innerHTML</code> hay <code>textContent</code>?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 6 ================= -->
+<div class="chapter">
+  <div class="num">Chương 6</div>
+  <h2>Nâng cao</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Viết class với field riêng tư, kế thừa</li><li>Tự làm iterable, dùng generator</li><li>Tổ chức module, tránh rò rỉ bộ nhớ, debug bằng DevTools</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>class · extends · super · #private</li><li>Symbol.iterator · function* · yield</li><li>ESM · CommonJS · GC · heap snapshot</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.1</div><div class="q">Quên gọi <code>super()</code> thì sao?</div><div class="q"><code>#field</code> khác <code>_field</code>?</div></div>
+  <div class="body">
+    <h3>Classes</h3>
+<pre><span class="y">class</span> Account {
+  #balance = <span class="g">0</span>;                          <span class="c">// private thật sự (ES2022)</span>
+  <span class="y">static</span> bankName = <span class="g">"JSBank"</span>;            <span class="c">// thuộc về class</span>
+  <span class="y">constructor</span>(owner) { <span class="y">this</span>.owner = owner; }
+  <span class="y">get</span> balance() { <span class="y">return this</span>.#balance; }
+  deposit(n) { <span class="y">this</span>.#balance += n; }
+}
+<span class="y">class</span> Savings <span class="y">extends</span> Account {
+  <span class="y">constructor</span>(owner, rate) { <span class="y">super</span>(owner); <span class="y">this</span>.rate = rate; }
+}</pre>
+    <ul>
+      <li><mark><code>class</code> chỉ là cú pháp bọc ngoài prototype</mark>. Method nằm trên <code>prototype</code>, dùng chung cho mọi instance.</li>
+      <li>Lớp con <mark class="p">phải gọi <code>super()</code> trước khi dùng <code>this</code></mark>, nếu không sẽ báo <code>ReferenceError</code>.</li>
+      <li><code>#field</code> là riêng tư thật, bên ngoài không truy cập được. <code>_field</code> chỉ là quy ước đặt tên.</li>
+      <li>Getter không nên có tác dụng phụ hoặc tính toán nặng.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.2</div><div class="q">Iterable cần method nào?</div><div class="q">Generator dùng làm gì?</div></div>
+  <div class="body">
+    <h3>Iterators &amp; generators</h3>
+    <ul>
+      <li><b>Iterator</b>: object có <code>next()</code> trả về <code>{ value, done }</code>. <b>Iterable</b>: object có <code>[Symbol.iterator]()</code>, nhờ đó dùng được <code>for...of</code>, spread, destructuring, <code>Array.from</code>.</li>
+      <li><mark class="b">Generator</mark> <code>function*</code> + <code>yield</code>: hàm <mark>tạm dừng rồi chạy tiếp được</mark>. Viết iterator gọn hơn nhiều, tính lười nên chạy được cả dãy vô hạn.</li>
+    </ul>
+<pre><span class="y">function*</span> ids() { <span class="y">let</span> i = <span class="g">1</span>; <span class="y">while</span> (<span class="g">true</span>) <span class="y">yield</span> i++; }
+<span class="y">const</span> gen = ids(); gen.next().value;   <span class="c">// 1</span>
+
+<span class="c">// async generator</span>
+<span class="y">for await</span> (<span class="y">const</span> page <span class="y">of</span> fetchPages(url)) render(page);</pre>
+    <div class="key"><code>yield*</code> chuyển tiếp sang iterable khác. Generator <mark class="p">chỉ duyệt được một lần</mark>. Async generator cùng <code>for await...of</code> rất hợp với stream và phân trang.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.3</div><div class="q">ESM khác CommonJS?</div><div class="q">Named hay default export?</div></div>
+  <div class="body">
+    <h3>Modules</h3>
+    <table>
+      <tr><th></th><th><mark class="g">ES Modules</mark></th><th>CommonJS</th></tr>
+      <tr><td>Cú pháp</td><td><code>import</code> / <code>export</code></td><td><code>require</code> / <code>module.exports</code></td></tr>
+      <tr><td>Phân tích</td><td>Tĩnh, đặt ở đầu file (tree-shaking được)</td><td>Động, chạy lúc runtime</td></tr>
+      <tr><td>Nạp</td><td>Bất đồng bộ</td><td>Đồng bộ</td></tr>
+      <tr><td>Giá trị export</td><td><mark>Live binding</mark> (tham chiếu sống)</td><td>Bản copy</td></tr>
+      <tr><td>Strict mode</td><td>Luôn bật</td><td>Phải tự bật</td></tr>
+    </table>
+    <ul>
+      <li>Mỗi file có phạm vi riêng, không làm bẩn global. ESM là chuẩn hiện nay.</li>
+      <li><mark class="g">Named export</mark> dễ tìm kiếm, đổi tên và tree-shaking, nên dùng cho thư viện và tiện ích. Default export hợp với thành phần chính của file.</li>
+      <li><mark><code>import()</code> động</mark> trả về Promise: dùng để lazy load, code splitting, và để nạp ESM từ CommonJS.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.4</div><div class="q">GC dọn object khi nào?</div><div class="q">4 nguồn rò rỉ bộ nhớ hay gặp?</div></div>
+  <div class="body">
+    <h3>Quản lý bộ nhớ</h3>
+    <ul>
+      <li><mark class="b">Garbage collector</mark> dùng thuật toán <mark>mark-and-sweep</mark>: thu hồi object không còn đi tới được từ gốc (root). Cách này xử lý được tham chiếu vòng, thứ mà reference counting bị kẹt.</li>
+      <li>Primitive được copy theo giá trị. Object nằm trên heap, biến chỉ giữ tham chiếu, nên <code>===</code> so sánh tham chiếu.</li>
+    </ul>
+    <table>
+      <tr><th>Rò rỉ do</th><th>Cách tránh</th></tr>
+      <tr><td>Biến global vô tình</td><td>Strict mode, luôn khai báo biến</td></tr>
+      <tr><td>Timer, listener quên gỡ</td><td><code>clearInterval</code>, <code>removeEventListener</code>, <code>AbortController</code></td></tr>
+      <tr><td>Closure giữ dữ liệu lớn</td><td>Gán <code>null</code> khi xong việc</td></tr>
+      <tr><td>Node DOM đã gỡ nhưng còn được tham chiếu</td><td>Xoá tham chiếu, dùng <code>WeakMap</code>/<code>WeakSet</code></td></tr>
+    </table>
+    <div class="key">Cache phải có giới hạn kích thước. <code>WeakMap</code> không cản GC dọn key.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.5</div><div class="q">Ngoài console.log còn gì?</div><div class="q">Tìm long task ở đâu?</div></div>
+  <div class="body">
+    <h3>Browser DevTools</h3>
+    <table>
+      <tr><th>Panel</th><th>Dùng để</th></tr>
+      <tr><td>Console</td><td><code>console.table</code>, <code>group</code>, <code>time</code>/<code>timeEnd</code>, <code>count</code>, <code>assert</code>, <code>trace</code>. Phím tắt: <code>$0</code> (phần tử đang chọn), <code>$$()</code>, <code>copy()</code></td></tr>
+      <tr><td>Sources</td><td><mark>Breakpoint</mark> (có điều kiện, logpoint), lệnh <code>debugger</code>, step over/into/out, xem call stack và scope. Source map đưa về code gốc</td></tr>
+      <tr><td>Network</td><td>Xem header, payload, thời gian. Giả lập mạng chậm. "Copy as fetch" để gửi lại request</td></tr>
+      <tr><td>Performance</td><td>Ghi lại và đọc flame chart, tìm <mark>long task (&gt; 50ms)</mark>, layout thrashing</td></tr>
+      <tr><td>Memory</td><td>Heap snapshot, allocation timeline để tìm rò rỉ bộ nhớ</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 6</h4>
+  <ol>
+    <li>Viết class <code>Stack</code> giấu mảng bên trong bằng <code>#items</code>.</li>
+    <li>Làm cho object <code>range = { from: 1, to: 5 }</code> dùng được với <code>for...of</code>.</li>
+    <li>Vì sao named export tree-shaking tốt hơn?</li>
+    <li>Kể 3 nguồn rò rỉ bộ nhớ và cách tránh.</li>
+  </ol>
+</div>
+
+<!-- ================= PHỤ LỤC A ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục A · tra nhanh khi code</small>Cheat sheet</div>
+  <div class="cheat">
+    <div class="grp"><h4>Array: trả mảng mới</h4><table>
+      <tr><td><code>map(fn)</code></td><td>Biến đổi từng phần tử</td></tr>
+      <tr><td><code>filter(fn)</code></td><td>Lọc</td></tr>
+      <tr><td><code>slice(a, b)</code></td><td>Cắt [a, b)</td></tr>
+      <tr><td><code>concat</code> · <code>flat</code> · <code>flatMap</code></td><td>Gộp, làm phẳng</td></tr>
+      <tr><td><code>toSorted</code> · <code>toReversed</code></td><td>Sắp, đảo (ES2023)</td></tr>
+      <tr><td><code>with(i, v)</code></td><td>Thay một phần tử</td></tr></table></div>
+    <div class="grp"><h4>Array: sửa mảng gốc</h4><table>
+      <tr><td><code>push</code> · <code>pop</code></td><td>Thêm/bớt cuối</td></tr>
+      <tr><td><code>unshift</code> · <code>shift</code></td><td>Thêm/bớt đầu</td></tr>
+      <tr><td><code>splice(i, n, ...x)</code></td><td>Xoá/chèn giữa</td></tr>
+      <tr><td><code>sort</code> · <code>reverse</code> · <code>fill</code></td><td>Sắp, đảo, điền</td></tr></table></div>
+    <div class="grp"><h4>Array: trả một giá trị</h4><table>
+      <tr><td><code>reduce(fn, init)</code></td><td>Gộp thành 1 giá trị</td></tr>
+      <tr><td><code>find</code> · <code>findLast</code></td><td>Phần tử đầu/cuối khớp</td></tr>
+      <tr><td><code>findIndex</code> · <code>indexOf</code></td><td>Vị trí</td></tr>
+      <tr><td><code>some</code> · <code>every</code></td><td>Có một / tất cả khớp</td></tr>
+      <tr><td><code>includes(x)</code></td><td>Có chứa (bắt được NaN)</td></tr>
+      <tr><td><code>at(-1)</code></td><td>Phần tử cuối</td></tr></table></div>
+    <div class="grp"><h4>Object</h4><table>
+      <tr><td><code>Object.keys</code> · <code>values</code> · <code>entries</code></td><td>Lấy key/value</td></tr>
+      <tr><td><code>Object.fromEntries</code></td><td>Mảng cặp → object</td></tr>
+      <tr><td><code>Object.hasOwn(o, k)</code></td><td>Có property riêng</td></tr>
+      <tr><td><code>structuredClone(o)</code></td><td>Copy sâu</td></tr>
+      <tr><td><code>Object.freeze(o)</code></td><td>Khoá (một tầng)</td></tr>
+      <tr><td><code>Object.groupBy(xs, fn)</code></td><td>Nhóm theo khoá</td></tr></table></div>
+    <div class="grp"><h4>String</h4><table>
+      <tr><td><code>includes</code> · <code>startsWith</code></td><td>Kiểm tra chứa</td></tr>
+      <tr><td><code>slice</code> · <code>split</code> · <code>trim</code></td><td>Cắt, tách, bỏ khoảng trắng</td></tr>
+      <tr><td><code>padStart(2, "0")</code></td><td>Thêm số 0 đầu</td></tr>
+      <tr><td><code>replaceAll(a, b)</code></td><td>Thay tất cả</td></tr></table></div>
+    <div class="grp"><h4>Promise</h4><table>
+      <tr><td><code>all</code></td><td>Cần tất cả, lỗi là dừng</td></tr>
+      <tr><td><code>allSettled</code></td><td>Chờ hết, không reject</td></tr>
+      <tr><td><code>race</code></td><td>Cái xong đầu tiên</td></tr>
+      <tr><td><code>any</code></td><td>Cái thành công đầu tiên</td></tr>
+      <tr><td><code>withResolvers()</code></td><td>Lấy resolve/reject ra ngoài</td></tr></table></div>
+    <div class="grp"><h4>Kiểm tra kiểu</h4><table>
+      <tr><td><code>typeof x</code></td><td>Primitive, function</td></tr>
+      <tr><td><code>Array.isArray(x)</code></td><td>Mảng</td></tr>
+      <tr><td><code>x instanceof C</code></td><td>Instance của class</td></tr>
+      <tr><td><code>Number.isNaN(x)</code></td><td>NaN thật</td></tr>
+      <tr><td><code>x == null</code></td><td>null hoặc undefined</td></tr></table></div>
+  </div>
+</section>
+
+<!-- ================= PHỤ LỤC B ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục B · hay gặp trong phỏng vấn</small>Kết quả bất ngờ của JS</div>
+  <table>
+    <tr><th style="width:34%">Code</th><th style="width:17%">Kết quả</th><th>Vì sao</th></tr>
+    <tr><td><code>0.1 + 0.2 === 0.3</code></td><td><code>false</code></td><td>Số thực IEEE-754 không biểu diễn chính xác 0.1</td></tr>
+    <tr><td><code>typeof null</code></td><td><code>"object"</code></td><td>Lỗi lịch sử từ phiên bản đầu</td></tr>
+    <tr><td><code>typeof NaN</code></td><td><code>"number"</code></td><td>NaN là một giá trị của kiểu number</td></tr>
+    <tr><td><code>NaN === NaN</code></td><td><code>false</code></td><td>Dùng <code>Number.isNaN</code> hoặc <code>Object.is</code></td></tr>
+    <tr><td><code>"5" + 1</code> · <code>"5" - 1</code></td><td><code>"51"</code> · <code>4</code></td><td><code>+</code> nối chuỗi, <code>-</code> ép về số</td></tr>
+    <tr><td><code>[] + {}</code></td><td><code>"[object Object]"</code></td><td>Cả hai bị ép thành chuỗi rồi nối</td></tr>
+    <tr><td><code>[] == false</code></td><td><code>true</code></td><td><code>==</code> ép cả hai về số: 0 == 0</td></tr>
+    <tr><td><code>null == 0</code> · <code>null &gt;= 0</code></td><td><code>false</code> · <code>true</code></td><td><code>==</code> có luật riêng cho null, còn <code>&gt;=</code> ép null thành 0</td></tr>
+    <tr><td><code>[10, 9, 1].sort()</code></td><td><code>[1, 10, 9]</code></td><td>Mặc định so sánh theo chuỗi</td></tr>
+    <tr><td><code>["1","2","3"].map(parseInt)</code></td><td><code>[1, NaN, NaN]</code></td><td><code>map</code> truyền thêm index làm cơ số (radix)</td></tr>
+    <tr><td><code>Boolean("0")</code> · <code>Boolean([])</code></td><td><code>true</code> · <code>true</code></td><td>Chỉ 8 giá trị là falsy</td></tr>
+    <tr><td><code>0 || 10</code> · <code>0 ?? 10</code></td><td><code>10</code> · <code>0</code></td><td><code>||</code> bỏ falsy, <code>??</code> chỉ bỏ null/undefined</td></tr>
+    <tr><td><code>for (var i…) setTimeout(log)</code></td><td><code>3 3 3</code></td><td>Một <code>i</code> dùng chung. Dùng <code>let</code> ra 0 1 2</td></tr>
+    <tr><td><code>setTimeout</code> vs <code>Promise.then</code></td><td>then chạy trước</td><td>Microtask chạy trước macrotask</td></tr>
+    <tr><td><code>await fetch("/404")</code></td><td>Không ném lỗi</td><td>Phải tự kiểm tra <code>res.ok</code></td></tr>
+    <tr><td><code>const f = obj.m; f()</code></td><td><code>this</code> = undefined</td><td><code>this</code> tính theo cách gọi</td></tr>
+    <tr><td><code>JSON.stringify({ a: undefined })</code></td><td><code>"{}"</code></td><td>JSON bỏ qua undefined, function, symbol</td></tr>
+    <tr><td><code>new Date(2026, 1, 1)</code></td><td>1 tháng <b>2</b></td><td>Tháng tính từ 0</td></tr>
+  </table>
+
+  <div class="box" style="margin-top:5mm; background:#f6f3ea; border-left:4px solid #9a917c; font-size:8.8pt;">
+    <b>Về cách trình bày:</b> sổ tay dùng cùng khuôn với sổ Git và React: ghi chú Cornell (cột gợi nhớ và cột ghi chú), mở chương bằng mục tiêu, kết chương bằng câu hỏi tự kiểm tra, phụ lục tra cứu nhanh. Nội dung tóm từ chuỗi bài JavaScript trên site, chi tiết và ví dụ đầy đủ xem bài gốc.
+  </div>
+</section>
+
+<!-- ================= TRANG GHI CHÚ ================= -->
+<section class="page">
+  <div class="section-title"><small>của riêng bạn</small>Ghi chú của tôi</div>
+  <div style="height:205mm; background: repeating-linear-gradient(transparent 0 9mm, #d9d1bd 9mm calc(9mm + 1px));"></div>
+</section>
+
+</body>
+</html>

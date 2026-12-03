@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sổ tay ghi chú Java</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="so-tay.css">
+<style>
+  @page { @bottom-right { content: "Sổ tay Java"; } }
+  :root { --accent: #b4461b; --accent-soft: #fbece4; }
+  .toc { font-size: 9pt; }
+  .toc .ch { margin-bottom: 3mm; }
+  .toc .ch span { display: block; color: #4a4f5a; line-height: 1.45; }
+</style>
+<script>if (location.hash === "#in") document.documentElement.classList.add("bw");</script>
+</head>
+<body>
+
+<!-- ================= BÌA ================= -->
+<section class="cover">
+  <div class="tape"></div>
+  <div class="inner">
+    <div class="kicker">sổ tay ghi chú · bản tóm gọn</div>
+    <h1>Học <span>Java</span><br>từ gốc đến ngọn</h1>
+    <div class="sub">86 bài trong 11 chương, gói lại thành 44 mục ghi chú: ý chính được <mark>tô dạ quang</mark>, code minh hoạ ngắn, lỗi hay gặp đóng khung đỏ.</div>
+    <svg class="graph" width="118mm" height="34mm" viewBox="0 0 520 150">
+      <g stroke="#1f2430" stroke-width="3">
+        <rect x="5" y="45" width="110" height="56" rx="8" fill="#fff"/>
+        <rect class="acc" x="200" y="45" width="120" height="56" rx="8" fill="#b4461b"/>
+        <rect class="soft" x="405" y="45" width="110" height="56" rx="28" fill="#fff08a"/>
+      </g>
+      <g stroke="#1f2430" stroke-width="3" fill="none">
+        <path d="M115 73 H200 M320 73 H405"/><path d="M188 65 L200 73 L188 81 M393 65 L405 73 L393 81"/>
+      </g>
+      <g font-family="JetBrains Mono" font-size="16" text-anchor="middle">
+        <text x="60" y="78" fill="#1f2430">App.java</text>
+        <text x="260" y="78" fill="#fff">App.class</text>
+        <text x="460" y="78" fill="#1f2430">JVM</text>
+      </g>
+      <g font-family="Patrick Hand" font-size="17" text-anchor="middle" class="lbl" fill="#b4461b">
+        <text x="158" y="128">javac</text>
+        <text x="362" y="128">java</text>
+        <text x="362" y="30">chạy mọi nơi có JVM</text>
+      </g>
+    </svg>
+  </div>
+  <div class="stamp">CÚ PHÁP → OOP → COLLECTIONS<br>→ ĐA LUỒNG → STREAM<br>→ BUILD, DB, TEST</div>
+  <div class="meta">Tóm từ chuỗi bài <b>Java</b> trên site học tập · bản in 12/2026</div>
+</section>
+
+<!-- ================= HƯỚNG DẪN ĐỌC ================= -->
+<section>
+  <div class="section-title"><small>trước khi đọc</small>Cách dùng cuốn sổ này</div>
+  <p>Mỗi mục được viết theo kiểu <b>ghi chú Cornell</b>: cột trái là <span class="hand">câu hỏi gợi nhớ</span>, cột phải là ghi chú. Ôn bài thì <mark>che cột phải lại</mark>, đọc câu hỏi bên trái rồi tự trả lời.</p>
+  <p>Topic Java dài gấp ba các topic khác, nên <b>một mục có thể gói vài bài nhỏ</b> cùng chủ đề (ví dụ Queue, Deque và Stack chung một mục). Số bài gốc ghi trong mục lục.</p>
+  <div class="legend">
+    <div><mark><span class="c-only">Vàng</span><span class="bw-only">Nền xám, chữ đậm</span></mark> khái niệm cốt lõi, phải thuộc.</div>
+    <div><mark class="g"><span class="c-only">Xanh lá</span><span class="bw-only">Gạch chân</span></mark> cách viết nên dùng.</div>
+    <div><mark class="p"><span class="c-only">Hồng</span><span class="bw-only">Đậm, gạch chân đôi</span></mark> bẫy, lỗi kinh điển.</div>
+    <div><mark class="b"><span class="c-only">Xanh dương</span><span class="bw-only">Nghiêng, gạch chấm</span></mark> thuật ngữ, tên lớp, API.</div>
+    <div class="key" style="border-style:none;">Hộp <b>Ghi nhớ</b><span class="bw-only"> (khung mảnh)</span>: một câu đúc kết.</div>
+    <div class="warn" style="border-style:none;">Hộp <b>Cẩn thận</b><span class="bw-only"> (khung có lề trái đậm)</span>: lỗi người mới hay mắc.</div>
+  </div>
+  <div class="sticky">Gặp exception lạ trong console (<b>NullPointerException</b>, <b>ConcurrentModificationException</b>…) thì lật Phụ lục B.</div>
+</section>
+
+<!-- ================= MỤC LỤC ================= -->
+<section class="page">
+  <div class="section-title"><small>lộ trình · 86 bài gốc</small>Mục lục</div>
+  <div class="toc">
+    <div class="ch"><b>1 · Nền tảng ngôn ngữ</b> <span>1.1 Cú pháp &amp; vòng đời chương trình · 1.2 Kiểu, biến, ép kiểu · 1.3 Chuỗi · 1.4 Toán tử &amp; mảng · 1.5 Điều kiện &amp; vòng lặp</span></div>
+    <div class="ch"><b>2 · OOP cơ bản</b> <span>2.1 Lớp &amp; đối tượng · 2.2 Access modifier &amp; đóng gói · 2.3 static &amp; khối khởi tạo · 2.4 final · 2.5 Nested class &amp; package</span></div>
+    <div class="ch"><b>3 · OOP nâng cao</b> <span>3.1 Vòng đời đối tượng &amp; GC · 3.2 Kế thừa · 3.3 Abstract class &amp; interface · 3.4 Overload, override, binding · 3.5 Pass by value · 3.6 enum &amp; record · 3.7 Method chaining &amp; Builder</span></div>
+    <div class="ch"><b>4 · Tính năng nâng cao</b> <span>4.1 Ngoại lệ · 4.2 Annotation &amp; module · 4.3 Optional · 4.4 Dependency Injection</span></div>
+    <div class="ch"><b>5 · Collections</b> <span>5.1 ArrayList &amp; generics · 5.2 Set &amp; Map · 5.3 Queue, Deque, Stack · 5.4 Iterator</span></div>
+    <div class="ch"><b>6 · Đa luồng</b> <span>6.1 Thread · 6.2 Race, lock, thread pool · 6.3 Memory model &amp; volatile · 6.4 Virtual thread</span></div>
+    <div class="ch"><b>7 · Lập trình hàm</b> <span>7.1 Lambda &amp; functional interface · 7.2 Kết hợp hàm · 7.3 Stream API</span></div>
+    <div class="ch"><b>8 · Core API</b> <span>8.1 Regex · 8.2 I/O &amp; file · 8.3 Mạng · 8.4 Mật mã</span></div>
+    <div class="ch"><b>9 · Build &amp; web</b> <span>9.1 Maven, Gradle, Bazel · 9.2 HTTP &amp; REST · 9.3 Spring Boot · 9.4 Quarkus, Javalin, Play</span></div>
+    <div class="ch"><b>10 · Database &amp; logging</b> <span>10.1 JDBC · 10.2 Hibernate &amp; Spring Data JPA · 10.3 SLF4J &amp; Logback · 10.4 Log4j2 &amp; TinyLog</span></div>
+    <div class="ch"><b>11 · Testing &amp; tài liệu</b> <span>11.1 Unit test &amp; JUnit 5 · 11.2 Mockito · 11.3 Integration &amp; API test · 11.4 TestNG, JMeter, Cucumber · 11.5 Javadoc</span></div>
+    <div class="ch"><b>Phụ lục</b> <span>A. Cheat sheet · B. Exception hay gặp</span></div>
+  </div>
+</section>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<div class="chapter">
+  <div class="num">Chương 1</div>
+  <h2>Nền tảng ngôn ngữ</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Viết, biên dịch, chạy chương trình Java</li><li>Dùng đúng kiểu dữ liệu, chuỗi, mảng</li><li>Viết điều kiện và vòng lặp</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>main · javac · bytecode · JVM/JRE/JDK</li><li>primitive · var · casting · String</li><li>switch <code>-&gt;</code> · for-each · break</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.1</div><div class="q">Tên file liên quan gì tới class?</div><div class="q">JVM, JRE, JDK khác nhau?</div></div>
+  <div class="body">
+    <h3>Cú pháp &amp; vòng đời chương trình</h3>
+<pre><span class="c">// ChaoBan.java: tên file trùng tên class public</span>
+<span class="y">public class</span> ChaoBan {
+  <span class="y">public static void</span> main(String[] args) {
+    <span class="c">// lệnh kết thúc bằng ;</span>
+    System.out.println(<span class="g">"Xin chào"</span>);
+  }
+}</pre>
+    <p><span class="hand">ChaoBan.java → javac → ChaoBan.class (bytecode) → java ChaoBan → JVM chạy</span></p>
+    <ul>
+      <li><mark>Mọi code nằm trong <code>class</code>, chương trình bắt đầu từ <code>main</code>.</mark></li>
+      <li><mark class="b">Bytecode</mark> là dạng trung gian: "viết một lần, chạy mọi nơi có JVM".</li>
+      <li><b>JVM</b> chạy bytecode · <b>JRE</b> = JVM + thư viện · <b>JDK</b> = JRE + công cụ (<code>javac</code>…). <mark class="g">Lập trình viên cài JDK.</mark></li>
+      <li>Chạy bằng <code>java ChaoBan</code>, không kèm đuôi <code>.class</code>. <code>println</code> in rồi xuống dòng, <code>print</code> thì không.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.2</div><div class="q">8 kiểu nguyên thuỷ?</div><div class="q">Ép kiểu thu hẹp có làm tròn?</div></div>
+  <div class="body">
+    <h3>Kiểu, biến, ép kiểu</h3>
+    <table>
+      <tr><th>Nhóm</th><th>Kiểu</th><th>Ghi chú</th></tr>
+      <tr><td>Số nguyên</td><td><code>byte</code> <code>short</code> <mark><code>int</code></mark> <code>long</code></td><td><code>long</code> thêm <code>L</code>: <code>10L</code></td></tr>
+      <tr><td>Số thực</td><td><code>float</code> <mark><code>double</code></mark></td><td><code>float</code> thêm <code>f</code>: <code>1.5f</code></td></tr>
+      <tr><td>Khác</td><td><code>char</code> <code>boolean</code></td><td><code>char</code> nháy đơn <code>'A'</code></td></tr>
+    </table>
+<pre><span class="y">var</span> ten = <span class="g">"An"</span>;                <span class="c">// tự suy kiểu, phải gán ngay</span>
+<span class="y">final double</span> PI = <span class="g">3.14</span>;         <span class="c">// hằng số</span>
+<span class="y">int</span> x = (<span class="y">int</span>) <span class="g">9.99</span>;              <span class="c">// 9: CẮT, không làm tròn</span>
+<span class="y">double</span> tb = (<span class="y">double</span>) tong / n;    <span class="c">// tránh chia nguyên</span>
+<span class="y">int</span> so = Integer.parseInt(<span class="g">"42"</span>);  <span class="c">// chuỗi → số</span></pre>
+    <ul>
+      <li>Kiểu <mark class="b">tham chiếu</mark> (<code>String</code>, mảng, object) lưu địa chỉ trỏ tới dữ liệu.</li>
+      <li>Ba loại biến: cục bộ, instance, <code>static</code>. <mark>Biến chỉ sống trong cặp <code>{ }</code> chứa nó.</mark></li>
+      <li>Mở rộng (nhỏ → lớn) tự động. Thu hẹp phải ghi <code>(kiểu)</code>, <mark class="p">cắt phần thập phân và có thể tràn số</mark>.</li>
+    </ul>
+    <div class="warn"><mark class="p">Biến cục bộ không có giá trị mặc định</mark>: dùng trước khi gán là lỗi biên dịch. <code>7 / 2</code> ra <code>3</code> vì chia hai <code>int</code>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.3</div><div class="q">Vì sao không so chuỗi bằng <code>==</code>?</div><div class="q">Khi nào dùng StringBuilder?</div></div>
+  <div class="body">
+    <h3>Chuỗi</h3>
+<pre>String s = <span class="g">"  Xin Chao  "</span>;
+s.trim();                     <span class="c">// KHÔNG đổi s: chuỗi bất biến</span>
+s = s.trim().toUpperCase();   <span class="c">// phải gán lại</span>
+<span class="y">if</span> (s.equals(<span class="g">"XIN CHAO"</span>)) { … }    <span class="c">// so nội dung</span>
+
+StringBuilder sb = <span class="y">new</span> StringBuilder();
+<span class="y">for</span> (<span class="y">int</span> i = <span class="g">0</span>; i &lt; <span class="g">1000</span>; i++) sb.append(i);</pre>
+    <ul>
+      <li><mark><code>String</code> bất biến</mark>: mỗi lần "sửa" tạo chuỗi mới, phải gán lại mới giữ kết quả.</li>
+      <li><mark class="p"><code>==</code> so địa chỉ</mark>, <mark class="g"><code>.equals()</code> so nội dung</mark>.</li>
+      <li>Hay dùng: <code>length()</code> <code>charAt</code> <code>substring</code> <code>indexOf</code> <code>split</code> <code>replace</code>. Vị trí đếm từ <code>0</code>.</li>
+      <li>Ghép chuỗi nhiều lần trong vòng lặp thì dùng <mark class="g"><code>StringBuilder</code></mark>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.4</div><div class="q"><code>x++</code> khác <code>++x</code>?</div><div class="q"><code>length</code> của mảng có ngoặc?</div></div>
+  <div class="body">
+    <h3>Toán tử &amp; mảng</h3>
+<pre><span class="y">int</span> x = <span class="g">5</span>;
+<span class="y">int</span> a = x++;   <span class="c">// a = 5, x = 6: dùng rồi mới tăng</span>
+<span class="y">int</span> b = ++x;   <span class="c">// x = 7, b = 7: tăng rồi mới dùng</span>
+<span class="y">int</span> du = <span class="g">17</span> % <span class="g">5</span>;   <span class="c">// 2: phần dư</span>
+
+<span class="y">int</span>[] diem = {<span class="g">8</span>, <span class="g">7</span>, <span class="g">9</span>};          <span class="c">// hoặc new int[3]</span>
+<span class="y">for</span> (<span class="y">int</span> d : diem) System.out.println(d);
+<span class="y">int</span>[][] maTran = <span class="y">new int</span>[<span class="g">3</span>][<span class="g">4</span>];    <span class="c">// maTran[hàng][cột]</span></pre>
+    <ul>
+      <li>Toán tử: số học <code>+ - * / %</code>, gán <code>+=</code>, so sánh <code>== !=</code>, logic <code>&amp;&amp; || !</code>. <mark class="g">Không chắc thứ tự ưu tiên thì thêm <code>()</code>.</mark></li>
+      <li><code>Math</code>: <code>max</code> <code>min</code> <code>abs</code> <code>pow</code> <code>sqrt</code> <code>random</code>.</li>
+      <li>Mảng: <mark>cùng kiểu, kích thước cố định, chỉ số từ 0</mark>. Số phần tử: <code>a.length</code> (<mark class="p">không ngoặc</mark>, khác <code>s.length()</code> của String).</li>
+      <li><code>for</code> khi cần chỉ số, <code>for-each</code> khi chỉ đọc giá trị.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.5</div><div class="q">switch mới khác switch cũ?</div><div class="q">break khác continue?</div></div>
+  <div class="body">
+    <h3>Điều kiện &amp; vòng lặp</h3>
+<pre>String loai = diem &gt;= <span class="g">5</span> ? <span class="g">"Đậu"</span> : <span class="g">"Rớt"</span>;   <span class="c">// ba ngôi</span>
+
+<span class="c">// switch mới: -&gt;, trả giá trị</span>
+String ten = <span class="y">switch</span> (thu) {
+  <span class="y">case</span> <span class="g">1</span>, <span class="g">7</span> -&gt; <span class="g">"Cuối tuần"</span>;
+  <span class="y">default</span> -&gt; <span class="g">"Ngày thường"</span>;
+};</pre>
+    <table>
+      <tr><th>Vòng lặp</th><th>Dùng khi</th></tr>
+      <tr><td><code>for</code></td><td>Biết trước số lần</td></tr>
+      <tr><td><code>while</code></td><td>Lặp theo điều kiện</td></tr>
+      <tr><td><code>do-while</code></td><td>Chạy ít nhất một lần</td></tr>
+      <tr><td><code>for-each</code></td><td>Duyệt từng phần tử</td></tr>
+    </table>
+    <ul>
+      <li><code>else if</code> chạy <mark>nhánh đúng đầu tiên</mark>, bỏ qua phần còn lại.</li>
+      <li><code>break</code> thoát hẳn vòng lặp. <code>continue</code> bỏ phần còn lại của lượt hiện tại.</li>
+    </ul>
+    <div class="warn">Switch kiểu cũ (<code>case 1:</code>) <mark class="p">quên <code>break</code> sẽ rơi xuống case dưới</mark>. Vòng <code>while</code> quên cập nhật biến điều kiện thành lặp vô hạn.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 1</h4>
+  <ol>
+    <li>Gửi file <code>.class</code> cho máy chỉ cài JRE: chạy được không?</li>
+    <li><code>(int) 3.99</code> và <code>(int) -3.99</code> ra bao nhiêu?</li>
+    <li>Vì sao <code>s.toUpperCase();</code> đứng một mình không đổi được <code>s</code>?</li>
+    <li>Viết switch mới trả về số ngày của tháng (bỏ qua năm nhuận).</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<div class="chapter">
+  <div class="num">Chương 2</div>
+  <h2>OOP cơ bản</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Tạo lớp, đối tượng, constructor</li><li>Đóng gói bằng private + getter/setter</li><li>Dùng đúng static, final, package</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>class · object · new · this</li><li>private · protected · public · default</li><li>static · final · nested · import</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.1</div><div class="q">4 trụ cột OOP?</div><div class="q">Constructor có kiểu trả về?</div></div>
+  <div class="body">
+    <h3>Lớp &amp; đối tượng</h3>
+<pre><span class="y">public class</span> Car {
+  <span class="y">private</span> String hang;               <span class="c">// field: "có gì"</span>
+  <span class="c">// constructor: không kiểu trả về</span>
+  <span class="y">public</span> Car(String hang) {
+    <span class="c">// this = object hiện tại</span>
+    <span class="y">this</span>.hang = hang;
+  }
+  <span class="y">public void</span> chay() { … }           <span class="c">// method: "làm gì"</span>
+}
+Car a = <span class="y">new</span> Car(<span class="g">"Toyota"</span>);   <span class="c">// mỗi object giữ dữ liệu riêng</span></pre>
+    <ul>
+      <li><mark><code>class</code> là bản thiết kế, object là thực thể</mark> tạo bằng <code>new</code>.</li>
+      <li><mark>4 trụ cột</mark>: đóng gói, kế thừa, đa hình, trừu tượng.</li>
+      <li>Constructor <mark>tên trùng tên lớp, không có kiểu trả về</mark>, chạy tự động khi <code>new</code>.</li>
+      <li>Tham số là biến trong khai báo method. Đối số là giá trị thật khi gọi. <code>void</code> = không trả gì.</li>
+    </ul>
+    <div class="warn">Gọi method trên biến đang là <code>null</code> → <mark class="p"><code>NullPointerException</code></mark>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.2</div><div class="q">4 mức truy cập?</div><div class="q">Setter nên làm gì ngoài gán?</div></div>
+  <div class="body">
+    <h3>Access modifier &amp; đóng gói</h3>
+    <table>
+      <tr><th>Mức</th><th>Trong lớp</th><th>Cùng package</th><th>Lớp con</th><th>Mọi nơi</th></tr>
+      <tr><td><code>private</code></td><td>✓</td><td></td><td></td><td></td></tr>
+      <tr><td>(không ghi) default</td><td>✓</td><td>✓</td><td></td><td></td></tr>
+      <tr><td><code>protected</code></td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
+      <tr><td><code>public</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    </table>
+<pre><span class="y">public void</span> setSoDu(<span class="y">double</span> soDu) {
+  <span class="y">if</span> (soDu &lt; <span class="g">0</span>) <span class="y">throw new</span> IllegalArgumentException(<span class="g">"Âm"</span>);
+  <span class="y">this</span>.soDu = soDu;
+}</pre>
+    <ul>
+      <li><mark class="g">Chọn mức kín nhất có thể</mark>: field để <code>private</code>, chỉ mở khi thật cần.</li>
+      <li><mark>Setter validate ngay tại cửa</mark>: chặn số dư âm, tuổi âm, email rỗng.</li>
+      <li>Getter có thể tính ra (<code>getFahrenheit()</code> từ độ C). Ẩn cấu trúc bên trong thì <mark>đổi cách lưu không làm vỡ code gọi</mark>.</li>
+      <li>Quy ước JavaBeans: <code>getX</code>/<code>setX</code>, <code>isX</code> cho <code>boolean</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.3</div><div class="q">Vì sao <code>main</code> là static?</div><div class="q">Thứ tự khởi tạo?</div></div>
+  <div class="body">
+    <h3>static &amp; khối khởi tạo</h3>
+<pre><span class="y">class</span> Counter {
+  <span class="y">static int</span> count;                <span class="c">// một bản dùng chung</span>
+  <span class="y">static</span> { count = <span class="g">0</span>; }           <span class="c">// chạy 1 lần khi nạp lớp</span>
+  <span class="c">// chạy trước mỗi constructor</span>
+  { System.out.println(<span class="g">"init"</span>); }
+  Counter() { count++; }
+}
+Counter.count;    <span class="c">// gọi qua tên lớp, không cần new</span></pre>
+    <ul>
+      <li><mark><code>static</code> thuộc về lớp, không thuộc object</mark>: tồn tại cả khi chưa tạo object nào.</li>
+      <li>Method static <mark class="p">không dùng trực tiếp được field instance</mark>. JVM gọi <code>main</code> khi chưa có object nào, nên <code>main</code> phải static.</li>
+      <li><mark>Thứ tự</mark>: static field/block (một lần) → instance field/block → constructor.</li>
+      <li><mark class="g">Ưu tiên constructor</mark> cho dễ đọc, chỉ dùng khối khởi tạo khi thật cần.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.4</div><div class="q"><code>final</code> trên object khoá cái gì?</div></div>
+  <div class="body">
+    <h3>final</h3>
+    <table>
+      <tr><th>Gắn lên</th><th>Ý nghĩa</th></tr>
+      <tr><td>Biến</td><td>Gán đúng một lần (hằng số)</td></tr>
+      <tr><td>Method</td><td>Không cho override</td></tr>
+      <tr><td>Class</td><td>Không cho kế thừa (ví dụ <code>String</code>)</td></tr>
+    </table>
+<pre><span class="c">// hằng dùng chung: UPPER_SNAKE</span>
+<span class="y">static final int</span> MAX_SIZE = <span class="g">100</span>;
+<span class="y">final</span> List&lt;String&gt; ds = <span class="y">new</span> ArrayList&lt;&gt;();
+ds.add(<span class="g">"a"</span>);              <span class="c">// ĐƯỢC: nội dung vẫn đổi</span>
+ds = <span class="y">new</span> ArrayList&lt;&gt;();   <span class="c">// LỖI: không gán lại tham chiếu</span></pre>
+    <div class="key">Với object, <mark><code>final</code> chỉ khoá tham chiếu</mark>, <mark class="p">không khoá dữ liệu bên trong</mark>. Muốn bất biến thật thì dùng <code>record</code>, <code>List.of(…)</code>, hoặc lớp không có setter.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.5</div><div class="q">static nested khác inner?</div><div class="q">Quy ước tên package?</div></div>
+  <div class="body">
+    <h3>Nested class &amp; package</h3>
+    <table>
+      <tr><th>Loại</th><th>Đặc điểm</th></tr>
+      <tr><td><code>static</code> nested</td><td>Không cần object lớp ngoài, chỉ dùng thành viên static. <mark class="g">Mặc định nên chọn</mark></td></tr>
+      <tr><td>Inner</td><td>Gắn với một object ngoài (<code>outer.new Inner()</code>), đọc được field instance</td></tr>
+      <tr><td>Local</td><td>Khai báo trong method</td></tr>
+      <tr><td>Anonymous</td><td>Cài interface tại chỗ, như listener (nay thường thay bằng lambda)</td></tr>
+    </table>
+<pre><span class="c">// dòng đầu, khớp com/myapp/util/</span>
+<span class="y">package</span> com.myapp.util;
+<span class="y">import</span> java.time.LocalDate;      <span class="c">// java.lang tự import sẵn</span></pre>
+    <ul>
+      <li><mark>Package nhóm lớp như thư mục</mark>, tạo namespace tránh trùng tên.</li>
+      <li>Tên package <mark class="g">chữ thường, tên miền đảo ngược</mark>: <code>com.company.project</code>. Cùng package thì không cần <code>import</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 2</h4>
+  <ol>
+    <li>Viết lớp <code>TaiKhoan</code> có <code>soDu</code> private, <code>napTien</code> từ chối số âm.</li>
+    <li>Vì sao trong <code>main</code> không gọi thẳng được method instance <code>tinhTong()</code>?</li>
+    <li><code>final int[] a = {1, 2};</code> rồi <code>a[0] = 9;</code>: có lỗi không?</li>
+    <li>Field <code>protected</code> có đọc được từ lớp khác package mà không phải lớp con?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<div class="chapter">
+  <div class="num">Chương 3</div>
+  <h2>OOP nâng cao</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Kế thừa, trừu tượng hoá, lập trình theo interface</li><li>Giải thích đa hình qua static/dynamic binding</li><li>Dùng enum, record, Builder</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>heap · GC · extends · super</li><li>abstract · interface · default method</li><li>@Override · pass by value · record</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.1</div><div class="q">Object bị thu gom khi nào?</div><div class="q">Có rò rỉ bộ nhớ trong Java?</div></div>
+  <div class="body">
+    <h3>Vòng đời đối tượng &amp; GC</h3>
+    <p><span class="hand">new (cấp phát trên heap, chạy constructor) → dùng → mất mọi tham chiếu → GC thu hồi</span></p>
+    <ul>
+      <li><mark>Biến chỉ giữ tham chiếu (địa chỉ)</mark>, không phải chính object.</li>
+      <li><mark class="b">Garbage Collector</mark> tự thu hồi object không còn ai tham chiếu: không cần <code>free</code>/<code>delete</code> như C/C++.</li>
+      <li><code>finalize()</code> đã deprecated. Tài nguyên ngoài heap (file, kết nối) đóng bằng <mark class="g"><code>try-with-resources</code></mark>.</li>
+    </ul>
+    <div class="warn">Java vẫn rò rỉ bộ nhớ được: <mark class="p">object còn nằm trong collection <code>static</code> hoặc cache không bao giờ xoá sẽ không bao giờ bị GC</mark>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.2</div><div class="q"><code>super(…)</code> đặt ở đâu?</div><div class="q">Khi nào KHÔNG nên kế thừa?</div></div>
+  <div class="body">
+    <h3>Kế thừa</h3>
+<pre><span class="y">class</span> Dog <span class="y">extends</span> Animal {
+  Dog(String ten) {
+    <span class="y">super</span>(ten);                 <span class="c">// dòng đầu tiên</span>
+  }
+  <span class="y">@Override</span>
+  <span class="y">void</span> keu() { <span class="y">super</span>.keu(); … }   <span class="c">// gọi bản lớp cha</span>
+}</pre>
+    <ul>
+      <li><code>extends</code>: lớp con nhận field và method của lớp cha, quan hệ <mark>"is-a"</mark> (chó <i>là</i> động vật).</li>
+      <li><mark>Kế thừa đơn</mark>: chỉ một lớp cha trực tiếp (<code>extends A, B</code> là sai), nhưng kế thừa nhiều tầng được.</li>
+      <li>Mọi lớp ngầm kế thừa <code>Object</code>: có sẵn <code>toString()</code>, <code>equals()</code>, <code>hashCode()</code>.</li>
+    </ul>
+    <div class="key">Không phải "is-a" thật thì <mark class="g">ưu tiên composition</mark> (chứa object khác làm field) thay vì kế thừa.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.3</div><div class="q">Abstract class khác interface?</div><div class="q">default method để làm gì?</div></div>
+  <div class="body">
+    <h3>Abstract class &amp; interface</h3>
+<pre><span class="y">abstract class</span> Shape {
+  <span class="c">// không thân, con phải cài</span>
+  <span class="y">abstract double</span> area();
+  String moTa() { <span class="y">return</span> <span class="g">"S = "</span> + area(); }
+}
+<span class="y">interface</span> Flyable {
+  <span class="y">void</span> fly();
+  <span class="y">default void</span> land() { … }           <span class="c">// Java 8: có thân sẵn</span>
+}
+<span class="y">class</span> Bird <span class="y">extends</span> Animal <span class="y">implements</span> Flyable, Swimmable {}</pre>
+    <table>
+      <tr><th></th><th>abstract class</th><th>interface</th></tr>
+      <tr><td><code>new</code> trực tiếp</td><td>Không</td><td>Không</td></tr>
+      <tr><td>Field thường, constructor</td><td><mark>Có</mark></td><td>Không (chỉ hằng <code>public static final</code>)</td></tr>
+      <tr><td>Một lớp dùng được</td><td>Một</td><td><mark>Nhiều</mark></td></tr>
+      <tr><td>Dùng khi</td><td>Chia sẻ code chung</td><td>Mô tả "làm được gì"</td></tr>
+    </table>
+    <div class="key"><mark>Trừu tượng = phơi ra "làm gì", giấu "làm thế nào".</mark> <mark class="g">Lập trình theo interface</mark> thì dễ đổi cài đặt, dễ mock khi test: nền tảng của Dependency Injection.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.4</div><div class="q">Overload chọn lúc nào, override chọn lúc nào?</div><div class="q">Method static có đa hình?</div></div>
+  <div class="body">
+    <h3>Overload, override, binding</h3>
+    <table>
+      <tr><th></th><th>Overloading (nạp chồng)</th><th>Overriding (ghi đè)</th></tr>
+      <tr><td>Ở đâu</td><td>Cùng một lớp</td><td>Lớp con viết lại method lớp cha</td></tr>
+      <tr><td>Chữ ký</td><td>Cùng tên, <mark>khác tham số</mark></td><td>Giống hệt</td></tr>
+      <tr><td>Chọn lúc</td><td>Biên dịch (static binding)</td><td><mark>Chạy (dynamic binding)</mark></td></tr>
+      <tr><td>Theo</td><td>Kiểu <b>khai báo</b></td><td>Kiểu <b>thực</b> của object</td></tr>
+    </table>
+<pre>Animal a = <span class="y">new</span> Dog();
+a.keu();        <span class="c">// chạy Dog.keu(): kiểu thực quyết định</span>
+a.duoi();       <span class="c">// LỖI nếu Animal không có duoi()</span></pre>
+    <div class="key"><mark>Kiểu khai báo quyết định gọi được method nào, kiểu thực quyết định chạy thân nào.</mark></div>
+    <div class="warn">Overload <mark class="p">chỉ khác kiểu trả về là lỗi</mark>. Method <code>static</code>, <code>private</code>, <code>final</code> không override được (static chỉ bị "che", không đa hình). <mark class="g">Luôn ghi <code>@Override</code></mark> để compiler bắt lỗi gõ sai tên. Override không được thu hẹp mức truy cập.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.5</div><div class="q">Java pass by value hay reference?</div></div>
+  <div class="body">
+    <h3>Pass by value</h3>
+<pre><span class="y">void</span> doiTen(User u) {
+  <span class="c">// ĐỔI object gốc: cùng trỏ một chỗ</span>
+  u.ten = <span class="g">"Bình"</span>;
+  u = <span class="y">new</span> User(<span class="g">"Chi"</span>);   <span class="c">// KHÔNG ảnh hưởng biến bên ngoài</span>
+}</pre>
+    <ul>
+      <li><mark>Java LUÔN truyền theo giá trị.</mark> Với primitive: chép giá trị. Với object: <mark>chép giá trị của tham chiếu</mark>.</li>
+      <li>Sửa field qua tham chiếu thì object gốc đổi. Gán tham chiếu mới trong hàm thì biến gốc không đổi: <mark>chính là bằng chứng pass by value</mark>.</li>
+      <li><code>String</code> bất biến: muốn "đổi" chuỗi của bên gọi thì phải <code>return</code> chuỗi mới.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.6</div><div class="q">enum hơn hằng int ở đâu?</div><div class="q">record tự sinh những gì?</div></div>
+  <div class="body">
+    <h3>enum &amp; record</h3>
+<pre><span class="y">enum</span> TrangThai {
+  MOI(<span class="g">"Mới"</span>), XONG(<span class="g">"Xong"</span>);
+  <span class="y">private final</span> String nhan;
+  <span class="c">// ngầm private</span>
+  TrangThai(String nhan) { <span class="y">this</span>.nhan = nhan; }
+}
+
+<span class="y">record</span> Diem(<span class="y">int</span> x, <span class="y">int</span> y) {
+  <span class="c">// compact constructor</span>
+  Diem {
+    <span class="y">if</span> (x &lt; <span class="g">0</span>) <span class="y">throw new</span> IllegalArgumentException();
+  }
+}
+<span class="y">new</span> Diem(<span class="g">1</span>, <span class="g">2</span>).x();   <span class="c">// accessor là x(), không phải getX()</span></pre>
+    <ul>
+      <li><mark>enum</mark>: tập hằng cố định, <mark>type-safe</mark>, có field, method, constructor. Có sẵn <code>values()</code>, <code>valueOf()</code>. So sánh bằng <code>==</code>, <mark class="p">đừng phụ thuộc <code>ordinal()</code></mark>.</li>
+      <li><mark>record</mark> (Java 16+): lớp dữ liệu <mark>bất biến</mark> một dòng, tự sinh constructor, accessor, <code>equals</code>, <code>hashCode</code>, <code>toString</code>.</li>
+      <li>record không kế thừa được lớp khác (vẫn <code>implements</code> được). <mark class="g">Hợp cho DTO, value object, key của Map.</mark></li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.7</div><div class="q">Bí quyết để gọi nối tiếp?</div><div class="q">Builder giải quyết gì?</div></div>
+  <div class="body">
+    <h3>Method chaining &amp; Builder</h3>
+<pre>Pizza p = <span class="y">new</span> Pizza.Builder()
+    .size(<span class="g">"L"</span>)                 <span class="c">// mỗi method: return this</span>
+    .them(<span class="g">"phô mai"</span>)
+    .build();                   <span class="c">// kết thúc bằng build()</span></pre>
+    <ul>
+      <li><mark>Mỗi method <code>return this</code></mark>, kiểu trả về là chính lớp đó (hoặc Builder). Trả <code>void</code> thì không nối được.</li>
+      <li><code>StringBuilder.append()</code> là ví dụ chaining có sẵn trong thư viện.</li>
+      <li><mark class="g">Builder</mark> dựng object nhiều tham số từng bước, <mark>rõ hơn constructor 7–8 tham số</mark> dễ truyền nhầm thứ tự.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 3</h4>
+  <ol>
+    <li><code>Animal a = new Cat(); a.keu();</code> chạy bản của lớp nào? Vì sao?</li>
+    <li>Cần cả "có code chung" lẫn "một lớp mang nhiều vai": phối hợp abstract class và interface thế nào?</li>
+    <li>Hàm <code>void reset(int[] a) { a = new int[3]; }</code> có xoá được mảng của bên gọi?</li>
+    <li>Viết <code>record Tien(long soTien, String donVi)</code> chặn số tiền âm.</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<div class="chapter">
+  <div class="num">Chương 4</div>
+  <h2>Tính năng nâng cao</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Xử lý và tự định nghĩa ngoại lệ</li><li>Hiểu annotation, module, Optional</li><li>Tách phụ thuộc bằng Dependency Injection</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>try/catch/finally · checked · throws</li><li>@Retention · module-info · jlink</li><li>Optional · IoC · constructor injection</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.1</div><div class="q">Checked khác unchecked?</div><div class="q"><code>throw</code> khác <code>throws</code>?</div></div>
+  <div class="body">
+    <h3>Ngoại lệ</h3>
+<pre><span class="y">try</span> (BufferedReader br = Files.newBufferedReader(path)) {
+  <span class="c">// br tự đóng khi ra khỏi khối, kể cả khi lỗi</span>
+} <span class="y">catch</span> (IOException e) {
+  log.error(<span class="g">"Không đọc được {}"</span>, path, e);
+} <span class="y">finally</span> {
+  <span class="c">// luôn chạy</span>
+}
+
+<span class="y">class</span> HetTienException <span class="y">extends</span> Exception { … }
+<span class="y">void</span> rut(<span class="y">long</span> n) <span class="y">throws</span> HetTienException {
+  <span class="y">if</span> (n &gt; soDu) <span class="y">throw new</span> HetTienException();
+}</pre>
+    <table>
+      <tr><th></th><th>Checked</th><th>Unchecked</th></tr>
+      <tr><td>Lớp cha</td><td><code>Exception</code></td><td><code>RuntimeException</code></td></tr>
+      <tr><td>Compiler ép xử lý</td><td><mark>Có</mark> (catch hoặc <code>throws</code>)</td><td>Không</td></tr>
+      <tr><td>Ví dụ</td><td><code>IOException</code>, <code>SQLException</code></td><td><code>NullPointerException</code>, <code>IllegalArgumentException</code></td></tr>
+    </table>
+    <ul>
+      <li><code>throw</code> ném một ngoại lệ. <code>throws</code> khai báo method có thể ném.</li>
+      <li><mark class="g">Tự tạo exception</mark> cho lỗi nghiệp vụ để phân loại rõ.</li>
+    </ul>
+    <div class="warn"><mark class="p"><code>catch (Exception e) {}</code> rỗng là nuốt lỗi</mark>: bug biến mất không dấu vết. Ít nhất phải log kèm <code>e</code>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.2</div><div class="q">Framework đọc annotation thế nào?</div><div class="q">module-info khai báo gì?</div></div>
+  <div class="body">
+    <h3>Annotation &amp; module</h3>
+<pre><span class="y">@Retention</span>(RetentionPolicy.RUNTIME)   <span class="c">// sống đến lúc chạy</span>
+<span class="y">@Target</span>(ElementType.METHOD)           <span class="c">// chỉ gắn lên method</span>
+<span class="y">@interface</span> DoThoiGian {}
+
+<span class="c">// module-info.java</span>
+<span class="y">module</span> com.shop.order {
+  <span class="y">requires</span> com.shop.common;     <span class="c">// phụ thuộc</span>
+  <span class="y">exports</span> com.shop.order.api;   <span class="c">// chỉ package này lộ ra</span>
+}</pre>
+    <ul>
+      <li><mark>Annotation</mark> là nhãn metadata gắn lên lớp, method, field. Có sẵn: <code>@Override</code>, <code>@Deprecated</code>, <code>@SuppressWarnings</code>.</li>
+      <li><code>@Retention</code>: <code>SOURCE</code> / <code>CLASS</code> / <code>RUNTIME</code>. <mark>Spring, JUnit, JPA đọc annotation lúc chạy</mark> (qua Reflection) để sinh hành vi.</li>
+      <li><mark class="b">JPMS</mark> (Java 9): package không <code>exports</code> thì <mark>bên ngoài không import được</mark>. Thiếu module báo lỗi ngay lúc khởi động.</li>
+      <li><code>jlink</code> tạo runtime tối giản chỉ gồm module cần: hợp container.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.3</div><div class="q">Optional dùng ở đâu, không dùng ở đâu?</div></div>
+  <div class="body">
+    <h3>Optional</h3>
+<pre><span class="c">// trả về: có thể rỗng</span>
+Optional&lt;User&gt; tim(String email) { … }
+
+String ten = tim(email)
+    .map(User::ten)              <span class="c">// biến đổi bên trong hộp</span>
+    .orElse(<span class="g">"Khách"</span>);            <span class="c">// giá trị mặc định</span>
+tim(email).ifPresent(u -&gt; guiMail(u));</pre>
+    <ul>
+      <li><code>Optional&lt;T&gt;</code> (Java 8) nói rõ <mark>"có thể không có giá trị"</mark>, giảm <code>NullPointerException</code>.</li>
+      <li>Tạo: <code>of</code> (chắc có), <code>ofNullable</code> (có thể null), <code>empty</code>.</li>
+      <li>Lấy an toàn: <code>orElse</code>, <code>orElseThrow</code>, <code>ifPresent</code>, <code>map</code> thay cho null-check lồng nhau.</li>
+    </ul>
+    <div class="warn"><mark class="g">Dùng cho kiểu trả về</mark>. <mark class="p">Không dùng làm tham số hay field</mark>, và tránh <code>get()</code> khi chưa kiểm tra.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.4</div><div class="q">DI là gì, IoC là gì?</div><div class="q">Vì sao DI dễ test?</div></div>
+  <div class="body">
+    <h3>Dependency Injection</h3>
+<pre><span class="c">// Sai: tự new, dính chặt vào một cài đặt</span>
+<span class="y">class</span> OrderService {
+  <span class="y">private</span> EmailSender s = <span class="y">new</span> SmtpSender();
+}
+
+<span class="c">// Đúng: nhận từ ngoài, phụ thuộc vào interface</span>
+<span class="y">class</span> OrderService {
+  <span class="y">private final</span> EmailSender sender;
+  OrderService(EmailSender sender) { <span class="y">this</span>.sender = sender; }
+}</pre>
+    <ul>
+      <li><mark>DI</mark>: phụ thuộc được <mark>tiêm từ ngoài vào</mark> (qua constructor/setter), lớp không tự <code>new</code>.</li>
+      <li><mark class="b">IoC</mark> (đảo ngược điều khiển): bên ngoài quyết định dùng cài đặt nào.</li>
+      <li><mark class="g">Test thì tiêm mock</mark> thay cho service thật. Spring làm việc tiêm tự động bằng container.</li>
+      <li><mark class="g">Ưu tiên constructor injection</mark>: field <code>final</code>, thiếu phụ thuộc là lỗi ngay.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 4</h4>
+  <ol>
+    <li>Đọc file mà quên đóng: <code>try-with-resources</code> giúp gì?</li>
+    <li>Lỗi "số dư không đủ" nên là checked hay unchecked? Lý lẽ cho mỗi bên?</li>
+    <li>Viết lại <code>if (u != null &amp;&amp; u.getAddr() != null) …</code> bằng Optional.</li>
+    <li>Viết test cho <code>OrderService</code> mà không gửi email thật.</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<div class="chapter">
+  <div class="num">Chương 5</div>
+  <h2>Collections</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Chọn đúng List, Set, Map, Queue</li><li>Dùng generics để an toàn kiểu</li><li>Duyệt và xoá phần tử không gây lỗi</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>ArrayList · HashSet · TreeMap</li><li>ArrayDeque · PriorityQueue · FIFO/LIFO</li><li>Iterator · fail-fast · wildcard</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.1</div><div class="q">Array hay ArrayList?</div><div class="q">Raw type nguy hiểm vì sao?</div></div>
+  <div class="body">
+    <h3>ArrayList &amp; generics</h3>
+<pre>List&lt;String&gt; ds = <span class="y">new</span> ArrayList&lt;&gt;();   <span class="c">// mảng động</span>
+ds.add(<span class="g">"An"</span>); ds.contains(<span class="g">"An"</span>); ds.remove(<span class="g">0</span>);
+String s = ds.get(<span class="g">0</span>);                  <span class="c">// không cần ép kiểu</span>
+
+<span class="y">static</span> &lt;T <span class="y">extends</span> Number&gt; <span class="y">double</span> tong(List&lt;T&gt; xs) { … }
+<span class="c">// wildcard: list kiểu gì cũng nhận</span>
+<span class="y">void</span> inHet(List&lt;?&gt; xs) { … }</pre>
+    <table>
+      <tr><th></th><th>Array</th><th>ArrayList</th></tr>
+      <tr><td>Kích thước</td><td>Cố định</td><td><mark>Tự co giãn</mark></td></tr>
+      <tr><td>Kiểu nguyên thuỷ</td><td>Chứa trực tiếp</td><td>Phải dùng lớp bọc (<code>Integer</code>)</td></tr>
+      <tr><td>API</td><td><code>length</code></td><td><code>add</code> <code>remove</code> <code>contains</code> <code>indexOf</code> <code>size()</code></td></tr>
+    </table>
+    <ul>
+      <li><mark>Generics</mark> (<code>List&lt;String&gt;</code>) <mark>bắt lỗi sai kiểu lúc biên dịch</mark>, lấy ra không phải ép kiểu.</li>
+      <li><mark class="p">Raw type</mark> (<code>List</code> không có <code>&lt;&gt;</code>) chứa <code>Object</code>, dễ gây <code>ClassCastException</code> lúc chạy.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.2</div><div class="q">Hash, Linked, Tree khác nhau?</div><div class="q">Đếm tần suất bằng gì?</div></div>
+  <div class="body">
+    <h3>Set &amp; Map</h3>
+    <table>
+      <tr><th>Lớp</th><th>Thứ tự</th><th>Tốc độ</th></tr>
+      <tr><td><mark class="g"><code>HashSet</code> / <code>HashMap</code></mark></td><td>Không đảm bảo</td><td><mark>O(1)</mark></td></tr>
+      <tr><td><code>LinkedHashSet</code> / <code>LinkedHashMap</code></td><td>Theo thứ tự thêm vào</td><td>O(1)</td></tr>
+      <tr><td><code>TreeSet</code> / <code>TreeMap</code></td><td>Sắp xếp (theo key)</td><td>O(log n), có <code>first</code>, <code>last</code>, truy vấn dải</td></tr>
+    </table>
+<pre>Map&lt;String, Integer&gt; dem = <span class="y">new</span> HashMap&lt;&gt;();
+<span class="y">for</span> (String tu : ds) dem.merge(tu, <span class="g">1</span>, Integer::sum);
+<span class="y">for</span> (<span class="y">var</span> e : dem.entrySet())
+  System.out.println(e.getKey() + <span class="g">"="</span> + e.getValue());</pre>
+    <ul>
+      <li><mark>Set không cho phần tử trùng</mark>: loại trùng và kiểm tra tồn tại nhanh. Hợp, giao, hiệu bằng <code>addAll</code>, <code>retainAll</code>, <code>removeAll</code>.</li>
+      <li><mark>Map lưu cặp key–value</mark>, key duy nhất: <code>put</code>, <code>get</code>, <code>containsKey</code>, <code>getOrDefault</code>.</li>
+    </ul>
+    <div class="warn">Object tự viết làm key của HashMap/HashSet <mark class="p">phải override cả <code>equals</code> và <code>hashCode</code></mark>, không thì "thêm vào rồi tìm không thấy". <code>record</code> tự làm sẵn.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.3</div><div class="q">Vì sao bỏ lớp Stack?</div><div class="q">Lấy theo độ ưu tiên dùng gì?</div></div>
+  <div class="body">
+    <h3>Queue, Deque, Stack</h3>
+<pre>Deque&lt;Integer&gt; stack = <span class="y">new</span> ArrayDeque&lt;&gt;();   <span class="c">// LIFO</span>
+stack.push(<span class="g">1</span>); stack.pop(); stack.peek();
+
+Queue&lt;String&gt; q = <span class="y">new</span> ArrayDeque&lt;&gt;();        <span class="c">// FIFO</span>
+<span class="c">// rỗng thì null, không ném lỗi</span>
+q.offer(<span class="g">"a"</span>); q.poll(); q.peek();
+
+Queue&lt;Task&gt; pq = <span class="y">new</span> PriorityQueue&lt;&gt;(
+    <span class="c">// lấy theo độ ưu tiên</span>
+    Comparator.comparing(Task::uuTien));</pre>
+    <table>
+      <tr><th>Cấu trúc</th><th>Nguyên tắc</th><th>Ứng dụng</th></tr>
+      <tr><td>Queue</td><td>FIFO: vào trước ra trước</td><td>Hàng đợi việc, BFS</td></tr>
+      <tr><td>Stack</td><td>LIFO: vào sau ra trước</td><td>Undo, kiểm tra ngoặc, lịch sử trình duyệt</td></tr>
+      <tr><td>Deque</td><td>Thêm/lấy cả hai đầu, O(1)</td><td>Cửa sổ trượt, undo/redo</td></tr>
+      <tr><td>PriorityQueue</td><td>Theo độ ưu tiên</td><td>Lập lịch, Dijkstra</td></tr>
+    </table>
+    <div class="key"><mark class="g"><code>ArrayDeque</code> làm được cả stack lẫn queue, nhanh.</mark> <mark class="p">Không dùng lớp <code>Stack</code> cũ</mark>: kế thừa <code>Vector</code>, đồng bộ hoá thừa nên chậm.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.4</div><div class="q">Xoá phần tử khi đang duyệt thế nào?</div></div>
+  <div class="body">
+    <h3>Iterator</h3>
+<pre><span class="c">// Sai: ConcurrentModificationException</span>
+<span class="y">for</span> (String s : ds) <span class="y">if</span> (s.isEmpty()) ds.remove(s);
+
+<span class="c">// Đúng</span>
+Iterator&lt;String&gt; it = ds.iterator();
+<span class="y">while</span> (it.hasNext()) <span class="y">if</span> (it.next().isEmpty()) it.remove();
+ds.removeIf(String::isEmpty);         <span class="c">// gọn nhất (Java 8)</span></pre>
+    <ul>
+      <li><mark>Iterator</mark> duyệt mọi collection theo một cách (<code>hasNext</code>/<code>next</code>), không lộ cấu trúc bên trong. <code>for-each</code> dùng Iterator bên dưới.</li>
+      <li><mark class="b">Fail-fast</mark>: <mark class="p">sửa collection trong lúc for-each sẽ ném <code>ConcurrentModificationException</code></mark>.</li>
+      <li><code>ListIterator</code> duyệt hai chiều, chỉ dành cho <code>List</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 5</h4>
+  <ol>
+    <li>Lưu danh sách email đã đăng ký, cần kiểm tra trùng thật nhanh: chọn gì?</li>
+    <li>Bảng xếp hạng luôn sắp theo điểm: dùng Map nào?</li>
+    <li>Kiểm tra chuỗi <code>"{[()]}"</code> cân bằng ngoặc: dùng cấu trúc nào?</li>
+    <li>Vì sao <code>List&lt;int&gt;</code> không biên dịch được?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 6 ================= -->
+<div class="chapter">
+  <div class="num">Chương 6</div>
+  <h2>Đa luồng</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Tạo và điều phối luồng</li><li>Tránh race condition, deadlock, lỗi visibility</li><li>Dùng thread pool và virtual thread</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>Thread · Runnable · start · join</li><li>synchronized · Lock · Atomic · ExecutorService</li><li>JMM · happens-before · volatile · virtual thread</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.1</div><div class="q"><code>start()</code> khác <code>run()</code>?</div><div class="q">Tiến trình khác luồng?</div></div>
+  <div class="body">
+    <h3>Thread</h3>
+<pre><span class="c">// Runnable qua lambda</span>
+Thread t = <span class="y">new</span> Thread(() -&gt; taiFile());
+t.start();     <span class="c">// tạo luồng mới</span>
+t.join();      <span class="c">// chờ t chạy xong (ném InterruptedException)</span></pre>
+    <ul>
+      <li><mark>Gọi <code>start()</code> mới sinh luồng mới.</mark> <mark class="p"><code>run()</code> chỉ chạy tuần tự trong luồng hiện tại.</mark></li>
+      <li>Tiến trình có vùng nhớ riêng. <mark>Các luồng trong một tiến trình dùng chung bộ nhớ</mark> (cùng biến, cùng object): vừa nhanh vừa nguy hiểm.</li>
+      <li><mark class="g">Ưu tiên <code>implements Runnable</code></mark> hơn <code>extends Thread</code> (Java chỉ kế thừa một lớp).</li>
+      <li><code>sleep(ms)</code> cho luồng ngủ. Luồng <code>daemon</code> bị tắt khi hết luồng thường: gọi <code>setDaemon(true)</code> trước <code>start()</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.2</div><div class="q">Vì sao <code>count++</code> không an toàn?</div><div class="q">Tránh deadlock thế nào?</div></div>
+  <div class="body">
+    <h3>Race, lock, thread pool</h3>
+<pre><span class="y">synchronized void</span> tang() { count++; }      <span class="c">// tự khoá, tự mở</span>
+
+lock.lock();
+<span class="y">try</span> { count++; } <span class="y">finally</span> { lock.unlock(); }   <span class="c">// Lock: tự mở</span>
+
+AtomicInteger dem = <span class="y">new</span> AtomicInteger();
+<span class="c">// không cần khoá</span>
+dem.incrementAndGet();
+
+ExecutorService pool = Executors.newFixedThreadPool(<span class="g">4</span>);
+pool.submit(() -&gt; xuLy());
+pool.shutdown();                             <span class="c">// nhớ tắt pool</span></pre>
+    <ul>
+      <li><mark class="b">Race condition</mark>: <code>count++</code> thật ra là 3 bước đọc–cộng–ghi, <mark class="p">hai luồng xen nhau làm mất lượt cộng</mark>.</li>
+      <li><code>synchronized</code> đơn giản. <code>ReentrantLock</code> linh hoạt hơn (tryLock, timeout) nhưng <mark>phải <code>unlock()</code> trong <code>finally</code></mark>.</li>
+      <li><mark class="b">Deadlock</mark>: hai luồng chờ nhau mãi. Tránh bằng cách <mark class="g">luôn khoá theo cùng một thứ tự</mark>.</li>
+      <li><mark class="g">Thread pool</mark> tái dùng luồng, tốt hơn <code>new Thread()</code> liên tục. Có sẵn <code>AtomicInteger</code>, <code>ConcurrentHashMap</code> cho đa luồng.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.3</div><div class="q">Visibility là lỗi gì?</div><div class="q">volatile có thay synchronized được?</div></div>
+  <div class="body">
+    <h3>Memory model &amp; volatile</h3>
+<pre><span class="y">private volatile boolean</span> dangChay = <span class="g">true</span>;
+<span class="c">// thiếu volatile: có thể treo mãi</span>
+<span class="y">void</span> chay() { <span class="y">while</span> (dangChay) { … } }
+<span class="y">void</span> dung() { dangChay = <span class="g">false</span>; }</pre>
+    <ul>
+      <li><mark class="b">JMM</mark> quy định <mark>khi nào một luồng chắc chắn thấy giá trị luồng khác vừa ghi</mark>. Mỗi luồng có thể đọc bản sao cũ trong cache CPU.</li>
+      <li><mark class="b">Happens-before</mark> đảm bảo thấy được thay đổi: thiết lập qua <code>volatile</code>, <code>synchronized</code>, <code>start()</code>/<code>join()</code>.</li>
+    </ul>
+    <table>
+      <tr><th></th><th><code>volatile</code></th><th><code>synchronized</code></th></tr>
+      <tr><td>Visibility</td><td>Có</td><td>Có</td></tr>
+      <tr><td>Atomicity (<code>count++</code>)</td><td><mark class="p">KHÔNG</mark></td><td>Có</td></tr>
+      <tr><td>Chi phí</td><td>Nhẹ, không khoá</td><td>Nặng hơn</td></tr>
+      <tr><td>Dùng khi</td><td>Cờ dừng: một luồng ghi, nhiều luồng đọc</td><td>Cập nhật phụ thuộc giá trị cũ</td></tr>
+    </table>
+    <div class="warn">Lỗi visibility <mark class="p">chạy đúng trên máy mình không có nghĩa là đúng</mark>: phụ thuộc phần cứng, rất khó tái hiện.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.4</div><div class="q">Virtual thread nhẹ vì sao?</div><div class="q">Hợp với tác vụ nào?</div></div>
+  <div class="body">
+    <h3>Virtual thread (Java 21)</h3>
+<pre><span class="y">try</span> (<span class="y">var</span> ex = Executors.newVirtualThreadPerTaskExecutor()) {
+  <span class="y">for</span> (<span class="y">var</span> url : urls) ex.submit(() -&gt; goiApi(url));
+}   <span class="c">// mỗi việc một luồng ảo, tạo hàng triệu cũng được</span></pre>
+    <ul>
+      <li><mark>Luồng siêu nhẹ do JVM quản lý.</mark> Khi chờ I/O, luồng ảo <mark>nhả luồng hệ điều hành</mark> cho việc khác. Platform thread thì gắn 1-1 với luồng OS (nặng).</li>
+      <li><mark class="g">Hợp ứng dụng nhiều I/O</mark> (web server, gọi API, DB): viết code chặn tuần tự dễ đọc mà vẫn chịu tải cao. <mark class="p">Không giúp gì cho tác vụ nặng CPU.</mark></li>
+      <li>Tạo bằng <code>Thread.ofVirtual().start(…)</code> hoặc executor như trên.</li>
+    </ul>
+    <div class="warn"><mark class="p">Đừng gom virtual thread vào pool cố định</mark>. Bài gốc khuyên tránh <code>synchronized</code> quanh đoạn chờ I/O dài (luồng bị "pin"): lỗi này đã được sửa từ <b>Java 24</b> (JEP 491), nhưng vẫn cần nhớ nếu chạy Java 21.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 6</h4>
+  <ol>
+    <li>Hai luồng cùng <code>count++</code> 1000 lần, kết quả hiếm khi ra 2000: vì sao, sửa ba cách?</li>
+    <li>Cờ <code>stop</code> đã gán <code>true</code> mà luồng vẫn chạy: thiếu gì?</li>
+    <li>Server gọi 10.000 API chậm cùng lúc: platform thread hay virtual thread?</li>
+    <li>Luồng A khoá X rồi chờ Y, luồng B khoá Y rồi chờ X: tên lỗi, cách tránh?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 7 ================= -->
+<div class="chapter">
+  <div class="num">Chương 7</div>
+  <h2>Lập trình hàm</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Viết lambda và method reference</li><li>Ghép hàm thành pipeline</li><li>Xử lý dữ liệu bằng Stream API</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>lambda · effectively final · <code>::</code></li><li>Function · Predicate · Consumer · Supplier</li><li>filter · map · collect · groupingBy · lazy</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">7.1</div><div class="q">Functional interface là gì?</div><div class="q">5 interface có sẵn?</div></div>
+  <div class="body">
+    <h3>Lambda &amp; functional interface</h3>
+<pre>Comparator&lt;String&gt; c = (a, b) -&gt; a.length() - b.length();
+<span class="c">// method reference</span>
+Predicate&lt;String&gt; rong = String::isEmpty;
+<span class="c">// tham chiếu constructor</span>
+Supplier&lt;List&lt;String&gt;&gt; tao = ArrayList::<span class="y">new</span>;
+
+<span class="y">@FunctionalInterface</span>
+<span class="c">// đúng 1 method trừu tượng</span>
+<span class="y">interface</span> TinhPhi { <span class="y">double</span> tinh(<span class="y">double</span> gia); }</pre>
+    <table>
+      <tr><th>Interface</th><th>Method</th><th>Vai trò</th></tr>
+      <tr><td><code>Function&lt;T,R&gt;</code></td><td><code>apply</code></td><td>Biến T thành R</td></tr>
+      <tr><td><code>Predicate&lt;T&gt;</code></td><td><code>test</code></td><td>Kiểm tra, trả boolean</td></tr>
+      <tr><td><code>Consumer&lt;T&gt;</code></td><td><code>accept</code></td><td>Làm việc, không trả</td></tr>
+      <tr><td><code>Supplier&lt;T&gt;</code></td><td><code>get</code></td><td>Cung cấp giá trị</td></tr>
+      <tr><td><code>BiFunction&lt;T,U,R&gt;</code></td><td><code>apply</code></td><td>Nhận hai tham số</td></tr>
+    </table>
+    <ul>
+      <li><mark>Functional interface: đúng một method trừu tượng</mark> (default/static không tính). Lambda (Java 8) là cách viết gọn để cài nó.</li>
+      <li><mark class="b">Hàm bậc cao</mark>: nhận hoặc trả về hàm, để <mark>truyền "hành vi"</mark> chứ không chỉ dữ liệu.</li>
+      <li><code>method()</code> là gọi ngay. <code>Lop::method</code> là truyền hành vi để gọi sau.</li>
+    </ul>
+    <div class="warn">Lambda chỉ đọc được biến bên ngoài nếu biến đó là <mark class="p"><code>final</code> hoặc effectively final</mark> (không gán lại sau đó).</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">7.2</div><div class="q"><code>andThen</code> khác <code>compose</code>?</div></div>
+  <div class="body">
+    <h3>Kết hợp hàm</h3>
+<pre>Function&lt;Integer, Integer&gt; x2 = n -&gt; n * <span class="g">2</span>, c3 = n -&gt; n + <span class="g">3</span>;
+x2.andThen(c3).apply(<span class="g">5</span>);   <span class="c">// (5*2)+3 = 13: x2 trước</span>
+x2.compose(c3).apply(<span class="g">5</span>);   <span class="c">// (5+3)*2 = 16: c3 trước</span>
+
+Predicate&lt;User&gt; hopLe = laNguoiLon.and(daXacMinh).negate();</pre>
+    <ul>
+      <li>Ghép hàm nhỏ thành <mark>pipeline</mark>: đầu ra hàm này là đầu vào hàm kia. Dễ đọc, test, tái dùng.</li>
+      <li><mark><code>a.andThen(b)</code>: a trước rồi b</mark> (đọc xuôi). <code>a.compose(b)</code>: b trước rồi a, giống <code>f(g(x))</code>.</li>
+      <li><code>Predicate</code>: <code>and</code>, <code>or</code>, <code>negate</code>. <code>Consumer.andThen</code>: chạy nhiều việc trên cùng một giá trị.</li>
+      <li>Phép ghép <mark>tạo hàm mới, không đổi hàm gốc</mark>: phải gán lại hoặc gọi <code>.apply()</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">7.3</div><div class="q">3 phần của pipeline?</div><div class="q">Stream dùng lại được không?</div></div>
+  <div class="body">
+    <h3>Stream API</h3>
+<pre>Map&lt;String, Long&gt; soDonTheoTP = donHang.stream()   <span class="c">// nguồn</span>
+    <span class="c">// trung gian</span>
+    .filter(d -&gt; d.tong() &gt; <span class="g">100_000</span>)
+    .collect(Collectors.groupingBy(              <span class="c">// kết thúc</span>
+        DonHang::thanhPho, Collectors.counting()));
+
+List&lt;String&gt; ten = users.stream()
+    .map(User::ten).distinct().sorted().toList();</pre>
+    <ul>
+      <li><mark>Nguồn → thao tác trung gian → thao tác kết thúc.</mark> Trung gian: <code>filter</code> <code>map</code> <code>sorted</code> <code>distinct</code> <code>limit</code>. Kết thúc: <code>collect</code> <code>reduce</code> <code>forEach</code> <code>count</code> <code>anyMatch</code> <code>findFirst</code>.</li>
+      <li><mark class="b">Lazy</mark>: <mark class="p">thiếu thao tác kết thúc thì không có gì chạy</mark>. Có thể dừng sớm (<code>findFirst</code>).</li>
+      <li>Stream <mark>không lưu dữ liệu, không đổi dữ liệu gốc, chỉ dùng được một lần</mark>.</li>
+      <li><code>Collectors</code>: <code>toList</code> <code>toSet</code> <code>joining</code> <code>groupingBy</code> <code>counting</code> <code>summingInt</code>.</li>
+    </ul>
+    <div class="warn"><code>parallel()</code> chỉ đáng dùng khi dữ liệu lớn, thao tác độc lập. <mark class="p">Không sửa biến dùng chung bên trong stream song song.</mark></div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 7</h4>
+  <ol>
+    <li>Viết lại <code>new Comparator&lt;User&gt;() {…}</code> so theo tuổi bằng lambda, rồi bằng <code>Comparator.comparing</code>.</li>
+    <li>Vì sao <code>int dem = 0; list.forEach(x -&gt; dem++);</code> không biên dịch?</li>
+    <li>Từ danh sách nhân viên, tính tổng lương theo phòng ban bằng Stream.</li>
+    <li>Stream có <code>.filter(…).map(…)</code> mà không có gì phía sau: in ra được gì?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 8 ================= -->
+<div class="chapter">
+  <div class="num">Chương 8</div>
+  <h2>Core API</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Kiểm tra, tìm chuỗi bằng regex</li><li>Đọc ghi file, gọi HTTP</li><li>Băm mật khẩu, mã hoá dữ liệu đúng cách</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>Pattern · Matcher · \\d</li><li>Reader/Writer · Path · Files · HttpClient</li><li>SHA-256 · salt · bcrypt · AES/GCM</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">8.1</div><div class="q"><code>matches()</code> khác <code>find()</code>?</div><div class="q">Vì sao phải viết <code>\\d</code>?</div></div>
+  <div class="body">
+    <h3>Regex</h3>
+<pre>Pattern p = Pattern.compile(<span class="g">"(\\d{3})-(\\d{4})"</span>);
+Matcher m = p.matcher(<span class="g">"Gọi 090-1234 nhé"</span>);
+<span class="y">if</span> (m.find()) m.group(<span class="g">1</span>);          <span class="c">// "090"</span>
+<span class="c">// khớp TOÀN BỘ chuỗi</span>
+<span class="g">"abc@x.vn"</span>.matches(<span class="g">"[\\w.]+@[\\w.]+"</span>);</pre>
+    <ul>
+      <li><mark><code>matches()</code> khớp toàn bộ chuỗi, <code>find()</code> tìm một đoạn</mark>, <code>group()</code> lấy đoạn vừa khớp (gọi sau <code>find()</code>).</li>
+      <li>Ký hiệu: <code>\d</code> số · <code>\w</code> chữ/số/_ · <code>\s</code> khoảng trắng · <code>.</code> bất kỳ · <code>* + ?</code> lặp · <code>{n}</code> · <code>[]</code> · <code>()</code> · <code>^ $</code>.</li>
+    </ul>
+    <div class="warn">Trong chuỗi Java <mark class="p">phải viết <code>\\d</code> thay vì <code>\d</code></mark>. Khớp dấu chấm thật: <code>\\.</code> (<code>.</code> trơn là "ký tự bất kỳ").</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">8.2</div><div class="q">Byte stream khác character stream?</div><div class="q">File lớn đọc thế nào?</div></div>
+  <div class="body">
+    <h3>I/O &amp; file</h3>
+<pre><span class="c">// không hardcode "C:\\…"</span>
+Path p = Path.of(<span class="g">"data"</span>, <span class="g">"users.csv"</span>);
+List&lt;String&gt; dong = Files.readAllLines(p);  <span class="c">// file nhỏ</span>
+Files.writeString(p, <span class="g">"noi dung"</span>);
+
+<span class="c">// file lớn: từng dòng</span>
+<span class="y">try</span> (<span class="y">var</span> br = Files.newBufferedReader(p)) {
+  String line;
+  <span class="y">while</span> ((line = br.readLine()) != <span class="y">null</span>) xuLy(line);
+}</pre>
+    <table>
+      <tr><th>Loại</th><th>Lớp</th><th>Dùng cho</th></tr>
+      <tr><td>Byte stream</td><td><code>InputStream</code> / <code>OutputStream</code></td><td>Ảnh, video, file nhị phân</td></tr>
+      <tr><td>Character stream</td><td><code>Reader</code> / <code>Writer</code></td><td>Văn bản (hiểu encoding, không lỗi tiếng Việt)</td></tr>
+    </table>
+    <ul>
+      <li>I/O đi theo <mark>dòng chảy</mark>: xử lý file lớn mà không nạp hết vào RAM.</li>
+      <li><mark class="g">Ưu tiên <code>java.nio.file</code> (<code>Path</code>, <code>Files</code>)</mark> hơn lớp <code>File</code> cũ. <code>Path</code> chỉ là đường dẫn, đọc ghi qua <code>Files</code>.</li>
+      <li><code>Scanner</code> đọc bàn phím dễ nhất. <mark class="p">Trộn <code>nextInt()</code> với <code>nextLine()</code> sẽ bị "nuốt" dòng</mark>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">8.3</div><div class="q">Socket gồm gì?</div><div class="q">Gọi API web bằng gì?</div></div>
+  <div class="body">
+    <h3>Mạng</h3>
+<pre><span class="c">// Java 11+</span>
+HttpClient client = HttpClient.newHttpClient();
+HttpRequest req = HttpRequest.newBuilder(URI.create(url))
+    .build();
+HttpResponse&lt;String&gt; res =
+    client.send(req, HttpResponse.BodyHandlers.ofString());
+res.statusCode(); res.body();</pre>
+    <ul>
+      <li><mark>Client gửi yêu cầu, server trả lời</mark>, nối qua <mark class="b">socket</mark> = IP + cổng.</li>
+      <li>TCP: server <code>ServerSocket.accept()</code> chờ kết nối, client <code>new Socket(host, port)</code>. TCP đảm bảo dữ liệu tới đủ và đúng thứ tự.</li>
+      <li><mark class="g">Gọi API web dùng <code>HttpClient</code></mark>, không cần socket thủ công. <code>URI</code>/<code>URL</code> tách protocol, host, port, path, query.</li>
+      <li><code>accept()</code>, <code>readLine()</code> là lệnh chặn (chờ). Chạy server trước client, đóng socket bằng try-with-resources.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">8.4</div><div class="q">Băm khác mã hoá?</div><div class="q">Lưu mật khẩu thế nào?</div></div>
+  <div class="body">
+    <h3>Mật mã</h3>
+    <table>
+      <tr><th></th><th>Băm (hash)</th><th>Mã hoá (encrypt)</th></tr>
+      <tr><td>Chiều</td><td><mark>Một chiều</mark>, không đảo ngược</td><td>Hai chiều, giải được nếu có khoá</td></tr>
+      <tr><td>Lớp Java</td><td><code>MessageDigest</code> (SHA-256)</td><td><code>Cipher</code> (AES)</td></tr>
+      <tr><td>Dùng cho</td><td>Mật khẩu, checksum</td><td>Dữ liệu cần đọc lại</td></tr>
+    </table>
+    <ul>
+      <li><mark>Mật khẩu: băm kèm salt ngẫu nhiên</mark>, <mark class="g">tốt nhất dùng bcrypt/scrypt/Argon2</mark>. SHA-256 thuần quá nhanh, dễ bị dò hàng loạt.</li>
+      <li>AES dùng <mark class="g"><code>AES/GCM/NoPadding</code> kèm IV ngẫu nhiên</mark>. Cùng một khoá để mã hoá và giải mã.</li>
+      <li>Salt và khoá sinh bằng <code>SecureRandom</code>, không phải <code>Random</code>.</li>
+    </ul>
+    <div class="warn"><mark class="p">Không bao giờ tự chế thuật toán</mark>, không dùng MD5/SHA-1 (đã yếu), không hardcode khoá trong code.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 8</h4>
+  <ol>
+    <li>Viết regex kiểm tra số điện thoại 10 chữ số bắt đầu bằng 0.</li>
+    <li>File log 5 GB: <code>readAllLines</code> có ổn không? Đọc thế nào?</li>
+    <li>Vì sao không lưu mật khẩu bằng SHA-256 không salt?</li>
+    <li>Gọi <code>GET /users/1</code> và in status code bằng HttpClient.</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 9 ================= -->
+<div class="chapter">
+  <div class="num">Chương 9</div>
+  <h2>Build &amp; web</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Quản lý dependency và build bằng Maven/Gradle</li><li>Thiết kế REST API cơ bản</li><li>Viết API với Spring Boot, biết các lựa chọn khác</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>pom.xml · GAV · scope · gradlew</li><li>GET/POST · status code · REST</li><li>@RestController · @Service · Quarkus · Javalin</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">9.1</div><div class="q">GAV là gì?</div><div class="q">Maven hay Gradle?</div></div>
+  <div class="body">
+    <h3>Maven, Gradle, Bazel</h3>
+<pre><span class="c">&lt;!-- pom.xml --&gt;</span>
+&lt;dependency&gt;
+  &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+  &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+  &lt;version&gt;5.11.0&lt;/version&gt;
+  <span class="c">&lt;!-- chỉ dùng khi test --&gt;</span>
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+
+<span class="c">// build.gradle.kts</span>
+implementation(<span class="g">"com.google.guava:guava:33.0.0-jre"</span>)</pre>
+    <ul>
+      <li>Build tool <mark>tự tải thư viện (cả phụ thuộc bắc cầu), biên dịch, test, đóng gói</mark> bằng một lệnh. Mỗi thư viện định danh bằng <mark class="b">GAV</mark> <code>groupId:artifactId:version</code>.</li>
+      <li>Vòng đời Maven: <mark>compile → test → package → install → deploy</mark>. Gọi một phase thì các phase trước tự chạy. Thư viện tải về lưu ở <code>~/.m2</code>.</li>
+      <li><code>&lt;scope&gt;</code>: <code>compile</code>, <code>test</code>, <code>provided</code>, <code>runtime</code>. Plugin là thứ thật sự làm việc trong mỗi phase.</li>
+    </ul>
+    <table>
+      <tr><th></th><th>Maven</th><th>Gradle</th><th>Bazel</th></tr>
+      <tr><td>Cấu hình</td><td>XML</td><td>DSL Groovy/Kotlin</td><td>Starlark</td></tr>
+      <tr><td>Mạnh ở</td><td><mark class="g">Dễ học, quy ước sẵn</mark></td><td>Nhanh (cache, daemon), linh hoạt, chuẩn Android</td><td>Monorepo cực lớn, đa ngôn ngữ</td></tr>
+    </table>
+    <div class="key">Người mới học Maven trước. Gradle: <mark class="g">luôn chạy qua <code>./gradlew</code></mark> để cả nhóm cùng một phiên bản, ưu tiên <code>implementation</code> hơn <code>api</code>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">9.2</div><div class="q">Method nào để sửa, xoá?</div><div class="q">401 khác 404?</div></div>
+  <div class="body">
+    <h3>HTTP &amp; REST</h3>
+    <table>
+      <tr><th>Method</th><th>Ý nghĩa</th><th>Ví dụ</th></tr>
+      <tr><td><code>GET</code></td><td>Đọc</td><td><code>GET /users/1</code></td></tr>
+      <tr><td><code>POST</code></td><td>Tạo mới</td><td><code>POST /users</code></td></tr>
+      <tr><td><code>PUT</code> / <code>PATCH</code></td><td>Sửa toàn bộ / một phần</td><td><code>PATCH /users/1</code></td></tr>
+      <tr><td><code>DELETE</code></td><td>Xoá</td><td><code>DELETE /users/1</code></td></tr>
+    </table>
+    <table>
+      <tr><th>Mã</th><th>Nghĩa</th><th>Mã</th><th>Nghĩa</th></tr>
+      <tr><td><code>200</code></td><td>OK</td><td><code>401</code></td><td>Chưa đăng nhập</td></tr>
+      <tr><td><code>201</code></td><td>Đã tạo</td><td><code>404</code></td><td>Không tìm thấy</td></tr>
+      <tr><td><code>400</code></td><td>Dữ liệu gửi lên sai</td><td><code>500</code></td><td>Lỗi phía server</td></tr>
+    </table>
+    <ul>
+      <li>Web framework lo phần chung: nghe request, phân tích URL, đọc dữ liệu, trả response. <mark>Bạn chỉ viết logic nghiệp vụ.</mark></li>
+      <li><mark class="g">REST</mark>: mỗi tài nguyên một đường dẫn danh từ số nhiều (<code>/users</code>), hành động thể hiện bằng method.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">9.3</div><div class="q">Spring Boot "nhanh" nhờ đâu?</div><div class="q">Đọc dữ liệu request bằng gì?</div></div>
+  <div class="body">
+    <h3>Spring Boot</h3>
+<pre><span class="y">@RestController</span>
+<span class="y">@RequestMapping</span>(<span class="g">"/users"</span>)
+<span class="y">class</span> UserController {
+  <span class="c">// constructor injection</span>
+  <span class="y">private final</span> UserService service;
+  UserController(UserService s) { <span class="y">this</span>.service = s; }
+
+  <span class="y">@GetMapping</span>(<span class="g">"/{id}"</span>)
+  User get(<span class="y">@PathVariable</span> Long id) {
+    <span class="y">return</span> service.find(id);
+  }
+
+  <span class="y">@PostMapping</span>
+  User create(<span class="y">@RequestBody</span> UserDto dto) {
+    <span class="y">return</span> service.create(dto);
+  }
+}</pre>
+    <ul>
+      <li>Nhờ <mark>auto-configuration, starter dependency, server nhúng</mark>: chạy bằng <code>java -jar app.jar</code>.</li>
+      <li>Đọc request: <code>@PathVariable</code> (đường dẫn) · <code>@RequestParam</code> (sau <code>?</code>) · <code>@RequestBody</code> (JSON).</li>
+      <li><mark>Phân tầng</mark>: Controller → Service (<code>@Service</code>) → Repository. Cấu hình ở <code>application.properties</code>.</li>
+      <li><mark class="g">Ưu tiên constructor injection</mark> hơn <code>@Autowired</code> trên field.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">9.4</div><div class="q">Khi nào chọn Quarkus, Javalin, Play?</div></div>
+  <div class="body">
+    <h3>Quarkus, Javalin, Play</h3>
+    <table>
+      <tr><th>Framework</th><th>Điểm mạnh</th><th>Hợp với</th></tr>
+      <tr><td><mark class="g">Spring Boot</mark></td><td>Cộng đồng lớn nhất, đủ mọi thứ</td><td>Mặc định khi đi làm</td></tr>
+      <tr><td>Quarkus</td><td>Khởi động mili giây, ít RAM. Dời việc sang lúc build, native image qua GraalVM</td><td>Cloud, serverless, microservice</td></tr>
+      <tr><td>Javalin</td><td>Siêu nhẹ, vài dòng là có server, route bằng hàm</td><td>Học, prototype, app nhỏ</td></tr>
+      <tr><td>Play</td><td>Full-stack, reactive (không chặn), Java và Scala, build bằng <code>sbt</code></td><td>App reactive lớn</td></tr>
+    </table>
+<pre><span class="c">// Javalin</span>
+<span class="y">var</span> app = Javalin.create().start(<span class="g">7070</span>);
+app.get(<span class="g">"/users/{id}"</span>,
+    ctx -&gt; ctx.json(find(ctx.pathParam(<span class="g">"id"</span>))));</pre>
+    <ul>
+      <li>Quarkus dùng chuẩn Jakarta: <code>@Path</code>, <code>@GET</code> (JAX-RS), <code>@Inject</code> (CDI), <mark class="p">không dùng annotation của Spring</mark>.</li>
+      <li>Javalin đọc/ghi qua <code>ctx</code>: <code>pathParam</code>, <code>queryParam</code>, <code>body</code>, <code>json</code>, <code>status</code>. Bảo mật, DB phải tự ghép.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 9</h4>
+  <ol>
+    <li>Thư viện Lombok chỉ cần lúc biên dịch: <code>scope</code> nào hợp?</li>
+    <li>Tạo user thành công nên trả 200 hay 201?</li>
+    <li>Viết endpoint <code>GET /products?keyword=…</code> bằng Spring Boot.</li>
+    <li>Hàm AWS Lambda cần khởi động thật nhanh: chọn framework nào?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 10 ================= -->
+<div class="chapter">
+  <div class="num">Chương 10</div>
+  <h2>Database &amp; logging</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Truy cập DB an toàn bằng JDBC và JPA</li><li>Tránh N+1 và SQL injection</li><li>Ghi log đúng cách với SLF4J</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>PreparedStatement · HikariCP · ORM</li><li>@Entity · JpaRepository · JOIN FETCH</li><li>SLF4J · Logback · appender · Log4Shell</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">10.1</div><div class="q">Vì sao không nối chuỗi SQL?</div><div class="q">executeQuery khác executeUpdate?</div></div>
+  <div class="body">
+    <h3>JDBC</h3>
+<pre>String sql = <span class="g">"SELECT id, ten FROM users WHERE email = ?"</span>;
+<span class="y">try</span> (Connection c = ds.getConnection();
+     PreparedStatement ps = c.prepareStatement(sql)) {
+  ps.setString(<span class="g">1</span>, email);                  <span class="c">// tham số hoá</span>
+  <span class="y">try</span> (ResultSet rs = ps.executeQuery()) {
+    <span class="y">while</span> (rs.next()) rs.getString(<span class="g">"ten"</span>);
+  }
+}</pre>
+    <ul>
+      <li>Dữ liệu trong biến mất khi tắt chương trình: <mark>muốn bền phải lưu vào CSDL</mark>. CSDL quan hệ lưu theo bảng, thao tác bằng SQL.</li>
+      <li><mark>JDBC</mark> là API chuẩn, cấp thấp: tự mở <code>Connection</code>, viết SQL, đọc <code>ResultSet</code>. Đổi DB chỉ đổi driver + URL.</li>
+      <li><code>executeQuery()</code> cho SELECT, <code>executeUpdate()</code> cho INSERT/UPDATE/DELETE.</li>
+      <li><mark class="g">Connection pool HikariCP</mark> tái dùng kết nối (mặc định của Spring Boot).</li>
+    </ul>
+    <div class="warn"><mark class="p">LUÔN dùng <code>PreparedStatement</code> với <code>?</code>, KHÔNG BAO GIỜ nối chuỗi SQL</mark>: <code>"… WHERE email = '" + email + "'"</code> là cửa cho SQL injection.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">10.2</div><div class="q">JPA, Hibernate, Spring Data khác nhau?</div><div class="q">N+1 là gì?</div></div>
+  <div class="body">
+    <h3>Hibernate &amp; Spring Data JPA</h3>
+<pre><span class="y">@Entity</span>
+<span class="y">class</span> User {
+  <span class="y">@Id @GeneratedValue</span> Long id;
+  <span class="y">@Column</span>(unique = <span class="g">true</span>) String email;
+  <span class="c">// bắt buộc có constructor rỗng</span>
+  <span class="y">protected</span> User() {}
+}
+<span class="y">interface</span> UserRepo <span class="y">extends</span> JpaRepository&lt;User, Long&gt; {
+  <span class="c">// tự sinh truy vấn</span>
+  Optional&lt;User&gt; findByEmail(String email);
+  <span class="y">@Query</span>(<span class="g">"SELECT u FROM User u JOIN FETCH u.orders"</span>
+       + <span class="g">" WHERE u.id = :id"</span>)
+  User layKemDon(<span class="y">@Param</span>(<span class="g">"id"</span>) Long id);
+}</pre>
+    <table>
+      <tr><th>Tên</th><th>Là gì</th></tr>
+      <tr><td>JPA</td><td><mark>Chuẩn</mark> (bộ interface, annotation)</td></tr>
+      <tr><td>Hibernate</td><td><mark>Bản hiện thực</mark> phổ biến nhất của JPA (ORM)</td></tr>
+      <tr><td>Spring Data JPA</td><td><mark>Lớp tiện ích</mark> trên cùng: chỉ khai interface là có CRUD, phân trang</td></tr>
+      <tr><td>EBean</td><td>ORM kiểu Active Record: <code>user.save()</code>. Dễ học, ít phổ biến</td></tr>
+    </table>
+    <ul>
+      <li><mark class="b">ORM</mark> ánh xạ class ↔ bảng, tự sinh SQL. Đặt tên hàm như <code>findByEmailAndStatus</code> là có truy vấn.</li>
+      <li>Repository tiêm vào <code>@Service</code> qua constructor, method ghi dữ liệu đánh <code>@Transactional</code>.</li>
+    </ul>
+    <div class="warn"><mark class="p">N+1</mark>: lấy 100 user rồi truy cập <code>user.getOrders()</code> từng người sinh 101 câu SQL. Sửa bằng <code>JOIN FETCH</code> hoặc entity graph. Truy cập quan hệ lazy sau khi session đóng → <code>LazyInitializationException</code>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">10.3</div><div class="q">Facade khác implementation?</div><div class="q">Vì sao dùng <code>{}</code>?</div></div>
+  <div class="body">
+    <h3>SLF4J &amp; Logback</h3>
+<pre><span class="y">private static final</span> Logger log =
+    <span class="c">// org.slf4j.Logger</span>
+    LoggerFactory.getLogger(OrderService.<span class="y">class</span>);
+
+log.info(<span class="g">"Tạo đơn {} cho user {}"</span>, orderId, userId);
+<span class="c">// exception để CUỐI</span>
+log.error(<span class="g">"Thanh toán lỗi, đơn {}"</span>, orderId, e);</pre>
+    <ul>
+      <li><mark>SLF4J là facade</mark> (ổ cắm chuẩn), <mark class="p">tự nó không ghi log</mark>. <mark>Logback/Log4j2 là implementation</mark> ghi log thật.</li>
+      <li><mark class="g">Placeholder <code>{}</code></mark> thay cho nối chuỗi: chỉ ghép chuỗi khi log thật sự được ghi.</li>
+      <li>Level từ thấp đến cao: <code>TRACE</code> <code>DEBUG</code> <code>INFO</code> <code>WARN</code> <code>ERROR</code>. Đặt ngưỡng để lọc.</li>
+      <li><mark>Logback là mặc định của Spring Boot</mark>, cấu hình ở <code>logback-spring.xml</code>: <code>Appender</code> (ghi đi đâu), <code>Pattern</code> (định dạng), <code>RollingFileAppender</code> + <code>maxHistory</code> (xoay và xoá file cũ), level theo package.</li>
+    </ul>
+    <div class="warn"><mark class="p">Không dùng <code>System.out.println</code> trong dự án thật</mark> (không level, không ra file). <mark class="p">Không log mật khẩu, số thẻ.</mark> Import nhầm <code>java.util.logging.Logger</code> là lỗi hay gặp.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">10.4</div><div class="q">Log4j2 mạnh ở đâu?</div><div class="q">Log4Shell là gì?</div></div>
+  <div class="body">
+    <h3>Log4j2 &amp; TinyLog</h3>
+    <table>
+      <tr><th></th><th>Logback</th><th>Log4j2</th><th>TinyLog</th></tr>
+      <tr><td>Mạnh ở</td><td>Mặc định Spring Boot</td><td><mark>Hiệu năng cao</mark>, async logger (LMAX Disruptor)</td><td>Siêu nhẹ, gọi thẳng <code>Logger.info</code></td></tr>
+      <tr><td>Cấu hình</td><td><code>logback.xml</code></td><td><code>log4j2.xml</code></td><td><code>tinylog.properties</code></td></tr>
+      <tr><td>Exception</td><td>Tham số cuối</td><td>Tham số cuối</td><td><mark class="p">Tham số ĐẦU</mark>: <code>Logger.error(e, "…")</code></td></tr>
+      <tr><td>Hợp với</td><td>Đa số dự án</td><td>Hệ thống log nhiều</td><td>CLI, app nhỏ, demo</td></tr>
+    </table>
+    <ul>
+      <li>Dùng Log4j2 trong Spring Boot: <mark>gỡ Logback</mark> rồi thêm <code>spring-boot-starter-log4j2</code>, không để cả hai.</li>
+      <li><code>additivity="false"</code> để log không bị in trùng ở logger con và root.</li>
+    </ul>
+    <div class="warn"><mark class="p">Log4Shell (CVE-2021-44228)</mark>: lỗ hổng cho phép chạy code từ xa qua chuỗi log. <mark class="g">Luôn dùng Log4j2 từ 2.17.1 trở lên.</mark></div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 10</h4>
+  <ol>
+    <li>Sửa đoạn <code>"SELECT * FROM users WHERE name = '" + name + "'"</code> cho an toàn.</li>
+    <li>Trang danh sách 50 bài viết chạy 51 câu SQL: tên lỗi, cách sửa?</li>
+    <li>Vì sao <code>log.debug("x=" + tinhNang())</code> vẫn tốn CPU khi tắt DEBUG?</li>
+    <li>Chỉ thêm <code>slf4j-api</code> vào project mà không thấy log nào: thiếu gì?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 11 ================= -->
+<div class="chapter">
+  <div class="num">Chương 11</div>
+  <h2>Testing &amp; tài liệu</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Viết unit test JUnit 5 theo AAA</li><li>Mock phụ thuộc bằng Mockito</li><li>Test tích hợp, API, tải; viết Javadoc</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>@Test · assertEquals · @ParameterizedTest</li><li>@Mock · when · verify · Testcontainers</li><li>REST Assured · JMeter · Gherkin · /** */</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">11.1</div><div class="q">AAA là gì?</div><div class="q">Thứ tự tham số assertEquals?</div></div>
+  <div class="body">
+    <h3>Unit test &amp; JUnit 5</h3>
+<pre><span class="y">class</span> GioHangTest {
+  <span class="y">@Test</span>
+  <span class="y">void</span> tinhTongCoGiamGia() {
+    <span class="y">var</span> gio = <span class="y">new</span> GioHang();               <span class="c">// Arrange</span>
+    gio.them(<span class="y">new</span> Sp(<span class="g">"A"</span>, <span class="g">100</span>));
+    <span class="y">long</span> tong = gio.tong(<span class="g">0.1</span>);            <span class="c">// Act</span>
+    <span class="c">// Assert: mong đợi TRƯỚC</span>
+    assertEquals(<span class="g">90</span>, tong);
+  }
+  <span class="y">@ParameterizedTest</span> <span class="y">@ValueSource</span>(ints = {-<span class="g">1</span>, -<span class="g">5</span>})
+  <span class="y">void</span> tuChoiSoAm(<span class="y">int</span> n) {
+    assertThrows(IllegalArgumentException.<span class="y">class</span>,
+        () -&gt; <span class="y">new</span> Sp(<span class="g">"A"</span>, n));
+  }
+}</pre>
+    <ul>
+      <li>Unit test kiểm tra <mark>một đơn vị nhỏ, chạy độc lập và nhanh</mark>. Viết theo <mark class="b">AAA</mark>: Arrange – Act – Assert.</li>
+      <li>Tiêu chí <mark class="b">FIRST</mark>: Fast, Independent, Repeatable, Self-validating, Timely. Mỗi test kiểm một điều.</li>
+      <li><mark class="b">TDD</mark>: viết test trước, theo vòng Red → Green → Refactor.</li>
+      <li><code>@BeforeEach</code>/<code>@AfterEach</code> chạy quanh mỗi test. <code>@BeforeAll</code>/<code>@AfterAll</code> chạy một lần, phải <code>static</code>.</li>
+    </ul>
+    <div class="warn">Import <mark class="g"><code>org.junit.jupiter.api.*</code></mark>, <mark class="p">đừng trộn với JUnit 4</mark> (<code>org.junit.*</code>). Tránh test phụ thuộc giờ hệ thống hay số ngẫu nhiên (flaky).</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">11.2</div><div class="q">Stub khác verify?</div><div class="q">Ba annotation hay đi cùng?</div></div>
+  <div class="body">
+    <h3>Mockito</h3>
+<pre><span class="y">@ExtendWith</span>(MockitoExtension.<span class="y">class</span>)
+<span class="y">class</span> OrderServiceTest {
+  <span class="y">@Mock</span> PaymentGateway gateway;
+  <span class="y">@InjectMocks</span> OrderService service;
+
+  <span class="y">@Test</span>
+  <span class="y">void</span> thanhToanThanhCong() {
+    when(gateway.charge(<span class="g">100</span>)).thenReturn(<span class="g">true</span>);   <span class="c">// stub</span>
+    service.datHang(<span class="g">100</span>);
+    <span class="c">// đã gọi đúng 1 lần</span>
+    verify(gateway, times(<span class="g">1</span>)).charge(<span class="g">100</span>);
+  }
+}</pre>
+    <ul>
+      <li><mark>Mock là đối tượng đóng thế</mark> cho DB, API, email: test riêng logic một lớp, nhanh và ổn định.</li>
+      <li><mark class="b">Stub</mark> (<code>when…thenReturn</code>) dạy mock trả gì. <mark class="b">Verify</mark> kiểm tra method đã được gọi (<code>times(n)</code>, <code>never()</code>).</li>
+    </ul>
+    <div class="warn">Stub thừa → <code>UnnecessaryStubbingException</code>. <mark class="p">Verify quá chi tiết làm test gãy mỗi lần refactor</mark>: chỉ verify điều quan trọng với nghiệp vụ.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">11.3</div><div class="q">Integration test bắt lỗi gì unit test bỏ sót?</div><div class="q">Testcontainers cần gì?</div></div>
+  <div class="body">
+    <h3>Integration &amp; API test</h3>
+<pre><span class="y">@SpringBootTest</span> <span class="y">@Testcontainers</span>
+<span class="y">class</span> UserRepoIT {
+  <span class="y">@Container</span> <span class="y">static</span> PostgreSQLContainer&lt;?&gt; db =
+      <span class="c">// DB thật trong Docker</span>
+      <span class="y">new</span> PostgreSQLContainer&lt;&gt;(<span class="g">"postgres:16"</span>);
+}
+
+<span class="c">// REST Assured</span>
+given().contentType(JSON).body(dto)
+.when().post(<span class="g">"/users"</span>)
+.then().statusCode(<span class="g">201</span>).body(<span class="g">"email"</span>, equalTo(<span class="g">"a@x.vn"</span>));</pre>
+    <ul>
+      <li><mark>Integration test ghép nhiều phần với phụ thuộc THẬT</mark>: bắt được SQL sai, mapping sai mà mock không thấy.</li>
+      <li><code>@SpringBootTest</code> khởi động cả app: <mark class="p">chậm, đừng lạm dụng</mark>.</li>
+      <li><mark class="g">Testcontainers</mark> chạy PostgreSQL, Redis… thật trong container tạm (máy cần Docker).</li>
+      <li><mark class="b">REST Assured</mark>: <code>given → when → then</code>. Test cả ca thành công lẫn lỗi (400, 404). Server phải đang chạy.</li>
+      <li><mark>Kim tự tháp test</mark>: nhiều unit, vừa phải integration, ít E2E. Mỗi test tự tạo và dọn dữ liệu của nó.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">11.4</div><div class="q">TestNG assertEquals khác JUnit?</div><div class="q">Load test khác stress test?</div></div>
+  <div class="body">
+    <h3>TestNG, JMeter, Cucumber</h3>
+    <table>
+      <tr><th>Công cụ</th><th>Để làm gì</th><th>Ghi nhớ</th></tr>
+      <tr><td>TestNG</td><td>Test automation (Selenium): <code>groups</code>, chạy song song, <code>@DataProvider</code>, <code>priority</code></td><td><mark class="p"><code>assertEquals(thựcTế, mongĐợi)</code>: NGƯỢC với JUnit</mark>. Gradle cần <code>useTestNG()</code></td></tr>
+      <tr><td>JMeter</td><td>Test hiệu năng, tải</td><td>Thread Group → Sampler → Listener. Chạy thật bằng <code>jmeter -n -t</code> (không GUI)</td></tr>
+      <tr><td>Cucumber</td><td>BDD: kịch bản bằng ngôn ngữ tự nhiên</td><td>File <code>.feature</code> (Gherkin) + step definition <code>@Given/@When/@Then</code>, cấu hình đúng <code>glue</code></td></tr>
+    </table>
+    <ul>
+      <li>JMeter đo <mark>response time, throughput, error rate</mark>. Loại test: load (tải bình thường), stress (vượt ngưỡng), spike (tăng đột ngột), soak (kéo dài).</li>
+      <li>JMeter <mark class="g">thêm Assertion</mark> để không tính nhầm trang lỗi là "thành công".</li>
+      <li>BDD là <mark>ngôn ngữ chung</mark> giữa dev, tester, nghiệp vụ. Dùng cho luồng quan trọng, <mark class="p">không thay unit test</mark>.</li>
+    </ul>
+<pre><span class="y">Scenario</span>: Rút tiền khi đủ số dư
+  <span class="y">Given</span> tài khoản có 500 nghìn
+  <span class="y">When</span> tôi rút 200 nghìn
+  <span class="y">Then</span> số dư còn 300 nghìn</pre>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">11.5</div><div class="q">Javadoc đọc loại comment nào?</div><div class="q">Tag hay dùng?</div></div>
+  <div class="body">
+    <h3>Javadoc</h3>
+<pre><span class="c">/**
+ * Tính tổng tiền giỏ hàng sau giảm giá.
+ *
+ * @param tiLe tỉ lệ giảm, từ 0 đến 1
+ * @return tổng tiền đã giảm, đơn vị đồng
+ * @throws IllegalArgumentException nếu tiLe ngoài [0, 1]
+ * @see GioHang#them(Sp)
+ */</span>
+<span class="y">public long</span> tong(<span class="y">double</span> tiLe) { … }</pre>
+    <ul>
+      <li>Javadoc <mark>chỉ đọc comment mở bằng <code>/**</code></mark> (hai sao), đặt sát trên phần tử.</li>
+      <li><mark>Câu đầu tiên (đến dấu chấm) là phần tóm tắt.</mark></li>
+      <li>Block tag: <code>@param</code> <code>@return</code> <code>@throws</code> <code>@since</code> <code>@deprecated</code> <code>@see</code> <code>@author</code>. Inline: <code>{@link …}</code>, <code>{@code …}</code>.</li>
+      <li>Sinh HTML: <code>javadoc -d docs *.java</code> (thêm <code>-author</code>, <code>-version</code>, <code>-private</code> khi cần).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 11</h4>
+  <ol>
+    <li>Viết test JUnit 5 cho hàm <code>laNamNhuan(int nam)</code> với nhiều bộ dữ liệu.</li>
+    <li>Test <code>DangKyService</code> mà không gửi email thật: mock gì, verify gì?</li>
+    <li>Câu query JPA chạy đúng trên H2 nhưng lỗi trên PostgreSQL: loại test nào bắt được?</li>
+    <li>Chuyển từ JUnit sang TestNG, test "đỏ" hàng loạt dù logic đúng: nghi ngờ gì trước?</li>
+  </ol>
+</div>
+
+<!-- ================= PHỤ LỤC A ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục A · tra nhanh khi code</small>Cheat sheet</div>
+  <div class="cheat">
+    <div class="grp"><h4>Chọn collection</h4><table>
+      <tr><td><code>ArrayList</code></td><td>Danh sách, truy cập theo chỉ số</td></tr>
+      <tr><td><code>HashSet</code></td><td>Không trùng, tra nhanh</td></tr>
+      <tr><td><code>TreeSet</code></td><td>Không trùng, có thứ tự</td></tr>
+      <tr><td><code>HashMap</code></td><td>Key–value nhanh</td></tr>
+      <tr><td><code>LinkedHashMap</code></td><td>Giữ thứ tự thêm</td></tr>
+      <tr><td><code>TreeMap</code></td><td>Sắp theo key</td></tr>
+      <tr><td><code>ArrayDeque</code></td><td>Stack và queue</td></tr>
+      <tr><td><code>PriorityQueue</code></td><td>Lấy theo ưu tiên</td></tr>
+      <tr><td><code>ConcurrentHashMap</code></td><td>Map đa luồng</td></tr></table></div>
+    <div class="grp"><h4>Từ khoá dễ nhầm</h4><table>
+      <tr><td><code>==</code> / <code>equals</code></td><td>Địa chỉ / nội dung</td></tr>
+      <tr><td><code>throw</code> / <code>throws</code></td><td>Ném / khai báo</td></tr>
+      <tr><td><code>final</code> / <code>finally</code></td><td>Khoá / khối luôn chạy</td></tr>
+      <tr><td><code>extends</code> / <code>implements</code></td><td>Lớp / interface</td></tr>
+      <tr><td><code>start()</code> / <code>run()</code></td><td>Luồng mới / chạy tại chỗ</td></tr>
+      <tr><td><code>length</code> / <code>length()</code> / <code>size()</code></td><td>Mảng / String / List</td></tr>
+      <tr><td><code>volatile</code> / <code>synchronized</code></td><td>Visibility / cả atomic</td></tr></table></div>
+    <div class="grp wide"><h4>Stream hay dùng</h4><table>
+      <tr><td><code>.filter(x -&gt; …).map(X::y).toList()</code></td><td>Lọc rồi biến đổi</td></tr>
+      <tr><td><code>.collect(Collectors.groupingBy(X::k, Collectors.counting()))</code></td><td>Đếm theo nhóm</td></tr>
+      <tr><td><code>.collect(Collectors.toMap(X::id, x -&gt; x))</code></td><td>Danh sách thành Map</td></tr>
+      <tr><td><code>.mapToInt(X::gia).sum()</code> · <code>.average()</code> · <code>.max()</code></td><td>Tính tổng, trung bình, lớn nhất</td></tr>
+      <tr><td><code>.sorted(Comparator.comparing(X::ten).reversed())</code></td><td>Sắp xếp giảm dần</td></tr>
+      <tr><td><code>.anyMatch(…)</code> · <code>.findFirst()</code> · <code>.distinct()</code> · <code>.limit(n)</code></td><td>Kiểm tra, lấy đầu, bỏ trùng, giới hạn</td></tr>
+      <tr><td><code>Collectors.joining(", ")</code></td><td>Nối chuỗi</td></tr></table></div>
+    <div class="grp"><h4>Functional interface</h4><table>
+      <tr><td><code>Function&lt;T,R&gt;</code></td><td><code>apply</code>: T → R</td></tr>
+      <tr><td><code>Predicate&lt;T&gt;</code></td><td><code>test</code>: T → bool</td></tr>
+      <tr><td><code>Consumer&lt;T&gt;</code></td><td><code>accept</code>: T → ∅</td></tr>
+      <tr><td><code>Supplier&lt;T&gt;</code></td><td><code>get</code>: ∅ → T</td></tr>
+      <tr><td><code>Runnable</code></td><td><code>run</code>: ∅ → ∅</td></tr></table></div>
+    <div class="grp"><h4>Mốc phiên bản</h4><table>
+      <tr><td>Java 8</td><td>Lambda, Stream, Optional</td></tr>
+      <tr><td>Java 9</td><td>Module (JPMS)</td></tr>
+      <tr><td>Java 10–11</td><td><code>var</code>, <code>HttpClient</code></td></tr>
+      <tr><td>Java 14–16</td><td>Switch <code>-&gt;</code>, record</td></tr>
+      <tr><td>Java 21 LTS</td><td>Virtual thread</td></tr></table></div>
+  </div>
+</section>
+
+<!-- ================= PHỤ LỤC B ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục B · đọc stack trace, biết cách sửa</small>Exception hay gặp</div>
+  <table>
+    <tr><th style="width:36%">Exception</th><th>Thường do · cách sửa</th></tr>
+    <tr><td><code>NullPointerException</code></td><td>Gọi method trên biến <code>null</code>. Khởi tạo đủ, kiểm tra null ở biên, trả <code>Optional</code></td></tr>
+    <tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>Chỉ số ≥ <code>length</code> hoặc âm. Vòng lặp dùng <code>&lt;</code> chứ không <code>&lt;=</code></td></tr>
+    <tr><td><code>StringIndexOutOfBoundsException</code></td><td><code>charAt</code>, <code>substring</code> vượt độ dài chuỗi</td></tr>
+    <tr><td><code>NumberFormatException</code></td><td><code>Integer.parseInt("abc")</code> hoặc chuỗi có khoảng trắng. <code>trim()</code> và bắt lỗi</td></tr>
+    <tr><td><code>ArithmeticException</code></td><td>Chia số nguyên cho 0</td></tr>
+    <tr><td><code>ClassCastException</code></td><td>Ép sai kiểu, thường do raw type. Dùng generics, <code>instanceof</code> trước khi ép</td></tr>
+    <tr><td><code>ConcurrentModificationException</code></td><td>Sửa collection trong lúc for-each. Dùng <code>iterator.remove()</code> hoặc <code>removeIf</code></td></tr>
+    <tr><td><code>UnsupportedOperationException</code></td><td>Sửa list bất biến (<code>List.of</code>, <code>Arrays.asList</code> khi thêm/xoá). Bọc <code>new ArrayList&lt;&gt;(…)</code></td></tr>
+    <tr><td><code>IllegalArgumentException</code></td><td>Tham số không hợp lệ: tự ném khi validate đầu method</td></tr>
+    <tr><td><code>IllegalStateException</code></td><td>Gọi method sai thời điểm (ví dụ dùng lại stream đã chạy xong)</td></tr>
+    <tr><td><code>NoSuchElementException</code></td><td><code>iterator.next()</code> khi hết, <code>Optional.get()</code> khi rỗng</td></tr>
+    <tr><td><code>InputMismatchException</code></td><td><code>Scanner.nextInt()</code> gặp chữ</td></tr>
+    <tr><td><code>InterruptedException</code></td><td>Luồng bị ngắt khi <code>sleep</code>/<code>join</code>. Đừng nuốt: gọi lại <code>Thread.currentThread().interrupt()</code></td></tr>
+    <tr><td><code>StackOverflowError</code></td><td>Đệ quy không có điểm dừng, hoặc <code>toString</code>/<code>equals</code> gọi vòng qua lại</td></tr>
+    <tr><td><code>OutOfMemoryError</code></td><td>Nạp file lớn vào RAM, collection static phình mãi. Đọc theo dòng, dọn cache</td></tr>
+    <tr><td><code>LazyInitializationException</code></td><td>Truy cập quan hệ lazy của entity sau khi session đóng. <code>JOIN FETCH</code> hoặc trả DTO</td></tr>
+    <tr><td><code>UnnecessaryStubbingException</code></td><td>Mockito: stub không được dùng tới. Xoá stub thừa</td></tr>
+  </table>
+
+  <div class="box" style="margin-top:5mm; background:#f6f3ea; border-left:4px solid #9a917c; font-size:8.8pt;">
+    <b>Về cách trình bày:</b> sổ tay dùng cùng khuôn với các sổ Git, JavaScript, TypeScript, React, Next.js: ghi chú Cornell, mở chương bằng mục tiêu, kết chương bằng câu hỏi tự kiểm tra, phụ lục tra cứu nhanh. Nội dung tóm từ 86 bài Java trên site, một số bài nhỏ được gộp chung một mục. Chi tiết và ví dụ đầy đủ xem bài gốc.
+  </div>
+</section>
+
+<!-- ================= TRANG GHI CHÚ ================= -->
+<section class="page">
+  <div class="section-title"><small>của riêng bạn</small>Ghi chú của tôi</div>
+  <div style="height:205mm; background: repeating-linear-gradient(transparent 0 9mm, #d9d1bd 9mm calc(9mm + 1px));"></div>
+</section>
+
+</body>
+</html>

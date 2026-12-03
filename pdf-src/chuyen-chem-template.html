@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sổ tay chuyện chêm tiếng Anh</title>
+<!-- File khuôn: gen_chuyen_chem.py đổ dữ liệu vào các chỗ {{...}} -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="so-tay.css">
+<style>
+  @page { @bottom-right { content: "Sổ tay chuyện chêm"; } }
+  :root { --accent: #2e7d6b; --accent-soft: #e2f1ec; }
+  .goals.one { grid-template-columns: 1fr; }
+  .goals.one ul { columns: 2; column-gap: 8mm; }
+  .unit .cue .q:first-of-type { font-family: "Patrick Hand", cursive; font-size: 10.5pt; color: #3d4350; }
+  .story p { margin: 0 0 2mm; line-height: 1.6; text-align: justify; }
+  .vocab { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 2mm; }
+  table.voc { font-size: 7.6pt; margin: 0; }
+  table.voc td { padding: .7mm 1.2mm; vertical-align: top; }
+  table.voc td.n { color: #9aa0ab; width: 4mm; text-align: right; }
+  table.voc td.ipa { font-family: "Be Vietnam Pro", sans-serif; color: #6b7280; white-space: nowrap; }
+  table.voc i { color: #8a8f99; font-weight: 400; }
+  .phr { font-size: 8.4pt; margin-top: 2mm; }
+  .phr ul { columns: 2; column-gap: 6mm; margin: 1mm 0 0; padding-left: 4mm; }
+  .phr li { break-inside: avoid; margin-bottom: .6mm; }
+  .unitpage { break-before: page; }
+  .unitpage.first { break-before: page; }
+  .unitpage .lesson { border-bottom: none; margin-bottom: 0; }
+  .unitpage .vocab, .unitpage .phr { break-inside: avoid; }
+  .review { break-before: page; }
+  ol.quiz { columns: 2; column-gap: 8mm; font-size: 9pt; }
+  ol.quiz li { margin-bottom: 1.6mm; break-inside: avoid; }
+  .ans { font-size: 7.4pt; color: #8a8f99; transform: rotate(180deg); text-align: right; margin-top: 2mm; }
+  .idx { columns: 4; column-gap: 4mm; font-size: 7.4pt; line-height: 1.38; }
+  .idx div { break-inside: avoid; display: flex; justify-content: space-between; border-bottom: 1px dotted #ddd6c4; }
+  .idx span { color: var(--accent); font-weight: 600; padding-left: 1mm; }
+  .bw .idx span { color: #000; }
+  .demo { font-size: 11pt; line-height: 1.7; padding: 4mm 5mm; border: 1px dashed var(--line); border-radius: 6px; margin: 3mm 0; }
+</style>
+<script>if (location.hash === "#in") document.documentElement.classList.add("bw");</script>
+</head>
+<body>
+
+<!-- ================= BÌA ================= -->
+<section class="cover">
+  <div class="tape"></div>
+  <div class="inner">
+    <div class="kicker">sổ tay từ vựng · học qua truyện</div>
+    <h1>Chuyện <span>chêm</span><br>tiếng Anh</h1>
+    <div class="sub">Unit {{FIRST}}–{{LAST}}, {{TOTAL}} từ vựng. Mỗi unit là một mẩu chuyện tiếng Việt có <mark>chêm 24 từ tiếng Anh</mark> đúng thứ tự bảng từ: đọc chuyện là nhớ từ.</div>
+    <svg class="graph" width="118mm" height="30mm" viewBox="0 0 520 130">
+      <g font-family="Be Vietnam Pro" font-size="19" fill="#1f2430">
+        <text x="10" y="45">Tôi bị</text>
+        <text x="150" y="45">vì</text>
+        <text x="255" y="45">dậy muộn, lỡ cả</text>
+        <text x="10" y="100">mà vẫn cười</text>
+        <text x="220" y="100">.</text>
+      </g>
+      <g stroke="#1f2430" stroke-width="2.5">
+        <rect class="soft" x="68" y="22" width="76" height="32" rx="6" fill="#fff08a"/>
+        <rect class="soft" x="176" y="22" width="74" height="32" rx="6" fill="#fff08a"/>
+        <rect class="soft" x="408" y="22" width="88" height="32" rx="6" fill="#fff08a"/>
+        <rect class="acc" x="125" y="77" width="90" height="32" rx="6" fill="#2e7d6b"/>
+      </g>
+      <g font-family="JetBrains Mono" font-size="16" text-anchor="middle">
+        <text x="106" y="44" fill="#1f2430">tired</text>
+        <text x="213" y="44" fill="#1f2430">late</text>
+        <text x="452" y="44" fill="#1f2430">flight</text>
+        <text x="170" y="99" fill="#fff">happily</text>
+      </g>
+    </svg>
+  </div>
+  <div class="stamp">ĐỌC TRUYỆN → ĐOÁN NGHĨA<br>→ CHE BẢNG → NHỚ TỪ</div>
+  <div class="meta">Tóm từ mục <b>Từ vựng tiếng Anh</b> trên site học tập · bản in 12/2026</div>
+</section>
+
+<!-- ================= HƯỚNG DẪN ĐỌC ================= -->
+<section>
+  <div class="section-title"><small>trước khi đọc</small>Cách học bằng chuyện chêm</div>
+  <p><b>Chuyện chêm</b> là chuyện kể bằng tiếng Việt nhưng <mark>thay một số từ bằng tiếng Anh</mark>. Não bạn dựa vào ngữ cảnh để đoán nghĩa, nên từ được nhớ kèm một hình ảnh, một tình huống, thay vì một dòng khô khan trong danh sách.</p>
+  <div class="demo">Sáng ra sân bay thì <mark>disappointed</mark>, vì <mark>flight</mark> bị <mark>delay</mark> hai tiếng.</div>
+  <ol>
+    <li><b>Đọc chuyện một lượt</b>, gặp từ in đậm thì đoán nghĩa theo câu, đừng dừng lại tra.</li>
+    <li><b>Che bảng từ</b> bên dưới, đọc lại và nói nghĩa từng từ in đậm.</li>
+    <li><b>Mở bảng ra đối chiếu</b>, đọc to phiên âm. Từ nào sai thì đánh dấu bút chì.</li>
+    <li><b>Hôm sau</b> chỉ đọc chuyện, không nhìn bảng. Cuối mỗi chương có bài tự kiểm tra.</li>
+  </ol>
+  <div class="sticky">Cột trái mỗi unit ghi bối cảnh câu chuyện. Nhân vật luôn là "tôi" và "bạn gái tôi", nên các chuyện nối nhau như nhật ký của một cặp đôi.</div>
+
+</section>
+<section class="page">
+  <div class="section-title"><small>lộ trình</small>Mục lục</div>
+  <div class="toc">{{TOC}}</div>
+</section>
+
+{{CHAPTERS}}
+
+{{INDEX}}
+
+<!-- ================= TRANG GHI CHÚ ================= -->
+<section class="page">
+  <div class="section-title"><small>của riêng bạn</small>Từ tôi hay quên</div>
+  <div style="height:205mm; background: repeating-linear-gradient(transparent 0 9mm, #d9d1bd 9mm calc(9mm + 1px));"></div>
+</section>
+
+</body>
+</html>

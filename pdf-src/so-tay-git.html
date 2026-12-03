@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sổ tay ghi chú Git</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="so-tay.css">
+<style>@page { @bottom-right { content: "Sổ tay Git"; } }</style>
+<script>if (location.hash === "#in") document.documentElement.classList.add("bw");</script>
+</head>
+<body>
+
+<!-- ================= BÌA ================= -->
+<section class="cover">
+  <div class="tape"></div>
+  <div class="inner">
+    <div class="kicker">sổ tay ghi chú · bản tóm gọn</div>
+    <h1>Học <span>Git</span><br>từ gốc đến ngọn</h1>
+    <div class="sub">25 bài trong 5 chương, mỗi bài gói lại thành một trang ghi chú: ý chính được <mark>tô dạ quang</mark>, lệnh hay dùng xếp thành bảng, lỗi hay gặp đóng khung đỏ.</div>
+    <svg class="graph" width="118mm" height="29mm" viewBox="0 0 520 125">
+      <g stroke="#1f2430" stroke-width="3" fill="none">
+        <path d="M20 90 H500"/>
+        <path d="M120 90 C150 90 150 35 190 35 H330 C370 35 370 90 400 90"/>
+      </g>
+      <g fill="#fff" stroke="#1f2430" stroke-width="3">
+        <circle cx="40" cy="90" r="11"/><circle cx="120" cy="90" r="11"/><circle cx="250" cy="90" r="11"/>
+        <circle cx="400" cy="90" r="13" fill="#e0592a"/><circle cx="480" cy="90" r="11"/>
+      </g>
+      <g fill="#fff08a" stroke="#1f2430" stroke-width="3"><circle cx="210" cy="35" r="11"/><circle cx="290" cy="35" r="11"/></g>
+      <text x="20" y="122" font-family="Patrick Hand" font-size="18" fill="#5b6372">main</text>
+      <text x="196" y="14" font-family="Patrick Hand" font-size="18" fill="#5b6372">feature/*</text>
+      <text x="372" y="122" font-family="Patrick Hand" font-size="18" fill="#e0592a">merge!</text>
+    </svg>
+  </div>
+  <div class="stamp">NỀN TẢNG → NHÁNH<br>→ NHÓM → QUY TRÌNH<br>→ NÂNG CAO</div>
+  <div class="meta">Tóm từ chuỗi bài <b>Git</b> trên site học tập · bản in 12/2026</div>
+</section>
+
+<!-- ================= HƯỚNG DẪN ĐỌC + MỤC LỤC ================= -->
+<section>
+  <div class="section-title"><small>trước khi đọc</small>Cách dùng cuốn sổ này</div>
+  <p>Mỗi bài được viết theo kiểu <b>ghi chú Cornell</b>: cột trái là <span class="hand">câu hỏi gợi nhớ</span>, cột phải là ghi chú. Ôn bài thì <mark>che cột phải lại</mark>, đọc câu hỏi bên trái rồi tự trả lời.</p>
+  <div class="legend">
+    <div><mark><span class="c-only">Vàng</span><span class="bw-only">Nền xám, chữ đậm</span></mark> khái niệm cốt lõi, phải thuộc.</div>
+    <div><mark class="g"><span class="c-only">Xanh lá</span><span class="bw-only">Gạch chân</span></mark> cách làm an toàn, nên dùng.</div>
+    <div><mark class="p"><span class="c-only">Hồng</span><span class="bw-only">Đậm, gạch chân đôi</span></mark> thao tác nguy hiểm, dễ mất dữ liệu.</div>
+    <div><mark class="b"><span class="c-only">Xanh dương</span><span class="bw-only">Nghiêng, gạch chấm</span></mark> thuật ngữ, tên lệnh, tên file.</div>
+    <div class="key" style="border-style:none;">Hộp <b>Ghi nhớ</b><span class="bw-only"> (khung mảnh)</span>: một câu đúc kết của bài.</div>
+    <div class="warn" style="border-style:none;">Hộp <b>Cẩn thận</b><span class="bw-only"> (khung có lề trái đậm)</span>: lỗi người mới hay mắc.</div>
+  </div>
+  <div class="sticky">Mẹo: mỗi chương kết thúc bằng phần "Tự kiểm tra". Trả lời được hết thì sang chương sau, không thì đọc lại bài gốc trên site.</div>
+
+  <div class="section-title" style="margin-top:7mm;"><small>lộ trình</small>Mục lục</div>
+  <div class="toc">
+    <div class="ch"><b>Chương 1 · Nền tảng</b><ol>
+      <li>Git là gì?</li><li>Cài đặt và cấu hình</li><li>Khái niệm cơ bản</li><li>Lệnh Git cơ bản</li><li>.gitignore và quản lý file</li></ol></div>
+    <div class="ch"><b>Chương 2 · Làm việc với nhánh</b><ol>
+      <li>Branch là gì?</li><li>Merge cơ bản</li><li>Rebase cơ bản</li><li>Giải quyết conflict</li><li>Cherry-pick và Stash</li></ol></div>
+    <div class="ch"><b>Chương 3 · Cộng tác nhóm</b><ol>
+      <li>Remote repository</li><li>Clone, Fetch, Pull, Push</li><li>GitHub cơ bản</li><li>Pull Request và Code Review</li><li>Fork và Open Source</li></ol></div>
+    <div class="ch"><b>Chương 4 · Quy trình làm việc</b><ol>
+      <li>Git Flow</li><li>GitHub Flow và Trunk-Based</li><li>Commit message chuẩn</li><li>Tag và Release</li><li>CI/CD với GitHub Actions</li></ol></div>
+    <div class="ch"><b>Chương 5 · Nâng cao</b><ol>
+      <li>Reset, Revert, Amend</li><li>Reflog và khôi phục dữ liệu</li><li>Bisect và debug</li><li>Submodule và Monorepo</li><li>Git Hooks và tự động hoá</li></ol></div>
+    <div class="ch"><b>Phụ lục</b><ol style="list-style:upper-alpha;">
+      <li>Cheat sheet một trang</li><li>Bảng "cứu hộ": lỡ tay thì làm gì?</li></ol></div>
+  </div>
+</section>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<div class="chapter">
+  <div class="num">Chương 1</div>
+  <h2>Nền tảng</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Hiểu Git lưu lịch sử thế nào</li><li>Phân biệt 3 vùng: working, staging, repo</li><li>Tự tạo commit sạch mỗi ngày</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>VCS · snapshot · commit · HEAD</li><li>staging area · SHA-1</li><li>.gitignore · tracked/untracked</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.1</div><div class="q">Git khác GitHub chỗ nào?</div><div class="q">"Phân tán" nghĩa là gì?</div></div>
+  <div class="body">
+    <h3>Git là gì?</h3>
+    <p>Git là một <mark>hệ quản lý phiên bản phân tán (Distributed VCS)</mark>: ghi lại mọi thay đổi của dự án theo thời gian, cho phép quay lại bất kỳ thời điểm nào.</p>
+    <ul>
+      <li><b>Phân tán:</b> <mark>mỗi máy giữ trọn repo kèm toàn bộ lịch sử</mark>, không phụ thuộc một server (khác với kiểu tập trung như SVN).</li>
+      <li><b>Snapshot:</b> mỗi commit Git lưu <mark>ảnh chụp toàn bộ dự án</mark>, không lưu từng đoạn diff. File không đổi thì chỉ trỏ lại bản cũ.</li>
+      <li><mark class="b">GitHub</mark> chỉ là dịch vụ web để lưu repo Git. Git chạy được hoàn toàn offline mà không cần GitHub.</li>
+    </ul>
+    <div class="meta-box">Git là cuốn sổ ghi chép mọi lần sửa của bạn, còn GitHub là văn phòng chung nơi cả nhóm để bản sao của cuốn sổ.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.2</div><div class="q">3 lệnh phải chạy sau khi cài?</div><div class="q">SSH hay HTTPS?</div></div>
+  <div class="body">
+    <h3>Cài đặt và cấu hình</h3>
+    <table>
+      <tr><th>Bước</th><th>Lệnh</th><th>Ý nghĩa</th></tr>
+      <tr><td>1</td><td><code>git --version</code></td><td>Kiểm tra đã cài chưa</td></tr>
+      <tr><td>2</td><td><code>git config --global user.name "Tên"</code></td><td>Tên gắn vào mọi commit</td></tr>
+      <tr><td>3</td><td><code>git config --global user.email "a@b.c"</code></td><td>Email gắn vào commit</td></tr>
+      <tr><td>4</td><td><code>git config --global init.defaultBranch main</code></td><td>Nhánh mặc định là main</td></tr>
+      <tr><td>5</td><td><code>ssh-keygen -t ed25519</code></td><td>Tạo SSH key, rồi thêm public key vào GitHub</td></tr>
+      <tr><td>6</td><td><code>ssh -T git@github.com</code></td><td>Kiểm tra kết nối SSH</td></tr>
+    </table>
+    <div class="key">Cấu hình có 3 cấp: <code>--system</code> &lt; <code>--global</code> &lt; <code>--local</code>. Cấp càng gần repo càng được ưu tiên. Xem nhanh bằng <code>git config --list --show-origin</code>.</div>
+    <div class="warn"><mark class="p">Không bao giờ chia sẻ private key</mark> (<code>~/.ssh/id_ed25519</code>). Chỉ dán file <code>.pub</code> lên GitHub.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.3</div><div class="q">Một file đi qua những vùng nào trước khi thành commit?</div><div class="q">HEAD là gì?</div></div>
+  <div class="body">
+    <h3>Khái niệm cơ bản: ba vùng làm việc</h3>
+    <div class="flow">
+      <div class="area"><b>Working Directory</b><i>bàn làm việc</i></div>
+      <div class="arr">git add →</div>
+      <div class="area"><b>Staging Area</b><i>giỏ hàng chờ thanh toán</i></div>
+      <div class="arr">git commit →</div>
+      <div class="area"><b>Repository (.git)</b><i>kho đã lưu vĩnh viễn</i></div>
+    </div>
+    <ul>
+      <li><mark>Commit</mark> là một snapshot, giống một lần "save game". Mỗi commit có <mark class="b">mã SHA-1</mark> duy nhất, ví dụ <code>a1b2c3d</code>.</li>
+      <li><mark>Branch</mark> chỉ là <mark>con trỏ tới một commit</mark>, giống tờ giấy kẹp trang sách.</li>
+      <li><mark>HEAD</mark> nghĩa là <i>"bạn đang ở đây"</i>: thường trỏ vào branch hiện tại.</li>
+      <li>Vòng đời file: <code>untracked → staged → committed → modified → staged…</code></li>
+    </ul>
+    <div class="key">Staging area cho phép <mark class="g">chọn lọc thứ đưa vào commit</mark>: sửa 5 file vẫn có thể chia thành 2 commit gọn gàng.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.4</div><div class="q">Kiểm tra gì trước khi commit?</div><div class="q">Xem lịch sử gọn bằng lệnh nào?</div></div>
+  <div class="body">
+    <h3>Lệnh Git cơ bản: vòng lặp hằng ngày</h3>
+    <p><span class="hand">Viết code → status → diff → add → diff --staged → commit → lặp lại</span></p>
+    <table>
+      <tr><th>Lệnh</th><th>Dùng để</th></tr>
+      <tr><td><code>git init</code> / <code>git clone &lt;url&gt;</code></td><td>Tạo repo mới / tải repo có sẵn</td></tr>
+      <tr><td><code>git status</code></td><td><mark>Xem trạng thái</mark>, lệnh dùng nhiều nhất</td></tr>
+      <tr><td><code>git diff</code> · <code>git diff --staged</code></td><td>Thay đổi chưa stage · đã stage</td></tr>
+      <tr><td><code>git add &lt;file&gt;</code> · <code>git add -p</code></td><td>Stage cả file · stage từng đoạn</td></tr>
+      <tr><td><code>git commit -m "msg"</code></td><td>Lưu snapshot</td></tr>
+      <tr><td><code>git log --oneline --graph</code></td><td>Lịch sử dạng cây, mỗi commit một dòng</td></tr>
+      <tr><td><code>git show &lt;sha&gt;</code></td><td>Xem chi tiết một commit</td></tr>
+    </table>
+    <div class="warn">Tránh thói quen <code>git add .</code> rồi commit ngay mà không xem <code>git diff --staged</code>. Đó là cách file rác hoặc <code>.env</code> lọt vào repo.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.5</div><div class="q">Vì sao thêm vào .gitignore rồi mà Git vẫn theo dõi file?</div></div>
+  <div class="body">
+    <h3>.gitignore và quản lý file</h3>
+    <p><code>.gitignore</code> liệt kê những file Git sẽ bỏ qua, ví dụ <code>node_modules/</code>, <code>.env</code>, <code>*.log</code>, <code>dist/</code>.</p>
+    <div class="key"><mark>.gitignore chỉ có tác dụng với file CHƯA được track.</mark> File đã commit rồi thì phải <code>git rm --cached &lt;file&gt;</code> trước.</div>
+    <table>
+      <tr><th>Việc cần làm</th><th>Lệnh / file</th></tr>
+      <tr><td>Bỏ qua file rác của IDE, OS cho mọi repo</td><td><code>~/.gitignore_global</code></td></tr>
+      <tr><td>Giữ thư mục rỗng trong repo</td><td>Thêm file <code>.gitkeep</code></td></tr>
+      <tr><td>Bỏ khỏi Git nhưng giữ trên ổ cứng</td><td><code>git rm --cached file</code></td></tr>
+      <tr><td>Đổi tên, di chuyển file</td><td><code>git mv old new</code></td></tr>
+      <tr><td>Hỏi vì sao một file bị ignore</td><td><code>git check-ignore -v file</code></td></tr>
+      <tr><td>Xoá file untracked</td><td><code>git clean -fd</code> (chạy <code>-n</code> xem trước)</td></tr>
+    </table>
+    <div class="warn">Lỡ commit mật khẩu thì <mark class="p">xoá ở commit sau là chưa đủ</mark>, vì nó vẫn nằm trong lịch sử. Phải đổi (rotate) secret đó, rồi dọn lịch sử bằng BFG hoặc git filter-repo.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 1</h4>
+  <ol>
+    <li>Vì sao gọi Git là hệ "phân tán"? Mất server thì dữ liệu có mất không?</li>
+    <li>Kể tên 3 vùng làm việc và lệnh chuyển file giữa chúng.</li>
+    <li>Branch trong Git thực chất là gì? HEAD là gì?</li>
+    <li>Bạn sửa 3 file nhưng chỉ muốn commit 1 file. Làm thế nào?</li>
+    <li>File <code>config.json</code> đã commit, giờ muốn Git bỏ qua nó. Cần những bước nào?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<div class="chapter">
+  <div class="num">Chương 2</div>
+  <h2>Làm việc với nhánh</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Tạo nhánh cho mỗi đầu việc</li><li>Chọn đúng giữa merge và rebase</li><li>Bình tĩnh xử lý conflict</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>fast-forward · 3-way · squash</li><li>rebase · golden rule</li><li>conflict marker · stash · cherry-pick</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.1</div><div class="q">Tạo nhánh có tốn chỗ không?</div><div class="q">Lệnh tạo và chuyển nhánh cùng lúc?</div></div>
+  <div class="body">
+    <h3>Branch là gì?</h3>
+    <p>Branch là <mark>một con trỏ nhẹ (41 byte) trỏ tới một commit</mark>. Tạo nhánh gần như không tốn gì nên <mark class="g">mỗi đầu việc nên có một nhánh riêng</mark>, giữ <code>main</code> luôn sạch và chạy được.</p>
+    <table>
+      <tr><th>Lệnh</th><th>Chức năng</th></tr>
+      <tr><td><code>git branch</code> · <code>-a</code> · <code>-vv</code></td><td>Liệt kê nhánh · cả remote · kèm tracking</td></tr>
+      <tr><td><code>git switch -c feature/login</code></td><td><mark>Tạo và chuyển sang nhánh mới</mark></td></tr>
+      <tr><td><code>git switch -</code></td><td>Quay lại nhánh trước đó</td></tr>
+      <tr><td><code>git branch -d</code> · <code>-D</code></td><td>Xoá nhánh đã merge · xoá ép</td></tr>
+      <tr><td><code>git push -u origin feature/login</code></td><td>Đẩy nhánh lên remote và gắn tracking</td></tr>
+    </table>
+    <div class="key">Đặt tên nhánh theo loại việc: <code>feature/…</code>, <code>bugfix/…</code>, <code>hotfix/…</code>, <code>chore/…</code></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.2</div><div class="q">Khi nào Git fast-forward?</div><div class="q">Merge "A vào B" thì đứng ở nhánh nào?</div></div>
+  <div class="body">
+    <h3>Merge cơ bản</h3>
+    <p><mark>Đứng ở nhánh đích rồi merge nhánh nguồn vào:</mark> <code>git switch main</code> rồi <code>git merge feature/login</code>.</p>
+    <table>
+      <tr><th>Kiểu</th><th>Khi nào</th><th>Kết quả</th></tr>
+      <tr><td><b>Fast-forward</b></td><td>main không có commit mới từ lúc tách nhánh</td><td>Chỉ dời con trỏ, lịch sử thẳng</td></tr>
+      <tr><td><b>3-way merge</b></td><td>Cả hai nhánh cùng có commit mới</td><td>Sinh một <mark>merge commit</mark> có 2 cha</td></tr>
+      <tr><td><b>Squash</b> <code>--squash</code></td><td>Muốn gom cả nhánh thành 1 commit</td><td>Gọn, nhưng mất chi tiết từng commit</td></tr>
+    </table>
+    <ul>
+      <li><code>--no-ff</code>: luôn tạo merge commit để còn dấu vết "đã có một nhánh ở đây".</li>
+      <li><code>git merge --abort</code>: <mark class="g">huỷ merge đang dở</mark>, trả repo về như trước.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.3</div><div class="q">Golden Rule của rebase?</div><div class="q">Vì sao sau rebase phải force push?</div></div>
+  <div class="body">
+    <h3>Rebase cơ bản</h3>
+    <p>Rebase <mark>nhổ các commit của nhánh bạn ra rồi đặt lại lên đỉnh nhánh khác</mark>, cho ra lịch sử một đường thẳng. Các commit sau rebase là <mark>commit MỚI với hash mới</mark> (F → F′).</p>
+<pre><span class="c"># TRƯỚC                       # SAU: git rebase main</span>
+main:    A─B─C─D─E           main:    A─B─C─D─E
+              └─F─G (feat)                     └─F′─G′ (feat)</pre>
+    <div class="warn"><b>Golden Rule:</b> <mark class="p">không rebase nhánh mà người khác đang dùng chung</mark> (main, develop). Chỉ rebase nhánh riêng của mình. Còn phân vân thì dùng merge.</div>
+    <ul>
+      <li><code>git rebase -i HEAD~3</code>: sửa, gộp (<code>squash</code>/<code>fixup</code>), đổi thứ tự hoặc xoá commit trước khi mở PR.</li>
+      <li>Sau khi rebase một nhánh đã push: <code>git push <mark class="g">--force-with-lease</mark></code>, an toàn hơn <code>--force</code> vì sẽ từ chối nếu remote có commit bạn chưa thấy.</li>
+      <li>Bị kẹt giữa chừng: <code>--continue</code> · <code>--skip</code> · <code>--abort</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.4</div><div class="q">Conflict có phải là lỗi không?</div><div class="q">Đọc conflict marker thế nào?</div></div>
+  <div class="body">
+    <h3>Giải quyết conflict</h3>
+    <p>Conflict xảy ra khi <mark>hai nhánh cùng sửa một vùng dòng trong cùng một file</mark>. Sửa khác file hoặc khác dòng xa nhau thì Git tự gộp được. <span class="hand">Conflict là chuyện bình thường, không phải lỗi!</span></p>
+<pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD            <span class="c"># phần của nhánh hiện tại (ours)</span>
+body { color: blue; }
+=======
+body { color: green; }
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/theme   <span class="c"># phần của nhánh kia (theirs)</span></pre>
+    <p><b>Quy trình 5 bước:</b> <code>git status</code> xem file nào conflict → mở file, <mark>sửa thành bản đúng rồi xoá hết marker</mark> → chạy test → <code>git add file</code> → <code>git commit</code> (hoặc <code>git rebase --continue</code>).</p>
+    <div class="warn">Khi rebase, <mark class="p">"ours" và "theirs" bị đảo ngược</mark>: ours là nhánh bạn rebase lên (main), theirs là commit của bạn.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.5</div><div class="q">Đang code dở mà phải đi sửa hotfix?</div><div class="q">Chỉ lấy đúng 1 commit từ nhánh khác?</div></div>
+  <div class="body">
+    <h3>Cherry-pick và Stash</h3>
+    <div class="two">
+      <div>
+        <p><b>Stash: "tạm cất"</b> thay đổi chưa commit vào một ngăn riêng.</p>
+        <table>
+          <tr><td><code>git stash push -u -m "wip"</code></td><td>Cất, kể cả file untracked</td></tr>
+          <tr><td><code>git stash list</code></td><td>Xem danh sách</td></tr>
+          <tr><td><code>git stash pop</code></td><td>Lấy ra và xoá khỏi stack</td></tr>
+          <tr><td><code>git stash apply</code></td><td>Lấy ra nhưng vẫn giữ trong stack</td></tr>
+        </table>
+      </div>
+      <div>
+        <p><b>Cherry-pick: "nhặt chọn"</b> đúng một commit, áp nó lên nhánh hiện tại.</p>
+        <table>
+          <tr><td><code>git cherry-pick &lt;sha&gt;</code></td><td>Lấy 1 commit</td></tr>
+          <tr><td><code>git cherry-pick A^..B</code></td><td>Lấy một dải commit, tính cả A</td></tr>
+          <tr><td><code>-n</code> (<code>--no-commit</code>)</td><td>Áp thay đổi, chưa commit</td></tr>
+          <tr><td><code>--abort</code></td><td>Huỷ</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="warn"><code>git stash</code> mặc định <mark class="p">không cất file untracked</mark>. Muốn cất cả file mới tạo thì thêm <code>-u</code>.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 2</h4>
+  <ol>
+    <li>Khi nào merge là fast-forward, khi nào sinh merge commit?</li>
+    <li>Golden Rule của rebase là gì? Vì sao phá luật lại gây rắc rối cho đồng đội?</li>
+    <li><code>--force-with-lease</code> an toàn hơn <code>--force</code> ở điểm nào?</li>
+    <li>Đọc conflict marker: phần nào là của bạn, phần nào của nhánh kia?</li>
+    <li>Stash và cherry-pick: tình huống nào dùng cái nào?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<div class="chapter">
+  <div class="num">Chương 3</div>
+  <h2>Cộng tác nhóm</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Đồng bộ code với remote an toàn</li><li>Mở PR và review có tâm</li><li>Đóng góp vào dự án open source</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>origin · upstream · tracking</li><li>fetch vs pull · PR · review</li><li>fork · sync fork</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.1</div><div class="q">origin là gì?</div><div class="q">Lỗi "Permission denied (publickey)"?</div></div>
+  <div class="body">
+    <h3>Remote repository</h3>
+    <p>Remote là <mark>bản sao của repo đặt trên server</mark> (GitHub, GitLab…), vừa là bản backup vừa là điểm hẹn chung của cả nhóm. <mark class="b">origin</mark> là tên mặc định của remote khi bạn clone.</p>
+    <table>
+      <tr><th>Lệnh</th><th>Chức năng</th></tr>
+      <tr><td><code>git remote -v</code></td><td>Xem remote và URL</td></tr>
+      <tr><td><code>git remote add origin &lt;url&gt;</code></td><td>Gắn remote cho repo local</td></tr>
+      <tr><td><code>git remote set-url origin &lt;url&gt;</code></td><td>Đổi URL (ví dụ từ HTTPS sang SSH)</td></tr>
+      <tr><td><code>git remote rename</code> · <code>remove</code></td><td>Đổi tên · xoá remote</td></tr>
+    </table>
+    <div class="warn">Báo <code>Permission denied (publickey)</code> nghĩa là chưa thêm SSH key vào GitHub, hoặc ssh-agent chưa nạp key. Báo <code>Repository not found</code> thường là sai URL hoặc thiếu quyền truy cập.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.2</div><div class="q">fetch khác pull thế nào?</div><div class="q">Vì sao push nhánh mới cần -u?</div></div>
+  <div class="body">
+    <h3>Clone, Fetch, Pull, Push</h3>
+    <div class="sticky" style="transform:rotate(.8deg)">pull = fetch + merge &nbsp;(hoặc fetch + rebase nếu dùng <code>--rebase</code>)</div>
+    <table>
+      <tr><th>Lệnh</th><th>Làm gì</th><th>Có đụng code của bạn?</th></tr>
+      <tr><td><code>git clone &lt;url&gt;</code></td><td>Tải toàn bộ repo về lần đầu</td><td>Tạo thư mục mới</td></tr>
+      <tr><td><code>git fetch</code></td><td>Tải commit mới về <code>origin/*</code></td><td><mark class="g">Không, luôn an toàn</mark></td></tr>
+      <tr><td><code>git pull</code></td><td>Fetch rồi gộp vào nhánh hiện tại</td><td><mark class="p">Có, có thể gây conflict</mark></td></tr>
+      <tr><td><code>git push</code></td><td>Đẩy commit local lên remote</td><td>Bị từ chối nếu remote đi trước</td></tr>
+    </table>
+    <ul>
+      <li><code>git clone --depth 1</code>: clone nông, chỉ lấy commit mới nhất, nhanh với repo lớn.</li>
+      <li><code>git fetch --prune</code>: dọn các nhánh remote-tracking đã bị xoá trên server.</li>
+      <li>Lần đầu đẩy nhánh mới: <code>git push -u origin &lt;nhánh&gt;</code> để gắn tracking. Từ lần sau chỉ cần <code>git push</code>.</li>
+    </ul>
+    <div class="key">Thói quen tốt: <mark>fetch trước, xem đã có gì mới, rồi mới gộp</mark>. Commit hoặc stash thay đổi dở dang trước khi pull.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.3</div><div class="q">README chuẩn gồm gì?</div><div class="q">Issue tốt cần những mục nào?</div></div>
+  <div class="body">
+    <h3>GitHub cơ bản</h3>
+    <ul>
+      <li><b>Repository:</b> public hoặc private. Nối repo local bằng <code>git remote add origin …</code> rồi <code>git push -u origin main</code>.</li>
+      <li><b>README.md</b> là <mark>bộ mặt của dự án</mark>: tên, tính năng, công nghệ, cách cài, cách dùng, cách đóng góp, license, badge.</li>
+      <li><b>Issues:</b> bug report nên có <mark>các bước tái hiện, kết quả mong đợi, kết quả thực tế</mark> và môi trường chạy. Phân loại bằng labels, milestones, assignees.</li>
+      <li><b>Projects:</b> bảng Kanban Todo → In Progress → Review → Done.</li>
+      <li>Thêm: GitHub Pages để host web tĩnh, Actions cho CI/CD, branch protection để khoá push thẳng vào main.</li>
+    </ul>
+    <div class="warn">Push thẳng vào <code>main</code> bị từ chối thường là do branch protection, và đó là cố ý. Hãy tạo nhánh rồi mở PR.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.4</div><div class="q">Vì sao không push thẳng vào main?</div><div class="q">PR bao nhiêu dòng là vừa?</div></div>
+  <div class="body">
+    <h3>Pull Request và Code Review</h3>
+    <p>PR là <mark>lời đề nghị gộp một nhánh vào nhánh chính</mark>, mở ra một chỗ để bàn luận, review code và chạy CI trước khi merge.</p>
+    <p><span class="hand">Nhánh → commit → push → mở PR → CI chạy → review → sửa → approve → merge → xoá nhánh</span></p>
+    <ul>
+      <li>Tiêu đề viết theo conventional commits: <code>feat(auth): thêm đăng nhập Google</code>.</li>
+      <li>Mô tả theo template gồm Summary, Changes, Test plan, Screenshot, Checklist (đặt ở <code>.github/pull_request_template.md</code>).</li>
+      <li><mark class="g">Tự review trước</mark> rồi mới gán reviewer. Giữ PR nhỏ, dưới ~400 dòng.</li>
+      <li>Reviewer: góp ý về code, không nhắm vào người viết. Phân loại comment (nit, gợi ý, bắt buộc sửa). Dùng tính năng <code>```suggestion</code> để đề xuất sửa trực tiếp.</li>
+    </ul>
+    <div class="warn">PR hơn 1000 dòng thì không ai review kỹ nổi. <mark class="p">Chia nhỏ theo từng thay đổi logic.</mark></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.5</div><div class="q">Fork khác clone?</div><div class="q">origin và upstream trỏ đi đâu?</div></div>
+  <div class="body">
+    <h3>Fork và đóng góp Open Source</h3>
+    <p><b>Fork</b> = <mark>bản sao repo của người khác, nằm trên tài khoản GitHub của bạn</mark> (bản sao phía server). <b>Clone</b> = bản sao xuống máy bạn.</p>
+<pre><span class="y">upstream</span>  (repo gốc, chỉ đọc)  ──fork──▶  <span class="g">origin</span> (fork của bạn)  ──clone──▶  máy bạn
+   ▲                                                                │
+   └──────────────── Pull Request ◀──────── git push origin ────────┘</pre>
+    <ol style="margin:0 0 2mm; padding-left:5mm;">
+      <li>Fork, rồi clone <b>fork</b> về máy, rồi <code>git remote add upstream &lt;url-repo-gốc&gt;</code></li>
+      <li>Đồng bộ trước khi code: <code>git fetch upstream</code> rồi <code>git rebase upstream/main</code></li>
+      <li>Tạo nhánh, code, commit, rồi <code>git push origin &lt;nhánh&gt;</code></li>
+      <li>Mở PR từ fork về repo gốc</li>
+    </ol>
+    <div class="warn"><mark class="p">Đừng code trên main của fork.</mark> Nhớ đọc <code>CONTRIBUTING.md</code> trước, và giữ mỗi PR chỉ chứa thay đổi liên quan.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 3</h4>
+  <ol>
+    <li>Vì sao nói <code>git fetch</code> luôn an toàn, còn <code>git pull</code> thì không?</li>
+    <li><code>origin/main</code> khác <code>main</code> thế nào?</li>
+    <li>Một PR tốt cần có những phần nào? Vì sao nên giữ PR nhỏ?</li>
+    <li>Trong luồng fork, bạn push lên đâu và mở PR về đâu?</li>
+    <li>Gặp <code>Permission denied (publickey)</code> thì kiểm tra những gì?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<div class="chapter">
+  <div class="num">Chương 4</div>
+  <h2>Quy trình làm việc</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Chọn branching model hợp với team</li><li>Viết commit message chuẩn</li><li>Đánh tag, release, chạy CI/CD</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>Git Flow · GitHub Flow · Trunk-Based</li><li>Conventional Commits · SemVer</li><li>tag · release · GitHub Actions</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.1</div><div class="q">5 loại nhánh của Git Flow?</div><div class="q">Hotfix merge về đâu?</div></div>
+  <div class="body">
+    <h3>Git Flow</h3>
+    <table>
+      <tr><th>Nhánh</th><th>Vai trò</th><th>Tách từ</th><th>Merge về</th></tr>
+      <tr><td><code>main</code></td><td>Code đang chạy production</td><td>–</td><td>–</td></tr>
+      <tr><td><code>develop</code></td><td>Nơi tích hợp các feature</td><td>main</td><td>–</td></tr>
+      <tr><td><code>feature/*</code></td><td>Tính năng mới</td><td>develop</td><td>develop</td></tr>
+      <tr><td><code>release/*</code></td><td>Chuẩn bị phát hành</td><td>develop</td><td><mark>main + develop</mark></td></tr>
+      <tr><td><code>hotfix/*</code></td><td>Sửa lỗi khẩn cấp</td><td>main</td><td><mark>main + develop</mark></td></tr>
+    </table>
+    <div class="key">Hợp với <mark>team lớn, phát hành theo lịch, sản phẩm có nhiều version</mark> song song. Merge luôn dùng <code>--no-ff</code>. Hợp với web deploy liên tục thì cồng kềnh.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.2</div><div class="q">Feature flag thay cho gì?</div><div class="q">Chọn model dựa trên tiêu chí nào?</div></div>
+  <div class="body">
+    <h3>GitHub Flow và Trunk-Based Development</h3>
+    <div class="two">
+      <div class="box" style="background:#eef5ff;border-left:4px solid #3a6fd8;"><b>GitHub Flow</b><br><code>main</code> → nhánh feature → PR → review → merge → deploy.<br><mark>Đơn giản, hợp với hầu hết dự án.</mark></div>
+      <div class="box" style="background:#f3efff;border-left:4px solid #7a4fd8;"><b>Trunk-Based</b><br>Commit thẳng vào main, hoặc nhánh sống dưới 1 ngày.<br>Dùng <mark>feature flag</mark> thay cho feature branch dài ngày.</div>
+    </div>
+    <div class="key">Chọn theo <mark>tần suất deploy, quy mô team và độ chín của CI</mark>. Trunk-based đòi hỏi test tự động tốt và team có kỷ luật.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.3</div><div class="q">Cấu trúc một conventional commit?</div><div class="q">Loại commit nào tăng version nào?</div></div>
+  <div class="body">
+    <h3>Commit message chuẩn (Conventional Commits)</h3>
+<pre><span class="y">&lt;type&gt;</span>(<span class="g">scope</span>): &lt;mô tả ngắn, thể mệnh lệnh, ≤ 50 ký tự&gt;
+
+&lt;body: giải thích VÌ SAO, xuống dòng ở ~72 ký tự&gt;
+
+BREAKING CHANGE: &lt;mô tả&gt;   <span class="c"># hoặc viết feat!: ...</span></pre>
+    <p><b>type:</b> <code>feat</code> <code>fix</code> <code>docs</code> <code>style</code> <code>refactor</code> <code>perf</code> <code>test</code> <code>build</code> <code>ci</code> <code>chore</code> <code>revert</code></p>
+    <table>
+      <tr><th>Commit</th><th>SemVer tăng</th><th>Ví dụ</th></tr>
+      <tr><td><code>fix</code></td><td>PATCH</td><td>1.4.2 → 1.4.<mark>3</mark></td></tr>
+      <tr><td><code>feat</code></td><td>MINOR</td><td>1.4.2 → 1.<mark>5</mark>.0</td></tr>
+      <tr><td>breaking change</td><td>MAJOR</td><td>1.4.2 → <mark>2</mark>.0.0</td></tr>
+    </table>
+    <div class="key">Mô tả <mark>làm gì</mark> ở dòng tiêu đề, <mark>vì sao</mark> ở phần body. Công cụ hỗ trợ: commitlint, Husky, Commitizen, tự sinh CHANGELOG.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.4</div><div class="q">Lightweight hay annotated tag?</div><div class="q">Tag có tự lên remote không?</div></div>
+  <div class="body">
+    <h3>Tag và Release</h3>
+    <ul>
+      <li><b>Lightweight</b> tag chỉ là con trỏ, dùng cho mốc tạm. <b>Annotated</b> (<code>git tag -a v1.0.0 -m "…"</code>) có người tạo, ngày và message, <mark>dùng khi release</mark>.</li>
+      <li><mark class="p">Tag không tự được push</mark>: <code>git push origin v1.0.0</code> hoặc <code>git push --tags</code>.</li>
+      <li>Version theo SemVer <code>MAJOR.MINOR.PATCH</code>. Bản thử: <code>-alpha</code> → <code>-beta</code> → <code>-rc</code> → stable.</li>
+      <li><b>GitHub Release</b> = tag + release notes + file đính kèm: <code>gh release create v1.0.0 --generate-notes</code>.</li>
+    </ul>
+    <p><span class="hand">commit → tag → push → CI/CD → release → deploy</span></p>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.5</div><div class="q">CI khác CD?</div><div class="q">Cấu trúc một workflow?</div></div>
+  <div class="body">
+    <h3>CI/CD với GitHub Actions</h3>
+    <p><b>CI</b>: <mark>lint → test → build</mark> mỗi khi push hoặc mở PR. <b>CD</b>: build → staging → production khi merge vào main.</p>
+<pre><span class="c"># .github/workflows/ci.yml</span>
+<span class="y">on</span>: [push, pull_request]          <span class="c"># trigger: push, pull_request, schedule, workflow_dispatch</span>
+<span class="y">jobs</span>:
+  test:
+    runs-on: ubuntu-latest
+    steps:                          <span class="c"># workflow → jobs → steps</span>
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci &amp;&amp; npm test</pre>
+    <div class="key">Thực hành tốt: <mark class="g">cache dependency</mark>, dùng matrix để test nhiều version, <code>needs:</code> để xếp thứ tự job, branch protection bắt buộc check xanh, để giá trị nhạy cảm trong <mark class="b">Secrets</mark>.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 4</h4>
+  <ol>
+    <li>Trong Git Flow, vì sao hotfix phải merge về cả main lẫn develop?</li>
+    <li>Team 4 người, deploy web vài lần mỗi ngày: chọn model nào, vì sao?</li>
+    <li>Viết commit message cho việc "sửa lỗi nút Đăng nhập không phản hồi trên Safari".</li>
+    <li>Thêm một API mới nhưng không phá API cũ thì version 2.3.1 tăng lên bao nhiêu?</li>
+    <li>Workflow GitHub Actions gồm những tầng nào? Đặt secret ở đâu?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<div class="chapter">
+  <div class="num">Chương 5</div>
+  <h2>Nâng cao</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Hoàn tác đúng cách cho từng tình huống</li><li>Cứu lại commit, nhánh "đã mất"</li><li>Tự động hoá kiểm tra bằng hook</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>reset soft/mixed/hard · revert · amend</li><li>reflog · bisect · blame</li><li>submodule · monorepo · Husky</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.1</div><div class="q">Reset hay revert khi commit đã push?</div><div class="q">3 mức của reset?</div></div>
+  <div class="body">
+    <h3>Reset, Revert, Amend</h3>
+    <table>
+      <tr><th>Tình huống</th><th>Lệnh</th></tr>
+      <tr><td>Sửa message hoặc thêm file vào commit cuối (chưa push)</td><td><code>git commit --amend</code> (<code>--no-edit</code>)</td></tr>
+      <tr><td>Bỏ commit, giữ thay đổi ở staging</td><td><code>git reset --soft HEAD~1</code></td></tr>
+      <tr><td>Bỏ commit, giữ thay đổi ở working dir (mặc định)</td><td><code>git reset HEAD~1</code></td></tr>
+      <tr><td>Bỏ commit và <mark class="p">xoá sạch thay đổi</mark></td><td><code>git reset --hard HEAD~1</code></td></tr>
+      <tr><td>Hoàn tác commit <mark>đã push lên nhánh chung</mark></td><td><code>git revert &lt;sha&gt;</code></td></tr>
+      <tr><td>Bỏ stage một file</td><td><code>git restore --staged &lt;file&gt;</code></td></tr>
+    </table>
+    <div class="key"><mark>Reset viết lại lịch sử</mark>, chỉ dùng ở local. <mark class="g">Revert tạo một commit mới đảo ngược thay đổi</mark>, an toàn cho nhánh đã chia sẻ.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.2</div><div class="q">Lỡ reset --hard thì cứu thế nào?</div><div class="q">Reflog giữ được bao lâu?</div></div>
+  <div class="body">
+    <h3>Reflog và khôi phục dữ liệu</h3>
+    <p><mark class="b">reflog</mark> ghi lại <mark>mọi lần HEAD di chuyển</mark> ở máy bạn (commit, reset, checkout, rebase…). Commit "đã mất" thật ra vẫn còn đó trong khoảng ~30 ngày (mặc định ~90 ngày với mục còn truy được từ nhánh).</p>
+    <table>
+      <tr><th>Sự cố</th><th>Cách cứu</th></tr>
+      <tr><td>Lỡ <code>reset --hard</code></td><td><code>git reflog</code> → <code>git reset --hard &lt;sha&gt;</code></td></tr>
+      <tr><td>Lỡ xoá nhánh</td><td><code>git reflog</code> → <code>git switch -c &lt;tên&gt; &lt;sha&gt;</code></td></tr>
+      <tr><td>Rebase hỏng</td><td><code>git reset --hard ORIG_HEAD</code> hoặc sha trước khi rebase</td></tr>
+      <tr><td>Tìm object mồ côi</td><td><code>git fsck --lost-found</code></td></tr>
+    </table>
+    <div class="sticky">Git gần như không bao giờ xoá dữ liệu ngay. Trước khi làm thao tác nguy hiểm, cắm một mốc: <code>git tag backup-truoc-rebase</code></div>
+    <div class="warn">Thay đổi <mark class="p">chưa từng được commit hay stash</mark> thì reflog không cứu được.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.3</div><div class="q">Có 1000 commit, tìm commit gây bug mất bao nhiêu bước?</div></div>
+  <div class="body">
+    <h3>Bisect và debug</h3>
+    <p><code>git bisect</code> <mark>tìm kiếm nhị phân</mark> trong lịch sử: 1000 commit chỉ cần khoảng <mark>10 bước</mark> (log₂1000 ≈ 10).</p>
+<pre>git bisect start
+git bisect bad                 <span class="c"># commit hiện tại đang lỗi</span>
+git bisect good v1.2.0         <span class="c"># mốc chắc chắn còn chạy tốt</span>
+<span class="c"># ... test rồi đánh dấu good/bad cho đến khi Git chỉ ra thủ phạm</span>
+git bisect run ./test.sh       <span class="c"># hoặc để script tự chấm: exit 0 = good</span>
+git bisect reset</pre>
+    <table>
+      <tr><td><code>git blame &lt;file&gt;</code></td><td>Ai sửa dòng nào, trong commit nào</td></tr>
+      <tr><td><code>git log -S "chuỗi"</code></td><td>Commit nào thêm hoặc xoá chuỗi đó</td></tr>
+      <tr><td><code>git log -L ':hàm:file'</code></td><td>Lịch sử của riêng một hàm</td></tr>
+      <tr><td><code>.git-blame-ignore-revs</code></td><td>Cho blame bỏ qua commit chỉ format code</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.4</div><div class="q">Submodule khác subtree?</div><div class="q">Monorepo hay polyrepo?</div></div>
+  <div class="body">
+    <h3>Submodule và Monorepo</h3>
+    <table>
+      <tr><th>Cách</th><th>Bản chất</th><th>Lệnh / công cụ</th></tr>
+      <tr><td>Submodule</td><td>Repo lồng trong repo, <mark>ghim vào một commit cụ thể</mark></td><td><code>git submodule add &lt;url&gt; &lt;path&gt;</code></td></tr>
+      <tr><td>Subtree</td><td>Copy hẳn code vào repo cha</td><td><code>git subtree add --prefix=…</code></td></tr>
+      <tr><td>Monorepo</td><td>Một repo chứa nhiều project</td><td>Turborepo, Nx</td></tr>
+      <tr><td>Polyrepo</td><td>Mỗi project một repo</td><td>Đơn giản nhất</td></tr>
+    </table>
+    <ul>
+      <li>Clone repo có submodule: <code>git clone --recurse-submodules</code>, hoặc sau khi clone chạy <code>git submodule update --init --recursive</code>.</li>
+      <li>Repo khổng lồ: <code>git sparse-checkout set &lt;thư-mục&gt;</code> và <code>git clone --filter=blob:none</code>.</li>
+    </ul>
+    <div class="warn">Quên <code>--recurse-submodules</code> khi clone thì <mark class="p">thư mục submodule sẽ trống</mark>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.5</div><div class="q">Vì sao hook trong .git/hooks không chia sẻ được cho team?</div></div>
+  <div class="body">
+    <h3>Git Hooks và tự động hoá</h3>
+    <p>Hook là <mark>script tự chạy tại một thời điểm của Git</mark>: <code>pre-commit</code>, <code>commit-msg</code>, <code>pre-push</code>…</p>
+    <ul>
+      <li><code>.git/hooks/</code> <mark class="p">không được commit</mark> nên không đến được máy người khác. Dùng <b>Husky</b> (<code>npx husky init</code>, tạo <code>.husky/pre-commit</code>) để chia sẻ hook cho cả team.</li>
+      <li>Bộ đầy đủ: <mark class="g">Husky + lint-staged + commitlint</mark>. lint-staged chỉ lint file đã stage nên chạy nhanh. commitlint kiểm tra format message. <code>pre-push</code> chạy test.</li>
+      <li><code>--no-verify</code> bỏ qua được hook phía client. Muốn chặn thật thì cần quy tắc phía server: branch protection cộng required checks.</li>
+    </ul>
+    <div class="key">Hook phía client là <mark>lưới an toàn cho cá nhân</mark>. Branch protection và CI mới là <mark>luật bắt buộc của team</mark>.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 5</h4>
+  <ol>
+    <li>Lỡ commit nhầm lên <code>main</code> đã push: dùng reset hay revert? Vì sao?</li>
+    <li>Phân biệt <code>reset --soft</code>, <code>--mixed</code>, <code>--hard</code>.</li>
+    <li>Vừa <code>reset --hard</code> mất 3 commit. Các bước cứu lại là gì?</li>
+    <li>Có 512 commit giữa bản tốt và bản lỗi: bisect cần tối đa bao nhiêu bước?</li>
+    <li>Làm sao để mọi thành viên đều chạy lint trước khi commit?</li>
+  </ol>
+</div>
+
+<!-- ================= PHỤ LỤC A: CHEAT SHEET ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục A · xé ra dán cạnh màn hình</small>Cheat sheet một trang</div>
+  <div class="cheat">
+    <div class="grp"><h4>Khởi tạo &amp; cấu hình</h4><table>
+      <tr><td><code>git init</code></td><td>Tạo repo</td></tr>
+      <tr><td><code>git clone &lt;url&gt;</code></td><td>Tải repo</td></tr>
+      <tr><td><code>git config --global user.name</code></td><td>Đặt tên</td></tr>
+      <tr><td><code>git config --list --show-origin</code></td><td>Xem cấu hình</td></tr></table></div>
+    <div class="grp"><h4>Hằng ngày</h4><table>
+      <tr><td><code>git status</code></td><td>Trạng thái</td></tr>
+      <tr><td><code>git diff [--staged]</code></td><td>Xem thay đổi</td></tr>
+      <tr><td><code>git add -p</code></td><td>Stage từng đoạn</td></tr>
+      <tr><td><code>git commit -m "type: msg"</code></td><td>Commit</td></tr>
+      <tr><td><code>git log --oneline --graph --all</code></td><td>Lịch sử dạng cây</td></tr></table></div>
+    <div class="grp"><h4>Nhánh</h4><table>
+      <tr><td><code>git switch -c &lt;b&gt;</code></td><td>Tạo và chuyển nhánh</td></tr>
+      <tr><td><code>git switch -</code></td><td>Về nhánh trước</td></tr>
+      <tr><td><code>git merge &lt;b&gt;</code></td><td>Gộp b vào nhánh hiện tại</td></tr>
+      <tr><td><code>git rebase main</code></td><td>Đặt lại lên main</td></tr>
+      <tr><td><code>git rebase -i HEAD~n</code></td><td>Dọn n commit cuối</td></tr>
+      <tr><td><code>git branch -d &lt;b&gt;</code></td><td>Xoá nhánh</td></tr></table></div>
+    <div class="grp"><h4>Remote</h4><table>
+      <tr><td><code>git remote -v</code></td><td>Xem remote</td></tr>
+      <tr><td><code>git fetch --prune</code></td><td>Tải về, không gộp</td></tr>
+      <tr><td><code>git pull --rebase</code></td><td>Kéo về và rebase</td></tr>
+      <tr><td><code>git push -u origin &lt;b&gt;</code></td><td>Push nhánh mới</td></tr>
+      <tr><td><code>git push --force-with-lease</code></td><td>Force push an toàn</td></tr></table></div>
+    <div class="grp"><h4>Cất tạm &amp; nhặt commit</h4><table>
+      <tr><td><code>git stash push -u -m "…"</code></td><td>Cất tạm</td></tr>
+      <tr><td><code>git stash pop</code></td><td>Lấy lại</td></tr>
+      <tr><td><code>git cherry-pick &lt;sha&gt;</code></td><td>Nhặt 1 commit</td></tr></table></div>
+    <div class="grp"><h4>Hoàn tác</h4><table>
+      <tr><td><code>git restore &lt;file&gt;</code></td><td>Bỏ sửa chưa stage</td></tr>
+      <tr><td><code>git restore --staged &lt;f&gt;</code></td><td>Bỏ stage</td></tr>
+      <tr><td><code>git commit --amend</code></td><td>Sửa commit cuối</td></tr>
+      <tr><td><code>git reset --soft HEAD~1</code></td><td>Bỏ commit, giữ code</td></tr>
+      <tr><td><code>git revert &lt;sha&gt;</code></td><td>Đảo ngược commit đã push</td></tr></table></div>
+    <div class="grp"><h4>Điều tra</h4><table>
+      <tr><td><code>git reflog</code></td><td>Nhật ký HEAD</td></tr>
+      <tr><td><code>git bisect start/good/bad</code></td><td>Tìm commit gây bug</td></tr>
+      <tr><td><code>git blame &lt;file&gt;</code></td><td>Ai sửa dòng nào</td></tr>
+      <tr><td><code>git log -S "text"</code></td><td>Tìm theo nội dung</td></tr></table></div>
+    <div class="grp"><h4>Tag &amp; release</h4><table>
+      <tr><td><code>git tag -a v1.0.0 -m "…"</code></td><td>Tạo annotated tag</td></tr>
+      <tr><td><code>git push origin --tags</code></td><td>Đẩy tag lên</td></tr>
+      <tr><td><code>gh release create v1.0.0</code></td><td>Tạo GitHub Release</td></tr></table></div>
+  </div>
+</section>
+
+<!-- ================= PHỤ LỤC B: CỨU HỘ ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục B · bình tĩnh, Git gần như không làm mất gì</small>Lỡ tay thì làm gì?</div>
+  <table>
+    <tr><th style="width:42%">Tôi vừa…</th><th>Làm thế này</th><th style="width:14%">Mức rủi ro</th></tr>
+    <tr><td>Sửa hỏng file, muốn về bản commit gần nhất</td><td><code>git restore &lt;file&gt;</code></td><td><mark class="p">mất phần sửa</mark></td></tr>
+    <tr><td><code>git add</code> nhầm file</td><td><code>git restore --staged &lt;file&gt;</code></td><td><mark class="g">an toàn</mark></td></tr>
+    <tr><td>Viết sai message ở commit cuối (chưa push)</td><td><code>git commit --amend</code></td><td><mark class="g">an toàn</mark></td></tr>
+    <tr><td>Quên một file trong commit cuối (chưa push)</td><td><code>git add f &amp;&amp; git commit --amend --no-edit</code></td><td><mark class="g">an toàn</mark></td></tr>
+    <tr><td>Commit nhầm nhánh (chưa push)</td><td><code>git switch -c dung-nhanh</code> rồi về nhánh cũ <code>git reset --hard HEAD~1</code></td><td><mark>cẩn thận</mark></td></tr>
+    <tr><td>Commit sai đã push lên nhánh chung</td><td><code>git revert &lt;sha&gt;</code> rồi push</td><td><mark class="g">an toàn</mark></td></tr>
+    <tr><td>Lỡ <code>reset --hard</code> hoặc xoá nhánh</td><td><code>git reflog</code> → <code>git reset --hard &lt;sha&gt;</code> / <code>git switch -c &lt;b&gt; &lt;sha&gt;</code></td><td><mark class="g">cứu được</mark></td></tr>
+    <tr><td>Rebase rối tung</td><td>Đang dở: <code>git rebase --abort</code>. Xong rồi: <code>git reset --hard ORIG_HEAD</code></td><td><mark class="g">cứu được</mark></td></tr>
+    <tr><td>Merge ra conflict, muốn quay lại</td><td><code>git merge --abort</code></td><td><mark class="g">an toàn</mark></td></tr>
+    <tr><td>Pull bị từ chối vì có thay đổi chưa commit</td><td><code>git stash</code> → <code>git pull</code> → <code>git stash pop</code></td><td><mark class="g">an toàn</mark></td></tr>
+    <tr><td>Push bị từ chối (rejected, non-fast-forward)</td><td><code>git pull --rebase</code> rồi push lại. <b>Đừng</b> force push lên nhánh chung</td><td><mark>cẩn thận</mark></td></tr>
+    <tr><td>Commit mật khẩu hoặc API key</td><td><mark class="p">Đổi secret ngay</mark>, rồi dọn lịch sử (BFG / filter-repo)</td><td><mark class="p">khẩn cấp</mark></td></tr>
+  </table>
+
+  <div class="sticky" style="margin-top:6mm;">3 câu thần chú:<br>
+  ① Không chắc thì <b>tạo tag backup</b> trước khi làm.<br>
+  ② Nhánh chung thì <b>revert</b>, nhánh riêng mới <b>reset/rebase</b>.<br>
+  ③ Tưởng mất hết thì <b>git reflog</b>.</div>
+
+  <div class="box" style="margin-top:6mm; background:#f6f3ea; border-left:4px solid #9a917c; font-size:8.8pt;">
+    <b>Về cách trình bày:</b> sổ tay mượn cấu trúc của các giáo trình Git phổ biến. Bố cục ghi chú theo phương pháp Cornell (cột gợi nhớ và cột ghi chú). Kiểu chia chương thành các mục ngắn theo tình huống, nhiều hình minh hoạ, lấy cảm hứng từ <i>Head First Git</i> (O'Reilly). Phần cheat sheet lấy theo tinh thần trang tra cứu lệnh của <i>Pro Git</i> (git-scm.com). Nội dung chi tiết, ví dụ đầy đủ và sơ đồ: xem chuỗi bài Git trên site.
+  </div>
+</section>
+
+<!-- ================= TRANG GHI CHÚ ================= -->
+<section class="page">
+  <div class="section-title"><small>của riêng bạn</small>Ghi chú của tôi</div>
+  <div style="height:205mm; background: repeating-linear-gradient(transparent 0 9mm, #d9d1bd 9mm calc(9mm + 1px));"></div>
+</section>
+
+</body>
+</html>

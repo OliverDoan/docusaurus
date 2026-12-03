@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sổ tay ghi chú React · JSX · TSX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="so-tay.css">
+<style>
+  @page { @bottom-right { content: "Sổ tay React"; } }
+  :root { --accent: #0a7ea8; --accent-soft: #e0f2f9; }
+</style>
+<script>if (location.hash === "#in") document.documentElement.classList.add("bw");</script>
+</head>
+<body>
+
+<!-- ================= BÌA ================= -->
+<section class="cover">
+  <div class="tape"></div>
+  <div class="inner">
+    <div class="kicker">sổ tay ghi chú · bản tóm gọn</div>
+    <h1>Học <span>React</span><br>JSX · TSX</h1>
+    <div class="sub">35 bài trong 6 chương, mỗi bài gói lại thành một trang ghi chú: ý chính được <mark>tô dạ quang</mark>, cú pháp JSX/TSX đặt trong khối code, lỗi hay gặp đóng khung đỏ.</div>
+    <svg class="graph" width="118mm" height="40mm" viewBox="0 0 520 175">
+      <g stroke="#1f2430" stroke-width="3" fill="none">
+        <path d="M260 38 L130 100 M260 38 L390 100 M130 100 L70 150 M130 100 L190 150 M390 100 L340 150 M390 100 L440 150"/>
+      </g>
+      <g stroke="#1f2430" stroke-width="3">
+        <rect class="acc" x="215" y="14" width="90" height="40" rx="8" fill="#0a7ea8"/>
+        <rect x="88" y="82" width="84" height="36" rx="8" fill="#fff"/>
+        <rect x="348" y="82" width="84" height="36" rx="8" fill="#fff"/>
+        <rect class="soft" x="38" y="138" width="64" height="30" rx="7" fill="#fff08a"/>
+        <rect x="158" y="138" width="64" height="30" rx="7" fill="#fff"/>
+        <rect x="308" y="138" width="64" height="30" rx="7" fill="#fff"/>
+        <rect class="soft" x="408" y="138" width="64" height="30" rx="7" fill="#fff08a"/>
+      </g>
+      <g font-family="JetBrains Mono" font-size="15" text-anchor="middle">
+        <text x="260" y="40" fill="#fff" class="lbl-inv">&lt;App/&gt;</text>
+        <text x="130" y="105" fill="#1f2430">&lt;Nav/&gt;</text>
+        <text x="390" y="105" fill="#1f2430">&lt;Page/&gt;</text>
+      </g>
+      <text x="515" y="30" text-anchor="end" font-family="Patrick Hand" font-size="18" fill="#0a7ea8" class="lbl">UI = f(state)</text>
+    </svg>
+  </div>
+  <div class="stamp">COMPONENT → JSX/TSX<br>→ HOOKS → STATE<br>→ HỆ SINH THÁI</div>
+  <div class="meta">Tóm từ chuỗi bài <b>React</b> trên site học tập · bản in 12/2026</div>
+</section>
+
+<!-- ================= HƯỚNG DẪN ĐỌC + MỤC LỤC ================= -->
+<section>
+  <div class="section-title"><small>trước khi đọc</small>Cách dùng cuốn sổ này</div>
+  <p>Mỗi bài được viết theo kiểu <b>ghi chú Cornell</b>: cột trái là <span class="hand">câu hỏi gợi nhớ</span>, cột phải là ghi chú. Ôn bài thì <mark>che cột phải lại</mark>, đọc câu hỏi bên trái rồi tự trả lời.</p>
+  <div class="legend">
+    <div><mark><span class="c-only">Vàng</span><span class="bw-only">Nền xám, chữ đậm</span></mark> khái niệm cốt lõi, phải thuộc.</div>
+    <div><mark class="g"><span class="c-only">Xanh lá</span><span class="bw-only">Gạch chân</span></mark> cách làm khuyến nghị.</div>
+    <div><mark class="p"><span class="c-only">Hồng</span><span class="bw-only">Đậm, gạch chân đôi</span></mark> lỗi/anti-pattern, dễ gây bug.</div>
+    <div><mark class="b"><span class="c-only">Xanh dương</span><span class="bw-only">Nghiêng, gạch chấm</span></mark> thuật ngữ, tên API, tên thư viện.</div>
+    <div class="key" style="border-style:none;">Hộp <b>Ghi nhớ</b><span class="bw-only"> (khung mảnh)</span>: một câu đúc kết của bài.</div>
+    <div class="warn" style="border-style:none;">Hộp <b>Cẩn thận</b><span class="bw-only"> (khung có lề trái đậm)</span>: lỗi người mới hay mắc.</div>
+  </div>
+  <div class="sticky">Code trong sổ viết bằng <b>TSX</b> (JSX + TypeScript). Bỏ phần kiểu đi là ra JSX thuần.</div>
+
+  <div class="section-title" style="margin-top:6mm;"><small>lộ trình</small>Mục lục</div>
+  <div class="toc">
+    <div class="ch"><b>Chương 1 · Khởi động</b><ol>
+      <li>Chuẩn bị trước khi học</li><li>Tạo project: Vite, Next.js</li><li>Functional component</li><li>Class component (legacy)</li></ol></div>
+    <div class="ch"><b>Chương 2 · JSX &amp; TSX</b><ol>
+      <li>JSX: quy tắc cú pháp</li><li>JSX biên dịch thành gì</li><li>Conditional rendering</li><li>Lists &amp; keys</li><li>Events</li><li>TSX: định kiểu component</li><li>TSX nâng cao &amp; Zod</li></ol></div>
+    <div class="ch"><b>Chương 3 · Props, state, rendering</b><ol>
+      <li>Props vs State</li><li>Composition</li><li>Lifecycle &amp; re-render</li><li>Refs</li><li>Render props &amp; HOC</li></ol></div>
+    <div class="ch"><b>Chương 4 · Hooks</b><ol>
+      <li>useState &amp; useEffect</li><li>useRef, useMemo, useCallback, useReducer, useContext</li><li>Custom hooks</li><li>Rules of Hooks</li></ol></div>
+    <div class="ch"><b>Chương 5 · Routing, state, dữ liệu</b><ol>
+      <li>Routing</li><li>Context API</li><li>Thư viện state</li><li>Redux Toolkit</li><li>Gọi API</li><li>Forms</li></ol></div>
+    <div class="ch"><b>Chương 6 · Hệ sinh thái &amp; nâng cao</b><ol>
+      <li>CSS &amp; thư viện UI</li><li>Testing</li><li>Frameworks</li><li>Error Boundary, Suspense, Portal</li><li>React 19</li><li>Performance</li><li>Animation &amp; Mobile</li></ol></div>
+    <div class="ch"><b>Phụ lục</b><ol style="list-style:upper-alpha;">
+      <li>Cheat sheet hooks &amp; kiểu TSX</li><li>Bug hay gặp và cách sửa</li></ol></div>
+  </div>
+</section>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<div class="chapter">
+  <div class="num">Chương 1</div>
+  <h2>Khởi động</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Biết cần gì trước khi vào React</li><li>Tạo project đúng công cụ</li><li>Viết component dạng hàm</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>Vite · Next.js · CRA (đã bỏ)</li><li>component · props · children</li><li>PascalCase · class (legacy)</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.1</div><div class="q">Cần vững gì trước React?</div><div class="q">Có bắt buộc TypeScript?</div></div>
+  <div class="body">
+    <h3>Chuẩn bị trước khi học</h3>
+    <p><mark>React không phải điểm bắt đầu</mark>: nó xây hoàn toàn trên JavaScript, HTML và CSS.</p>
+    <ul>
+      <li><b>JavaScript:</b> thành thạo <code>map</code>/<code>filter</code>/<code>reduce</code>, destructuring, arrow function, spread, <code>async</code>/<code>await</code>, ES Modules.</li>
+      <li><b>TypeScript:</b> không bắt buộc nhưng <mark class="g">rất nên học</mark>: interface, generic, <code>Partial</code>/<code>Pick</code>/<code>Omit</code>.</li>
+      <li><b>HTML/CSS:</b> semantic tag, Flexbox, Grid, responsive.</li>
+    </ul>
+    <div class="warn">Đừng học dồn React, TypeScript, Tailwind, Redux và Next.js cùng lúc. <mark class="p">Mỗi bước làm một dự án thật</mark> rồi mới thêm công cụ mới.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.2</div><div class="q">Vite hay Next.js?</div><div class="q">Còn dùng CRA không?</div></div>
+  <div class="body">
+    <h3>Tạo project: Vite, Next.js</h3>
+    <table>
+      <tr><th>Công cụ</th><th>Hợp với</th><th>Lệnh</th></tr>
+      <tr><td><b>Vite</b></td><td>SPA, dashboard, app nội bộ</td><td><code>npm create vite@latest app -- --template react-ts</code></td></tr>
+      <tr><td><b>Next.js</b></td><td>Web cần SEO, SSR, Server Components</td><td><code>npx create-next-app@latest</code></td></tr>
+      <tr><td>Bun</td><td>Muốn cài và chạy cực nhanh</td><td><code>bun create vite app</code></td></tr>
+    </table>
+    <div class="key">Hiện chỉ còn 2 lựa chọn chính: <mark>Vite cho SPA, Next.js cho web cần SEO/SSR</mark>. Chọn template <code>react-ts</code> để có TSX ngay từ đầu.</div>
+    <div class="warn"><mark class="p">Create React App đã bị deprecate từ 2023</mark>. Không tạo project mới bằng CRA.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.3</div><div class="q">Component thực chất là gì?</div><div class="q">Có được sửa props không?</div></div>
+  <div class="body">
+    <h3>Functional component</h3>
+    <p>Component là <mark>một hàm nhận props và trả về JSX</mark>. Đây là cách viết chuẩn từ React 16.8.</p>
+<pre><span class="y">interface</span> UserCardProps { name: string; avatar?: string }
+
+<span class="y">function</span> <span class="g">UserCard</span>({ name, avatar = <span class="g">"/default.png"</span> }: UserCardProps) {
+  <span class="y">return</span> &lt;div className=<span class="g">"card"</span>&gt;&lt;img src={avatar} alt=<span class="g">""</span> /&gt;{name}&lt;/div&gt;;
+}</pre>
+    <ul>
+      <li>Tên component viết <mark class="b">PascalCase</mark> (<code>UserCard</code>). Chữ thường thì React hiểu là thẻ HTML.</li>
+      <li><mark>Props là readonly</mark>. Muốn báo ngược lên cha thì gọi callback prop (<code>onChange</code>).</li>
+      <li><code>children</code> là prop đặc biệt chứa nội dung giữa thẻ mở và thẻ đóng.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.4</div><div class="q">Vì sao vẫn cần biết class component?</div></div>
+  <div class="body">
+    <h3>Class component (legacy)</h3>
+    <ul>
+      <li>Cách viết cũ: state nằm trong <code>this.state</code>, cập nhật bằng <code>this.setState</code>. Lifecycle gồm <code>componentDidMount</code> / <code>DidUpdate</code> / <code>WillUnmount</code>. Một <code>useEffect</code> thay được cả ba.</li>
+      <li>Từ 2019, Hooks đã thay class cho gần như mọi trường hợp. <mark class="p">Không viết code mới bằng class.</mark></li>
+      <li>Vẫn cần đọc được để bảo trì code cũ (trước 2019).</li>
+    </ul>
+    <div class="key">Ngoại lệ duy nhất: <mark>Error Boundary vẫn phải viết bằng class</mark> (<code>getDerivedStateFromError</code>, <code>componentDidCatch</code>), hoặc dùng thư viện <code>react-error-boundary</code>.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 1</h4>
+  <ol>
+    <li>Làm dashboard nội bộ không cần SEO thì tạo project bằng gì? Còn web bán hàng cần SEO?</li>
+    <li>Vì sao tên component phải viết hoa chữ cái đầu?</li>
+    <li>Component con muốn báo cho cha biết người dùng vừa bấm nút thì làm thế nào?</li>
+    <li>Trường hợp nào ngày nay vẫn phải viết class component?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<div class="chapter">
+  <div class="num">Chương 2</div>
+  <h2>JSX &amp; TSX</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Viết JSX đúng cú pháp, hiểu nó biên dịch ra gì</li><li>Render có điều kiện, render danh sách đúng key</li><li>Định kiểu props, children, event bằng TSX</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>className · Fragment · <code>{ }</code></li><li>ternary · <code>&amp;&amp;</code> · key</li><li>ReactNode · ChangeEvent · generic · z.infer</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.1</div><div class="q">4 quy tắc cú pháp JSX?</div><div class="q">Dán HTML vào JSX phải đổi gì?</div></div>
+  <div class="body">
+    <h3>JSX: quy tắc cú pháp</h3>
+    <p>JSX là <mark>cú pháp giống HTML viết ngay trong JavaScript</mark>. File <code>.jsx</code> là JSX trên JavaScript, file <code>.tsx</code> là JSX trên TypeScript.</p>
+    <ol style="margin:0 0 2mm; padding-left:5mm;">
+      <li><mark>Chỉ một phần tử gốc</mark>. Cần nhiều phần tử thì bọc trong Fragment <code>&lt;&gt;…&lt;/&gt;</code>, không sinh thêm thẻ DOM.</li>
+      <li><mark>Đóng mọi thẻ</mark>: <code>&lt;img /&gt;</code>, <code>&lt;br /&gt;</code>, <code>&lt;input /&gt;</code>.</li>
+      <li>Attribute viết <mark class="b">camelCase</mark>: <code>onClick</code>, <code>tabIndex</code>.</li>
+      <li>Inline style là object: <code>style={{ color: "red", fontSize: 16 }}</code>. Ngoặc ngoài là biểu thức JSX, ngoặc trong là object.</li>
+    </ol>
+    <table>
+      <tr><th>HTML</th><th>JSX</th></tr>
+      <tr><td><code>class="box"</code></td><td><code>className="box"</code></td></tr>
+      <tr><td><code>for="email"</code></td><td><code>htmlFor="email"</code></td></tr>
+      <tr><td><code>onclick="f()"</code></td><td><code>onClick={f}</code> (truyền hàm, không gọi hàm)</td></tr>
+      <tr><td><code>style="color: red"</code></td><td><code>style={{ color: "red" }}</code></td></tr>
+      <tr><td><code>&lt;!-- ghi chú --&gt;</code></td><td><code>{/* ghi chú */}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.2</div><div class="q">Trong <code>{ }</code> được viết gì?</div><div class="q">Vì sao không cần <code>import React</code> nữa?</div></div>
+  <div class="body">
+    <h3>JSX biên dịch thành gì?</h3>
+    <p>JSX <mark>không phải string, cũng không phải HTML</mark>. Babel hoặc SWC biên dịch nó thành lời gọi hàm tạo object:</p>
+<pre><span class="c">// Viết</span>
+&lt;h1 className=<span class="g">"title"</span>&gt;Xin chào {name}&lt;/h1&gt;
+<span class="c">// Sau biên dịch (React 17+, new JSX transform)</span>
+_jsx(<span class="g">"h1"</span>, { className: <span class="g">"title"</span>, children: [<span class="g">"Xin chào "</span>, name] })</pre>
+    <ul>
+      <li><code>{ }</code> chỉ nhận <mark>biểu thức</mark> (biến, phép tính, ternary, <code>&amp;&amp;</code>, <code>.map()</code>). <mark class="p">Không nhận câu lệnh</mark> <code>if</code>, <code>for</code>.</li>
+      <li>Vì JSX là biểu thức nên gán được vào biến, truyền qua props, trả về từ hàm.</li>
+      <li>Từ React 17, với <code>"jsx": "react-jsx"</code> trong tsconfig, <mark class="g">không cần <code>import React</code></mark> ở đầu file.</li>
+    </ul>
+    <div class="key">JSX tự <mark>escape</mark> giá trị chèn vào nên chặn được XSS. Chỉ <code>dangerouslySetInnerHTML</code> mới chèn HTML thô, và khi đó phải tự làm sạch dữ liệu.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.3</div><div class="q">Vì sao màn hình hiện số 0?</div><div class="q">Nhiều nhánh thì viết sao?</div></div>
+  <div class="body">
+    <h3>Conditional rendering</h3>
+    <p>React không có template riêng: <mark>render có điều kiện bằng chính JavaScript</mark>.</p>
+    <table>
+      <tr><th>Cách</th><th>Khi nào</th></tr>
+      <tr><td><code>{ok ? &lt;A/&gt; : &lt;B/&gt;}</code></td><td>Hai nhánh</td></tr>
+      <tr><td><code>{ok &amp;&amp; &lt;A/&gt;}</code></td><td>Một nhánh, nhánh kia không hiện gì</td></tr>
+      <tr><td>Early return: <code>if (!user) return &lt;Login/&gt;</code></td><td>Loại ca lỗi trước, happy path để cuối</td></tr>
+      <tr><td><code>switch</code> hoặc lookup object</td><td>Nhiều trạng thái (loading, error, empty, success)</td></tr>
+    </table>
+    <div class="warn"><code>{items.length &amp;&amp; &lt;List/&gt;}</code> sẽ <mark class="p">hiện số 0</mark> khi mảng rỗng. Viết <code>{items.length &gt; 0 &amp;&amp; …}</code>.</div>
+    <div class="warn"><mark class="p">Không gọi setState trong lúc render</mark>, vì sẽ gây vòng lặp vô hạn. Render phải là hàm thuần của props và state.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.4</div><div class="q">Key dùng để làm gì?</div><div class="q">Khi nào được dùng index?</div></div>
+  <div class="body">
+    <h3>Lists &amp; keys</h3>
+<pre>{todos.map((t) =&gt; (
+  &lt;TodoItem <span class="y">key={t.id}</span> todo={t} /&gt;   <span class="c">// key ở phần tử ngoài cùng</span>
+))}</pre>
+    <ul>
+      <li><code>key</code> giúp React <mark>nhận ra từng phần tử qua các lần render</mark>, nhờ đó giữ đúng state khi danh sách thêm, xoá hoặc đổi thứ tự.</li>
+      <li><mark class="g">Dùng id ổn định từ dữ liệu</mark> (id trong DB, UUID). Index chỉ dùng cho danh sách tĩnh, không bao giờ thêm, xoá hay sắp lại.</li>
+      <li>Fragment cần key thì viết <code>&lt;Fragment key={id}&gt;</code>. Key chỉ cần duy nhất trong cùng một lần <code>.map</code>.</li>
+    </ul>
+    <div class="warn">Key sai là <mark class="p">lỗi sai dữ liệu</mark>, không chỉ là chậm: ô input giữ nhầm nội dung của dòng khác. <code>Math.random()</code> làm key thì mọi dòng bị dựng lại từ đầu sau mỗi lần render.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.5</div><div class="q">Synthetic Event là gì?</div><div class="q"><code>onClick={f()}</code> sai ở đâu?</div></div>
+  <div class="body">
+    <h3>Events</h3>
+<pre><span class="c">// truyền hàm</span>
+&lt;button onClick={handleSave}&gt;Lưu&lt;/button&gt;
+<span class="c">// cần tham số thì bọc arrow</span>
+&lt;button onClick={() =&gt; remove(id)}&gt;Xoá&lt;/button&gt;
+<span class="c">// SAI: hàm bị gọi ngay lúc render</span>
+&lt;button onClick={handleSave()}&gt;Lưu&lt;/button&gt;</pre>
+    <ul>
+      <li>React bọc event gốc trong <mark class="b">Synthetic Event</mark> để chuẩn hoá giữa các trình duyệt, và gắn listener một lần ở root (event delegation).</li>
+      <li><code>e.preventDefault()</code> chặn hành vi mặc định (form tải lại trang). <code>e.stopPropagation()</code> chặn event nổi lên cha, nhưng đừng lạm dụng.</li>
+      <li>Dùng <code>onPointerDown</code>… để viết một lần mà chạy cho cả chuột lẫn cảm ứng.</li>
+      <li>React 19 có thêm Actions: <code>&lt;form action={fn}&gt;</code>, <code>useFormStatus</code> (xem 6.5).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.6</div><div class="q">Kiểu của children?</div><div class="q">Kiểu của event input?</div><div class="q">Có nên dùng <code>React.FC</code>?</div></div>
+  <div class="body">
+    <h3>TSX: định kiểu component</h3>
+<pre><span class="y">import type</span> {
+  ReactNode, ChangeEvent, FormEvent, ButtonHTMLAttributes,
+} <span class="y">from</span> <span class="g">"react"</span>;
+
+<span class="y">interface</span> CardProps {
+  title: string;
+  children: <span class="g">ReactNode</span>;
+  onClose?: () =&gt; <span class="y">void</span>;
+}
+<span class="y">function</span> Card({ title, children, onClose }: CardProps) { <span class="c">/* … */</span> }
+
+<span class="c">// Event</span>
+<span class="y">const</span> onChange = (e: <span class="g">ChangeEvent&lt;HTMLInputElement&gt;</span>) =&gt;
+  setName(e.target.value);
+<span class="y">const</span> onSubmit = (e: <span class="g">FormEvent&lt;HTMLFormElement&gt;</span>) =&gt; {
+  e.preventDefault();
+};
+
+<span class="c">// Kế thừa mọi prop của thẻ &lt;button&gt;: type, disabled, aria-*…</span>
+<span class="y">interface</span> ButtonProps <span class="y">extends</span> <span class="g">ButtonHTMLAttributes&lt;HTMLButtonElement&gt;</span> {
+  variant?: <span class="g">"primary"</span> | <span class="g">"secondary"</span>;
+}
+<span class="y">function</span> Button({ variant = <span class="g">"primary"</span>, ...rest }: ButtonProps) {
+  <span class="y">return</span> &lt;button data-variant={variant} {...rest} /&gt;;
+}</pre>
+    <ul>
+      <li>Props khai báo bằng <code>interface</code>, prop không bắt buộc thêm <code>?</code>, giá trị mặc định đặt khi destructure.</li>
+      <li>Union literal (<code>"primary" | "secondary"</code>) thay cho string tự do để TypeScript bắt lỗi gõ sai.</li>
+      <li><mark class="g">Khai báo hàm thường với props có kiểu</mark> thay vì <code>const X: React.FC&lt;Props&gt;</code>. Cách này dễ viết generic hơn, và tài liệu React cũng viết như vậy.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.7</div><div class="q">TypeScript có kiểm tra được dữ liệu từ API không?</div><div class="q"><code>z.infer</code> giúp gì?</div></div>
+  <div class="body">
+    <h3>TSX nâng cao: hooks, generic và Zod</h3>
+<pre><span class="c">// giá trị đầu là null thì phải ghi kiểu</span>
+<span class="y">const</span> [user, setUser] = useState&lt;<span class="g">User | null</span>&gt;(<span class="y">null</span>);
+<span class="y">const</span> inputRef = useRef&lt;<span class="g">HTMLInputElement</span>&gt;(<span class="y">null</span>);
+
+<span class="c">// Generic component: một List dùng cho mọi kiểu dữ liệu</span>
+<span class="y">interface</span> ListProps&lt;T&gt; { items: T[]; render: (item: T) =&gt; ReactNode }
+<span class="y">function</span> List&lt;T&gt;({ items, render }: ListProps&lt;T&gt;) {
+  <span class="y">return</span> &lt;ul&gt;{items.map(render)}&lt;/ul&gt;;
+}
+
+<span class="c">// Zod: một schema vừa kiểm tra lúc chạy, vừa sinh ra kiểu</span>
+<span class="y">const</span> UserSchema = z.object({
+  name: z.string().min(1),
+  email: z.string().email(),
+});
+<span class="y">type</span> User = <span class="g">z.infer&lt;typeof UserSchema&gt;</span>;
+<span class="y">const</span> user = UserSchema.parse(<span class="y">await</span> res.json());</pre>
+    <div class="key">Hai lớp bảo vệ ở hai thời điểm khác nhau: <mark>TypeScript bắt lỗi lúc biên dịch</mark>, <mark>Zod kiểm tra lúc chạy</mark> mọi dữ liệu từ bên ngoài (API, form, <code>localStorage</code>).</div>
+    <ul>
+      <li><code>parse</code> ném lỗi, dùng ở server. <code>safeParse</code> trả về kết quả kèm lỗi, dùng ở form để hiện thông báo.</li>
+      <li><code>PropTypes</code> đã bị bỏ khỏi React 19. Code mới dùng TypeScript.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 2</h4>
+  <ol>
+    <li>Viết lại sang JSX: <code>&lt;label for="q" class="lbl" style="color:red"&gt;</code>.</li>
+    <li>Vì sao trong <code>{ }</code> không viết được <code>if</code>? Thay bằng gì?</li>
+    <li><code>{count &amp;&amp; &lt;Badge/&gt;}</code> có lỗi gì khi <code>count = 0</code>?</li>
+    <li>Danh sách todo cho phép xoá ở giữa: dùng index làm key thì chuyện gì xảy ra?</li>
+    <li>Viết kiểu props cho component <code>Input</code> nhận mọi thuộc tính của <code>&lt;input&gt;</code> và thêm prop <code>label</code>.</li>
+    <li>Vì sao có TypeScript rồi mà vẫn cần Zod?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<div class="chapter">
+  <div class="num">Chương 3</div>
+  <h2>Props, state &amp; rendering</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Phân biệt props và state, cập nhật state bất biến</li><li>Ghép component bằng composition</li><li>Hiểu khi nào component render lại</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>UI = f(state) · lifting state up</li><li>children · slot · compound</li><li>mount/update/unmount · ref · HOC</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.1</div><div class="q">Props khác state?</div><div class="q">Vì sao <code>push</code> vào mảng state không render lại?</div></div>
+  <div class="body">
+    <h3>Props vs State</h3>
+    <div class="sticky" style="transform:rotate(.8deg)">UI = f(state): mô tả giao diện theo dữ liệu, React lo cập nhật DOM cho khớp.</div>
+    <table>
+      <tr><th></th><th>Props</th><th>State</th></tr>
+      <tr><td>Từ đâu</td><td>Cha truyền xuống</td><td>Component tự giữ</td></tr>
+      <tr><td>Được sửa?</td><td>Không (readonly)</td><td>Có, qua hàm setter</td></tr>
+      <tr><td>Khi đổi</td><td>Con render lại</td><td>Component render lại</td></tr>
+    </table>
+    <ul>
+      <li><mark>Không sửa trực tiếp object/array trong state</mark>. Tạo bản mới: <code>[...items, item]</code>, <code>{ ...user, name }</code>. React so sánh nông (theo tham chiếu), nên sửa tại chỗ thì React không thấy thay đổi.</li>
+      <li>State mới phụ thuộc state cũ thì dùng updater: <code>setCount(c =&gt; c + 1)</code>.</li>
+      <li><mark class="g">Giữ state ít nhất có thể</mark>: giá trị tính được từ state khác thì tính ngay trong render.</li>
+      <li>Hai component cần chung dữ liệu: <mark class="b">lifting state up</mark>, đưa state lên cha chung. Dữ liệu đi xuống qua props, sự kiện đi lên qua callback.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.2</div><div class="q">Muốn tái sử dụng UI thì kế thừa hay ghép?</div></div>
+  <div class="body">
+    <h3>Composition</h3>
+    <p>React khuyến nghị <mark>ghép các component nhỏ (composition) thay vì kế thừa</mark>.</p>
+<pre><span class="c">// children</span>
+&lt;Modal&gt;&lt;p&gt;Nội dung&lt;/p&gt;&lt;/Modal&gt;
+<span class="c">// slot: nhiều vùng tuỳ biến</span>
+&lt;Layout header={&lt;Nav/&gt;} sidebar={&lt;Menu/&gt;}&gt;…&lt;/Layout&gt;
+<span class="c">// compound: các phần chia state qua Context</span>
+&lt;Card&gt;&lt;Card.Header/&gt;&lt;Card.Body/&gt;&lt;/Card&gt;</pre>
+    <div class="key">Thứ tự nên chọn khi tái sử dụng: <mark class="g">logic dùng custom hook</mark>, bọc UI dùng children/slot hoặc compound component, cuối cùng mới đến render props/HOC. Tránh <code>React.cloneElement</code> vì khó định kiểu và khó debug.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.3</div><div class="q">Re-render có phải là vẽ lại DOM?</div><div class="q">Vì sao effect chạy 2 lần ở dev?</div></div>
+  <div class="body">
+    <h3>Lifecycle &amp; re-render</h3>
+    <div class="flow">
+      <div class="area"><b>Mount</b><i>vừa xuất hiện</i></div>
+      <div class="arr">props/state đổi →</div>
+      <div class="area"><b>Update</b><i>render lại</i></div>
+      <div class="arr">bị gỡ →</div>
+      <div class="area"><b>Unmount</b><i>chạy cleanup</i></div>
+    </div>
+    <ul>
+      <li>Component render lại khi <mark>state của nó đổi, cha render lại, hoặc context nó dùng đổi</mark>.</li>
+      <li><mark>Re-render không đồng nghĩa với cập nhật DOM</mark>: React so sánh kết quả (reconciliation) rồi chỉ sửa phần khác. Thường rất rẻ, chỉ tối ưu khi đo thấy chậm.</li>
+      <li><code>useEffect</code> là công cụ <mark class="b">đồng bộ với hệ thống bên ngoài</mark>, đừng coi là bản sao 1-1 của lifecycle.</li>
+    </ul>
+    <div class="warn">Strict Mode (chỉ ở dev) cố ý chạy component và effect 2 lần để lộ effect thiếu cleanup. <mark class="p">Đừng tắt nó</mark>, hãy viết cleanup.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.4</div><div class="q">Ref khác state?</div><div class="q">React 19 bỏ gì?</div></div>
+  <div class="body">
+    <h3>Refs</h3>
+<pre><span class="y">const</span> inputRef = useRef&lt;HTMLInputElement&gt;(<span class="y">null</span>);
+<span class="c">// dùng ref sau khi mount</span>
+useEffect(() =&gt; { inputRef.current?.focus(); }, []);
+<span class="y">return</span> &lt;input ref={inputRef} /&gt;;</pre>
+    <ul>
+      <li><code>useRef</code> trả về <code>{ current }</code> <mark>tồn tại qua các lần render nhưng sửa không gây render lại</mark>.</li>
+      <li>Hai công dụng: chạm vào DOM thật (focus, cuộn, đo kích thước, gắn thư viện ngoài React) và giữ giá trị không hiển thị (id của timer).</li>
+      <li><mark class="g">React 19: ref là prop thường</mark>, function component nhận <code>ref</code> trực tiếp, không cần <code>forwardRef</code>.</li>
+    </ul>
+    <div class="warn"><mark class="p">Không đọc ref trong lúc render</mark> (lúc đó <code>current</code> còn null). Giá trị cần hiện lên giao diện thì phải là state.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.5</div><div class="q">Render props, HOC còn dùng không?</div></div>
+  <div class="body">
+    <h3>Render props &amp; HOC</h3>
+    <table>
+      <tr><th>Mẫu</th><th>Ý tưởng</th><th>Còn gặp ở</th></tr>
+      <tr><td><b>Render props</b></td><td>Truyền hàm làm prop để component gọi ngược: <code>&lt;DataLoader&gt;{(d) =&gt; …}&lt;/DataLoader&gt;</code></td><td>UI tuỳ biến cao (<code>renderRow</code>), virtualization</td></tr>
+      <tr><td><b>HOC</b> <code>with…</code></td><td>Hàm nhận component, trả component mới đã thêm logic: <code>withAuth(Page)</code></td><td>Redux <code>connect</code>, MobX <code>observer</code>, class component</td></tr>
+    </table>
+    <div class="key">Cả hai ra đời trước Hooks. Ngày nay <mark class="g">custom hook thay được hầu hết</mark>: không lồng nhiều lớp bọc, TypeScript suy kiểu dễ, nhìn rõ trong DevTools.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 3</h4>
+  <ol>
+    <li><code>user.name = "An"; setUser(user)</code> vì sao giao diện không đổi? Sửa thế nào?</li>
+    <li>Hai component anh em cần dùng chung một bộ lọc: đặt state ở đâu?</li>
+    <li>Kể 3 lý do khiến một component render lại.</li>
+    <li>Lưu id của <code>setInterval</code> nên dùng state hay ref? Vì sao?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<div class="chapter">
+  <div class="num">Chương 4</div>
+  <h2>Hooks</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Dùng đúng useState, useEffect, dependency array</li><li>Biết khi nào cần memo, khi nào không</li><li>Tự viết custom hook, tuân Rules of Hooks</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>updater · deps · cleanup</li><li>useMemo · useCallback · useReducer</li><li>custom hook · exhaustive-deps · use()</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.1</div><div class="q">3 kiểu dependency array?</div><div class="q">Cleanup chạy lúc nào?</div></div>
+  <div class="body">
+    <h3>useState &amp; useEffect</h3>
+<pre><span class="y">const</span> [count, setCount] = useState(<span class="g">0</span>);
+setCount((c) =&gt; c + <span class="g">1</span>);   <span class="c">// dựa trên giá trị cũ</span>
+
+useEffect(() =&gt; {
+  <span class="y">const</span> ctrl = <span class="y">new</span> AbortController();
+  fetch(<span class="g">`/api/users/${id}`</span>, { signal: ctrl.signal }).then(…);
+  <span class="y">return</span> () =&gt; ctrl.abort();   <span class="c">// cleanup</span>
+}, [id]);                                    <span class="c">// chạy lại khi id đổi</span></pre>
+    <table>
+      <tr><th>Deps</th><th>Effect chạy khi</th></tr>
+      <tr><td><code>[]</code></td><td>Chỉ một lần sau khi mount</td></tr>
+      <tr><td><code>[a, b]</code></td><td>Sau mount và mỗi khi <code>a</code> hoặc <code>b</code> đổi</td></tr>
+      <tr><td>Không truyền</td><td>Sau <mark class="p">mọi</mark> lần render</td></tr>
+    </table>
+    <div class="key"><mark>Mọi biến dùng trong effect phải có trong deps</mark>. Bật ESLint <code>react-hooks/exhaustive-deps</code>. Trước khi viết effect hãy hỏi: <span class="hand">"có thật cần effect không, hay tính thẳng từ state được?"</span></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.2</div><div class="q">useMemo khác useCallback?</div><div class="q">Có nên memo mọi thứ?</div></div>
+  <div class="body">
+    <h3>useRef, useMemo, useCallback, useReducer, useContext</h3>
+    <table>
+      <tr><th>Hook</th><th>Nhớ / làm gì</th><th>Dùng khi</th></tr>
+      <tr><td><code>useRef</code></td><td>Giá trị bền, sửa không render lại</td><td>DOM, timer id, giá trị trước đó</td></tr>
+      <tr><td><code>useMemo</code></td><td>Nhớ <mark>giá trị</mark> đã tính</td><td>Tính toán nặng, giữ tham chiếu object ổn định</td></tr>
+      <tr><td><code>useCallback</code></td><td>Nhớ <mark>hàm</mark></td><td>Truyền xuống con đã <code>React.memo</code>, hoặc làm dep của effect</td></tr>
+      <tr><td><code>useReducer</code></td><td>Gom state nhiều nhánh vào một reducer</td><td>State phức tạp, nhiều action, cần test riêng</td></tr>
+      <tr><td><code>useContext</code></td><td>Đọc dữ liệu chia sẻ</td><td>Tránh truyền props qua nhiều tầng</td></tr>
+    </table>
+    <div class="warn"><mark class="p">Đừng memo mặc định</mark>: <code>useMemo</code>/<code>useCallback</code> cũng tốn chi phí. React Compiler (React 19) có thể tự memo thay bạn.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.3</div><div class="q">Hai component gọi cùng một custom hook có chung state không?</div></div>
+  <div class="body">
+    <h3>Custom hooks</h3>
+<pre><span class="y">function</span> useDebounce&lt;T&gt;(value: T, delay = <span class="g">300</span>): T {
+  <span class="y">const</span> [debounced, setDebounced] = useState(value);
+  useEffect(() =&gt; {
+    <span class="y">const</span> t = setTimeout(() =&gt; setDebounced(value), delay);
+    <span class="y">return</span> () =&gt; clearTimeout(t);
+  }, [value, delay]);
+  <span class="y">return</span> debounced;
+}</pre>
+    <ul>
+      <li>Custom hook là <mark>hàm tên bắt đầu bằng <code>use</code> và gọi hook khác bên trong</mark>, dùng để tái sử dụng logic có state mà không thêm lớp component.</li>
+      <li><mark class="p">Mỗi component gọi hook có state riêng</mark>. Muốn chia sẻ state thì dùng Context hoặc Zustand.</li>
+      <li>Trả về tuple nếu có 2 phần tử trở xuống, object nếu nhiều hơn.</li>
+      <li>Phân vai: hàm tiện ích thuần → custom hook (logic có state) → component (UI).</li>
+      <li>Hook phổ biến đã có sẵn trong <code>usehooks-ts</code>, <code>react-use</code>, đừng tự viết lại.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.4</div><div class="q">2 luật của hook?</div><div class="q">Vì sao không gọi hook trong <code>if</code>?</div></div>
+  <div class="body">
+    <h3>Rules of Hooks</h3>
+    <ol style="margin:0 0 2mm; padding-left:5mm;">
+      <li><mark>Chỉ gọi hook ở cấp cao nhất</mark>: không đặt trong <code>if</code>, vòng lặp, hàm lồng, hay sau <code>return</code> sớm.</li>
+      <li><mark>Chỉ gọi hook trong function component hoặc custom hook</mark>: không gọi trong hàm thường, event handler, class.</li>
+    </ol>
+    <p><b>Vì sao?</b> React nhận diện hook <mark>theo thứ tự gọi</mark>, không theo tên. Thứ tự đổi giữa hai lần render thì state bị gán nhầm cho hook khác.</p>
+    <div class="key">Bật <code>eslint-plugin-react-hooks</code> (hai luật <code>rules-of-hooks</code> và <code>exhaustive-deps</code>) và chạy trong CI. Ngoại lệ duy nhất là <code>use()</code> của React 19, được gọi trong <code>if</code>.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 4</h4>
+  <ol>
+    <li>Gọi <code>setCount(count + 1)</code> ba lần liên tiếp thì count tăng mấy? Muốn tăng 3 thì viết sao?</li>
+    <li>Effect gọi API theo <code>userId</code> nhưng deps là <code>[]</code>: bug gì xảy ra?</li>
+    <li>Khi nào <code>useCallback</code> thực sự có ích?</li>
+    <li>Viết khung custom hook <code>useToggle</code> trả về <code>[on, toggle]</code>.</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<div class="chapter">
+  <div class="num">Chương 5</div>
+  <h2>Routing, state &amp; dữ liệu</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Dựng route, route lồng, route cần đăng nhập</li><li>Chọn đúng nơi đặt từng loại state</li><li>Gọi API và làm form đúng cách</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>React Router · Outlet · useParams</li><li>Context · Zustand · Redux Toolkit</li><li>TanStack Query · React Hook Form · Zod</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.1</div><div class="q">Vì sao dùng <code>&lt;Link&gt;</code> thay <code>&lt;a&gt;</code>?</div><div class="q">Chặn trang khi chưa đăng nhập?</div></div>
+  <div class="body">
+    <h3>Routing</h3>
+    <p>Router <mark>ánh xạ URL sang component</mark> để có nhiều "trang" trong SPA mà không tải lại. React không có sẵn, phải dùng thư viện: <mark class="b">React Router</mark> (phổ biến nhất) hoặc TanStack Router (định kiểu chặt từ đầu đến cuối).</p>
+    <table>
+      <tr><th>Cần</th><th>Dùng</th></tr>
+      <tr><td>Tham số động <code>/users/:id</code></td><td><code>useParams()</code></td></tr>
+      <tr><td>Query string <code>?page=2</code></td><td><code>useSearchParams()</code></td></tr>
+      <tr><td>Layout chung cho route con</td><td>Route lồng + <code>&lt;Outlet /&gt;</code></td></tr>
+      <tr><td>Chuyển trang trong code / trong JSX</td><td><code>useNavigate()</code> / <code>&lt;Navigate to="/login" /&gt;</code></td></tr>
+      <tr><td>Link không tải lại trang</td><td><code>&lt;Link&gt;</code>, <code>&lt;NavLink&gt;</code> (tự thêm class active)</td></tr>
+    </table>
+    <div class="key">Route cần đăng nhập: bọc bằng component kiểm tra auth, chưa đăng nhập thì trả về <code>&lt;Navigate to="/login" /&gt;</code>. React Router v7 đã gộp Remix (thêm loader/action), API phía client gần như giữ nguyên.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.2</div><div class="q">Context có phải state manager?</div><div class="q">Dữ liệu nào hợp với Context?</div></div>
+  <div class="body">
+    <h3>Context API</h3>
+<pre><span class="y">const</span> ThemeContext = createContext&lt;Theme | <span class="y">null</span>&gt;(<span class="y">null</span>);
+
+<span class="c">// pattern chuẩn: Context + hook trong 1 file</span>
+<span class="y">export function</span> useTheme() {
+  <span class="y">const</span> ctx = useContext(ThemeContext);
+  <span class="y">if</span> (!ctx) <span class="y">throw new</span> Error(<span class="g">"useTheme phải nằm trong ThemeProvider"</span>);
+  <span class="y">return</span> ctx;
+}</pre>
+    <ul>
+      <li>Context <mark>chuyền dữ liệu xuống cả cây con mà không cần truyền props qua từng tầng</mark> (prop drilling).</li>
+      <li><mark class="p">Mọi component đọc context đều render lại khi value đổi</mark>, và không có selector. Chỉ hợp với dữ liệu ít đổi: theme, user đăng nhập, ngôn ngữ, feature flag.</li>
+      <li>Value là object literal thì bọc <code>useMemo</code>. Chia nhỏ context theo mức độ thay đổi.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.3</div><div class="q">3 loại state và công cụ cho từng loại?</div></div>
+  <div class="body">
+    <h3>Thư viện state</h3>
+    <table>
+      <tr><th>Loại state</th><th>Ví dụ</th><th>Công cụ</th></tr>
+      <tr><td><b>Server state</b></td><td>Danh sách sản phẩm từ API</td><td><mark class="g">TanStack Query</mark></td></tr>
+      <tr><td><b>URL state</b></td><td>Trang, bộ lọc, tab</td><td><code>useSearchParams</code></td></tr>
+      <tr><td><b>Client state</b></td><td>Giỏ hàng, modal đang mở</td><td><code>useState</code> → <mark class="g">Zustand</mark></td></tr>
+    </table>
+    <ul>
+      <li><mark class="b">Zustand</mark> hợp với khoảng 90% trường hợp: nhẹ (~1KB), không cần Provider, đọc qua selector nên chỉ render lại đúng chỗ cần.</li>
+      <li>Jotai lưu state dạng atom nhỏ. Redux Toolkit có DevTools mạnh và RTK Query. MobX theo kiểu observable.</li>
+    </ul>
+    <div class="key">Đừng làm quá: <mark><code>useState</code> → đưa state lên cha → Context → thư viện state</mark>. Đa số app dừng ở bước 2 hoặc 3.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.4</div><div class="q">Luồng dữ liệu một chiều của Redux?</div><div class="q">Vì sao trong slice được "sửa" state?</div></div>
+  <div class="body">
+    <h3>Redux Toolkit</h3>
+    <p><span class="hand">dispatch(action) → reducer → store → useSelector → re-render</span></p>
+<pre><span class="y">const</span> cartSlice = createSlice({
+  name: <span class="g">"cart"</span>,
+  initialState: { items: [] <span class="y">as</span> Item[] },
+  reducers: {
+    add: (state, action: PayloadAction&lt;Item&gt;) =&gt; {
+      state.items.push(action.payload);
+    },
+  },
+});</pre>
+    <ul>
+      <li>Code Redux mới <mark class="g">viết bằng Redux Toolkit</mark> (<code>configureStore</code> + <code>createSlice</code>). Redux thuần chỉ còn để đọc code cũ.</li>
+      <li>Trong <code>createSlice</code> được viết như sửa trực tiếp vì <mark class="b">Immer</mark> tự tạo bản sao mới. Ngoài slice thì vẫn phải bất biến.</li>
+      <li><code>useSelector</code> chọn đúng mẩu state cần. Dữ liệu dẫn xuất thì dùng <code>createSelector</code> để khỏi render lại thừa.</li>
+      <li>Dữ liệu API để cho RTK Query hoặc TanStack Query, không tự viết loading/error/cache trong slice.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.5</div><div class="q"><code>useEffect + fetch</code> thiếu gì khi app lớn?</div></div>
+  <div class="body">
+    <h3>Gọi API</h3>
+<pre><span class="y">const</span> { data, isPending, error } = useQuery({
+  queryKey: [<span class="g">"todos"</span>, page],                    <span class="c">// khoá cache</span>
+  queryFn: () =&gt; api.getTodos(page),
+});
+<span class="y">const</span> qc = useQueryClient();
+<span class="y">const</span> add = useMutation({ mutationFn: api.addTodo,
+  onSuccess: () =&gt; qc.invalidateQueries({ queryKey: [<span class="g">"todos"</span>] }) });</pre>
+    <ul>
+      <li><code>useEffect</code> + <code>fetch</code> ổn cho app nhỏ, nhưng mỗi chỗ phải tự lo cache, thử lại, tải lại, race condition.</li>
+      <li><mark class="g">TanStack Query là mặc định</mark>: tự cache, gộp request trùng, tải lại khi quay lại tab, thử lại, optimistic update, cuộn vô hạn.</li>
+      <li>Axios chỉ tiện hơn <code>fetch</code> (interceptor, tự parse JSON), không lo cache. SWR nhẹ hơn. tRPC cho full-stack TypeScript.</li>
+    </ul>
+    <div class="warn"><mark class="p">Đừng nhét dữ liệu API vào Redux/Zustand.</mark> Server state có thể cũ, bất đồng bộ, dùng chung nhiều nơi, nên cần công cụ chuyên trị.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.6</div><div class="q">Controlled khác uncontrolled?</div><div class="q">Một schema dùng cho cả kiểu lẫn validate?</div></div>
+  <div class="body">
+    <h3>Forms</h3>
+    <ul>
+      <li><b>Controlled</b>: React giữ giá trị qua <code>value</code>/<code>onChange</code>, dễ kiểm tra khi gõ nhưng form lớn sẽ chậm. <b>Uncontrolled</b>: DOM giữ giá trị, đọc qua ref, nhanh hơn.</li>
+      <li><mark class="g">React Hook Form + Zod là cách làm chuẩn</mark>: theo hướng uncontrolled nên ít render lại, form 50+ trường vẫn mượt.</li>
+    </ul>
+<pre><span class="y">type</span> FormData = z.infer&lt;<span class="y">typeof</span> UserSchema&gt;;
+<span class="y">const</span> { register, handleSubmit, formState: { errors } } =
+  useForm&lt;FormData&gt;({ resolver: <span class="g">zodResolver</span>(UserSchema) });
+&lt;input {...register(<span class="g">"email"</span>)} /&gt; {errors.email?.message}</pre>
+    <div class="key">Kiểm tra dữ liệu <mark>cả ở client (RHF) lẫn server (Zod)</mark>. Formik không còn được khuyến nghị cho project mới. React 19 có thêm Server Actions cho form (xem 6.5).</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 5</h4>
+  <ol>
+    <li>Bộ lọc của trang danh sách nên lưu ở state nào để người dùng chia sẻ link được?</li>
+    <li>Vì sao không nên để giỏ hàng đổi liên tục trong Context?</li>
+    <li>Sau khi thêm todo thành công, làm sao để danh sách tự cập nhật với TanStack Query?</li>
+    <li>Zod giúp React Hook Form ở hai điểm nào?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 6 ================= -->
+<div class="chapter">
+  <div class="num">Chương 6</div>
+  <h2>Hệ sinh thái &amp; nâng cao</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Chọn bộ công cụ CSS, UI, test, framework</li><li>Xử lý lỗi và loading bằng Error Boundary, Suspense</li><li>Nắm React 19 và cách tối ưu hiệu năng</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>Tailwind · shadcn/ui · Radix</li><li>Vitest · Testing Library · Playwright</li><li>Server Components · Actions · memo · lazy</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.1</div><div class="q">Bộ mặc định CSS + UI hiện nay?</div><div class="q">Headless là gì?</div></div>
+  <div class="body">
+    <h3>CSS &amp; thư viện UI</h3>
+    <table>
+      <tr><th>Nhu cầu</th><th>Lựa chọn mặc định</th><th>Ghi chú</th></tr>
+      <tr><td>Viết CSS</td><td><mark class="g">Tailwind CSS</mark></td><td>Không tốn runtime. CSS Modules cũng tốt. CSS-in-JS (styled-components) đang giảm vì tốn runtime, kém hợp Server Components</td></tr>
+      <tr><td>Bộ component</td><td><mark class="g">shadcn/ui</mark></td><td>Copy code vào repo (Radix + Tailwind), sửa thoải mái. MUI/AntD hợp admin, dashboard nhưng nặng</td></tr>
+      <tr><td>Headless (chỉ logic + a11y, tự làm giao diện)</td><td><mark class="g">Radix UI</mark></td><td>React Aria nếu cần accessibility rất nghiêm ngặt</td></tr>
+    </table>
+    <div class="warn"><mark class="p">Không trộn nhiều thư viện UI</mark> trong một project. Đổi thư viện UI giữa chừng rất tốn công.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.2</div><div class="q">Thứ tự ưu tiên query của Testing Library?</div><div class="q">Kim tự tháp test?</div></div>
+  <div class="body">
+    <h3>Testing</h3>
+<pre>render(&lt;Login /&gt;);
+<span class="y">const</span> email = screen.<span class="g">getByRole</span>(<span class="g">"textbox"</span>, { name: <span class="g">/email/i</span> });
+<span class="y">await</span> userEvent.type(email, <span class="g">"a@b.c"</span>);
+<span class="y">await</span> userEvent.click(screen.getByRole(<span class="g">"button"</span>, { name: <span class="g">/đăng nhập/i</span> }));
+expect(<span class="y">await</span> screen.findByText(<span class="g">/xin chào/i</span>)).toBeInTheDocument();</pre>
+    <ul>
+      <li><mark class="g">Vitest</mark> là test runner mặc định: chạy trên Vite, nhanh, API gần giống Jest (<code>vi</code> thay cho <code>jest</code>).</li>
+      <li><mark class="b">React Testing Library</mark> test như người dùng thao tác: ưu tiên <code>getByRole</code> &gt; <code>getByText</code> &gt; <code>getByTestId</code>. Test hành vi, không test chi tiết cài đặt.</li>
+      <li>Kim tự tháp: <mark>nhiều unit (Vitest), vừa phải integration (thêm MSW giả API), ít E2E (Playwright)</mark> cho 3 đến 5 luồng quan trọng. Khoảng 80% coverage là đủ.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.3</div><div class="q">React là library hay framework?</div></div>
+  <div class="body">
+    <h3>Frameworks</h3>
+    <p>React chỉ là <mark>thư viện UI</mark>. Framework thêm routing, SSR/SSG, Server Components, data fetching, tối ưu build.</p>
+    <table>
+      <tr><th>Framework</th><th>Hợp với</th></tr>
+      <tr><td><b>Next.js</b> (App Router)</td><td><mark class="g">Mặc định</mark> cho web cần SEO, SSR, Server Components</td></tr>
+      <tr><td>React Router v7 (Remix)</td><td>App nhiều form, loader/action, form chạy được cả khi tắt JS</td></tr>
+      <tr><td>Astro</td><td>Blog, docs, trang marketing: mặc định không gửi JS xuống trình duyệt</td></tr>
+      <tr><td>TanStack Start</td><td>Mới, định kiểu chặt, đáng theo dõi</td></tr>
+    </table>
+    <div class="warn">Gatsby đã lỗi thời. SPA đơn giản chỉ cần <mark class="g">Vite + React Router</mark>, đừng dùng framework khi chưa cần.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.4</div><div class="q">Error Boundary không bắt được lỗi nào?</div></div>
+  <div class="body">
+    <h3>Error Boundary, Suspense, Portal</h3>
+<pre><span class="c">// const Chart = lazy(() =&gt; import("./Chart"));</span>
+&lt;ErrorBoundary fallback={&lt;p&gt;Có lỗi&lt;/p&gt;}&gt;
+  &lt;Suspense fallback={&lt;Spinner /&gt;}&gt;
+    &lt;Chart /&gt;
+  &lt;/Suspense&gt;
+&lt;/ErrorBoundary&gt;</pre>
+    <ul>
+      <li><b>Error Boundary</b> bắt lỗi khi render cây con và hiện giao diện dự phòng thay vì trắng cả app.</li>
+      <li><b>Suspense</b> khai báo thứ hiển thị trong lúc chờ: code splitting (<code>lazy</code>) hoặc tải dữ liệu.</li>
+      <li><b>Portal</b> <code>createPortal(ui, document.body)</code> đặt modal, tooltip ra chỗ khác trong DOM nhưng vẫn nhận context và event như con bình thường.</li>
+    </ul>
+    <div class="warn">Error Boundary <mark class="p">không bắt</mark> lỗi trong event handler, code bất đồng bộ (Promise, <code>setTimeout</code>), SSR, và lỗi của chính nó. Dùng <code>useErrorBoundary</code> để đẩy các lỗi đó lên.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.5</div><div class="q">Server Component khác Client Component?</div><div class="q">5 điểm mới của React 19?</div></div>
+  <div class="body">
+    <h3>React 19</h3>
+    <table>
+      <tr><th>Tính năng</th><th>Ý chính</th></tr>
+      <tr><td><b>Server Components</b></td><td>Chạy trên server, <mark>không gửi JS xuống trình duyệt</mark>, đọc DB và secret trực tiếp. Component có state hoặc onClick phải ghi <code>"use client"</code></td></tr>
+      <tr><td><b>Actions</b> + <code>useActionState</code></td><td><code>&lt;form action={fn}&gt;</code>, tự quản pending và error. <code>useFormStatus</code> cho nút con biết form đang gửi</td></tr>
+      <tr><td><code>useOptimistic</code></td><td>Cập nhật giao diện ngay khi bấm, tự hoàn tác nếu server báo lỗi</td></tr>
+      <tr><td><code>use()</code></td><td>Đọc Promise hoặc Context, được gọi trong <code>if</code></td></tr>
+      <tr><td>Tiện ích khác</td><td><code>&lt;title&gt;</code>/<code>&lt;meta&gt;</code> viết trong component tự đưa lên head. <mark class="g"><code>ref</code> là prop thường</mark>. React Compiler tự memo</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.6</div><div class="q">Nguyên tắc số 1 khi tối ưu?</div><div class="q">Ngưỡng Web Vitals?</div></div>
+  <div class="body">
+    <h3>Performance</h3>
+    <div class="sticky" style="transform:rotate(-.6deg)">Đo trước, tối ưu sau. Mở React DevTools Profiler, tìm đúng chỗ chậm rồi mới sửa.</div>
+    <table>
+      <tr><th>Vấn đề</th><th>Cách xử lý</th></tr>
+      <tr><td>Con render lại dù props không đổi</td><td><code>React.memo</code> + <code>useMemo</code>/<code>useCallback</code> cho props</td></tr>
+      <tr><td>Bundle đầu quá to</td><td>Code splitting: <code>lazy</code> + <code>Suspense</code> theo route</td></tr>
+      <tr><td>Danh sách hàng nghìn dòng</td><td>Virtualization: TanStack Virtual, react-window</td></tr>
+      <tr><td>Gõ phím bị giật khi lọc dữ liệu lớn</td><td><code>useTransition</code>, <code>useDeferredValue</code></td></tr>
+    </table>
+    <div class="key">Web Vitals cần đạt: <mark>LCP &lt; 2.5s · INP &lt; 200ms · CLS &lt; 0.1</mark>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.7</div><div class="q">CSS thuần đủ cho bao nhiêu nhu cầu animation?</div><div class="q">React Native khác web chỗ nào?</div></div>
+  <div class="body">
+    <h3>Animation &amp; Mobile</h3>
+    <div class="two">
+      <div>
+        <p><b>Animation</b></p>
+        <ul>
+          <li>CSS/Tailwind đáp ứng khoảng 70% nhu cầu (fade, slide, hover). Thử trước khi thêm thư viện.</li>
+          <li><mark class="g">Motion (Framer Motion)</mark> là mặc định. <code>AnimatePresence</code> làm được hiệu ứng khi component biến mất.</li>
+          <li>GSAP cho landing page phức tạp.</li>
+          <li>Tôn trọng <code>prefers-reduced-motion</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <p><b>Mobile (React Native)</b></p>
+        <ul>
+          <li>Viết bằng React, ra <mark>giao diện native thật</mark> cho iOS và Android, không phải webview.</li>
+          <li><mark class="g">Expo</mark> là mặc định: build trên cloud (không cần Mac), cập nhật OTA.</li>
+          <li><code>&lt;View&gt;</code>/<code>&lt;Text&gt;</code> thay <code>&lt;div&gt;</code>, <code>onPress</code> thay <code>onClick</code>, chỉ có Flexbox.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 6</h4>
+  <ol>
+    <li>Vì sao shadcn/ui không gây lock-in như các thư viện UI cài qua npm?</li>
+    <li>Viết query Testing Library để tìm nút "Lưu" theo cách người dùng nhìn thấy.</li>
+    <li>Lỗi ném ra trong <code>onClick</code> có bị Error Boundary bắt không?</li>
+    <li>Component có <code>useState</code> trong Next.js App Router cần thêm gì?</li>
+    <li>Trang bị chậm: việc đầu tiên nên làm là gì?</li>
+  </ol>
+</div>
+
+<!-- ================= PHỤ LỤC A ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục A · tra nhanh khi code</small>Cheat sheet hooks &amp; kiểu TSX</div>
+  <div class="cheat">
+    <div class="grp"><h4>Hooks</h4><table>
+      <tr><td><code>useState&lt;T&gt;(init)</code></td><td>State cục bộ</td></tr>
+      <tr><td><code>useEffect(fn, deps)</code></td><td>Đồng bộ với bên ngoài</td></tr>
+      <tr><td><code>useRef&lt;T&gt;(null)</code></td><td>DOM, giá trị không render</td></tr>
+      <tr><td><code>useMemo(fn, deps)</code></td><td>Nhớ giá trị</td></tr>
+      <tr><td><code>useCallback(fn, deps)</code></td><td>Nhớ hàm</td></tr>
+      <tr><td><code>useReducer(r, init)</code></td><td>State nhiều nhánh</td></tr>
+      <tr><td><code>useContext(Ctx)</code></td><td>Đọc context</td></tr>
+      <tr><td><code>useId()</code></td><td>id ổn định cho label/aria</td></tr>
+      <tr><td><code>useTransition()</code></td><td>Cập nhật không gấp</td></tr>
+      <tr><td><code>useDeferredValue(v)</code></td><td>Giá trị trễ cho UI nặng</td></tr>
+      <tr><td><code>useLayoutEffect</code></td><td>Đo DOM trước khi vẽ</td></tr></table></div>
+    <div class="grp"><h4>React 19</h4><table>
+      <tr><td><code>use(promise | ctx)</code></td><td>Đọc Promise/Context</td></tr>
+      <tr><td><code>useActionState</code></td><td>Kết quả + pending của action</td></tr>
+      <tr><td><code>useFormStatus</code></td><td>Form cha đang gửi?</td></tr>
+      <tr><td><code>useOptimistic</code></td><td>Cập nhật lạc quan</td></tr></table></div>
+    <div class="grp wide"><h4>Kiểu TSX hay dùng</h4><table>
+      <tr><td><code>ReactNode</code></td><td>Mọi thứ render được (children)</td></tr>
+      <tr><td><code>ReactElement</code></td><td>Đúng một phần tử JSX</td></tr>
+      <tr><td><code>ComponentProps&lt;"input"&gt;</code></td><td>Props của thẻ input</td></tr>
+      <tr><td><code>ComponentProps&lt;typeof Btn&gt;</code></td><td>Props của component có sẵn</td></tr>
+      <tr><td><code>ButtonHTMLAttributes&lt;HTMLButtonElement&gt;</code></td><td>Kế thừa props của button</td></tr>
+      <tr><td><code>CSSProperties</code></td><td>Kiểu cho <code>style</code></td></tr>
+      <tr><td><code>Dispatch&lt;SetStateAction&lt;T&gt;&gt;</code></td><td>Kiểu của hàm setState</td></tr>
+      <tr><td><code>PropsWithChildren&lt;P&gt;</code></td><td>P + children</td></tr></table></div>
+    <div class="grp wide"><h4>Kiểu event</h4><table>
+      <tr><td><code>ChangeEvent&lt;HTMLInputElement&gt;</code></td><td>onChange input</td></tr>
+      <tr><td><code>FormEvent&lt;HTMLFormElement&gt;</code></td><td>onSubmit</td></tr>
+      <tr><td><code>MouseEvent&lt;HTMLButtonElement&gt;</code></td><td>onClick</td></tr>
+      <tr><td><code>KeyboardEvent&lt;HTMLInputElement&gt;</code></td><td>onKeyDown</td></tr></table></div>
+    <div class="grp"><h4>JSX ≠ HTML</h4><table>
+      <tr><td><code>className</code> · <code>htmlFor</code></td><td>thay class · for</td></tr>
+      <tr><td><code>style={{ … }}</code></td><td>style là object</td></tr>
+      <tr><td><code>&lt;&gt;…&lt;/&gt;</code></td><td>Fragment</td></tr>
+      <tr><td><code>{/* … */}</code></td><td>Comment</td></tr>
+      <tr><td><code>defaultValue</code></td><td>Giá trị đầu cho uncontrolled input</td></tr></table></div>
+    <div class="grp"><h4>Bộ công cụ mặc định</h4><table>
+      <tr><td>Tạo project</td><td>Vite / Next.js</td></tr>
+      <tr><td>CSS · UI</td><td>Tailwind · shadcn/ui</td></tr>
+      <tr><td>Client state</td><td>Zustand</td></tr>
+      <tr><td>Server state</td><td>TanStack Query</td></tr>
+      <tr><td>Form · validate</td><td>React Hook Form · Zod</td></tr>
+      <tr><td>Test</td><td>Vitest · RTL · Playwright</td></tr>
+      <tr><td>Animation · Mobile</td><td>Motion · Expo</td></tr></table></div>
+  </div>
+</section>
+
+<!-- ================= PHỤ LỤC B ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục B · đọc triệu chứng, đoán bệnh</small>Bug hay gặp và cách sửa</div>
+  <table>
+    <tr><th style="width:38%">Triệu chứng</th><th style="width:28%">Nguyên nhân</th><th>Cách sửa</th></tr>
+    <tr><td>Sửa state mà giao diện không đổi</td><td>Sửa trực tiếp object/array</td><td>Tạo bản mới: <code>{ ...obj }</code>, <code>[...arr]</code></td></tr>
+    <tr><td>Bấm +1 ba lần nhanh chỉ tăng 1</td><td>Đọc state cũ</td><td><code>setX(x =&gt; x + 1)</code></td></tr>
+    <tr><td>Màn hình hiện số <code>0</code></td><td><code>{n &amp;&amp; …}</code> với n = 0</td><td><code>{n &gt; 0 &amp;&amp; …}</code></td></tr>
+    <tr><td>"Too many re-renders"</td><td>setState trong render, hoặc <code>onClick={f()}</code></td><td>Truyền hàm: <code>onClick={() =&gt; f()}</code></td></tr>
+    <tr><td>Effect chạy vô hạn</td><td>Deps là object/hàm tạo mới mỗi render, hoặc effect set chính dep của nó</td><td>Đưa ra ngoài, dùng <code>useMemo</code>/<code>useCallback</code>, xem lại logic</td></tr>
+    <tr><td>Effect dùng giá trị cũ</td><td>Thiếu dep</td><td>Thêm đủ deps, bật <code>exhaustive-deps</code></td></tr>
+    <tr><td>Gọi API 2 lần ở dev</td><td>Strict Mode chạy effect 2 lần</td><td>Viết cleanup (AbortController), hoặc dùng TanStack Query</td></tr>
+    <tr><td>Input giữ nhầm nội dung khi xoá dòng</td><td>Dùng index làm key</td><td>Dùng id ổn định từ dữ liệu</td></tr>
+    <tr><td>Cảnh báo "Each child should have a unique key"</td><td>Thiếu key trong <code>.map</code></td><td>Thêm <code>key</code> trên phần tử trả về</td></tr>
+    <tr><td>"Rendered more hooks than…"</td><td>Gọi hook trong <code>if</code> hoặc sau return sớm</td><td>Đưa mọi hook lên đầu component</td></tr>
+    <tr><td>"setState on unmounted" / rò rỉ bộ nhớ</td><td>Thiếu cleanup timer, listener</td><td>Return hàm dọn dẹp trong effect</td></tr>
+    <tr><td>Cả cây render lại khi đổi theme</td><td>Value của Context là object mới mỗi lần</td><td><code>useMemo</code> cho value, tách context</td></tr>
+    <tr><td><code>ref.current</code> là null</td><td>Đọc ref lúc render</td><td>Đọc trong effect hoặc event handler</td></tr>
+    <tr><td>Lỗi trắng trang khi một widget hỏng</td><td>Không có Error Boundary</td><td>Bọc từng vùng bằng <code>&lt;ErrorBoundary&gt;</code></td></tr>
+  </table>
+
+  <div class="box" style="margin-top:5mm; background:#f6f3ea; border-left:4px solid #9a917c; font-size:8.8pt;">
+    <b>Về cách trình bày:</b> sổ tay dùng cùng khuôn với sổ tay Git: ghi chú Cornell (cột gợi nhớ và cột ghi chú), mở chương bằng mục tiêu, kết chương bằng câu hỏi tự kiểm tra, phụ lục tra cứu nhanh. Nội dung tóm từ chuỗi bài React trên site, chi tiết và ví dụ đầy đủ xem bài gốc.
+  </div>
+</section>
+
+<!-- ================= TRANG GHI CHÚ ================= -->
+<section class="page">
+  <div class="section-title"><small>của riêng bạn</small>Ghi chú của tôi</div>
+  <div style="height:205mm; background: repeating-linear-gradient(transparent 0 9mm, #d9d1bd 9mm calc(9mm + 1px));"></div>
+</section>
+
+</body>
+</html>

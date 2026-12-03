@@ -1,0 +1,198 @@
+/* Giao diện dùng chung cho các sổ tay PDF (bản màu + bản in trắng đen qua #in) */
+:root {
+    --ink: #1f2430;
+    --muted: #5b6372;
+    --line: #e3dccb;
+    --paper: #fffdf7;
+    --hl-yellow: #fff08a;
+    --hl-green: #c7f0c2;
+    --hl-pink: #ffd0dc;
+    --hl-blue: #cfe6ff;
+    --accent: #e0592a;      /* màu Git */
+    --accent-soft: #fde9df;
+    --key: #2f7d4f;
+    --key-soft: #e6f4ea;
+    --warn: #b4232c;
+    --warn-soft: #fdecee;
+    --code-bg: #f4f1e8;
+  }
+  @page {
+    size: A5;
+    margin: 10mm 9mm 12mm 9mm;
+    @bottom-center { content: counter(page); font: 600 7.5pt "Be Vietnam Pro", sans-serif; color: #9a917c; }
+    @bottom-right { content: "Sổ tay"; font: 8pt "Patrick Hand", cursive; color: #b3a98f; }
+  }
+  @page :first { margin: 0; @bottom-center { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; zoom: 0.8; font: 10pt/1.55 "Be Vietnam Pro", -apple-system, sans-serif; color: var(--ink); }
+  code, pre, .cmd { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+  code { background: var(--code-bg); padding: 0 3px; border-radius: 3px; font-size: 8.8pt; }
+  h1, h2, h3 { margin: 0; line-height: 1.25; }
+
+  /* ---------- Bút dạ highlight ---------- */
+  /* Vệt dạ quang: dùng box-shadow inset thay cho background-gradient vì gradient trên inline bị lệch khi in có zoom */
+  mark, .hl { background: none; color: inherit; padding: 0 1px; border-radius: 2px;
+    box-shadow: inset 0 -0.62em 0 var(--hl-yellow); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  mark.g { box-shadow: inset 0 -0.62em 0 var(--hl-green); }
+  mark.p { box-shadow: inset 0 -0.62em 0 var(--hl-pink); }
+  mark.b { box-shadow: inset 0 -0.62em 0 var(--hl-blue); }
+  .ul { text-decoration: underline wavy var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .hand { font-family: "Patrick Hand", cursive; font-size: 12pt; color: #3a5bbf; }
+
+  /* ---------- Bìa ---------- */
+  .cover {
+    height: 262mm; width: 185mm; position: relative; overflow: hidden; page-break-after: always;
+    background:
+      repeating-linear-gradient(transparent 0 27px, #e7e0cf 27px 28px),
+      var(--paper);
+  }
+  .cover::before { content: ""; position: absolute; left: 30mm; top: 0; bottom: 0; width: 2px; background: #f3b1a0; }
+  .cover .tape { position: absolute; width: 60mm; height: 14mm; background: rgba(255, 224, 130, .75); transform: rotate(-6deg); top: 22mm; left: 60mm; }
+  .cover .inner { position: absolute; left: 38mm; right: 16mm; top: 45mm; }
+  .cover .kicker { font: 14pt "Patrick Hand", cursive; color: var(--accent); }
+  .cover h1 { font-size: 46pt; font-weight: 800; letter-spacing: -1px; margin: 6mm 0 4mm; }
+  .cover h1 span { color: var(--accent); }
+  .cover .sub { font-size: 13pt; color: var(--muted); max-width: 120mm; }
+  .cover .graph { margin-top: 22mm; }
+  .cover .meta { position: absolute; left: 40mm; bottom: 26mm; font-size: 10pt; color: var(--muted); }
+  .cover .stamp { position: absolute; right: 24mm; bottom: 40mm; border: 3px solid var(--accent); color: var(--accent);
+    font: 700 13pt "Be Vietnam Pro"; padding: 4mm 6mm; border-radius: 6px; transform: rotate(-8deg); opacity: .85; text-align: center; }
+
+  /* ---------- Trang thường ---------- */
+  .page { page-break-before: always; }
+  .section-title { font-size: 20pt; font-weight: 800; margin-bottom: 4mm; }
+  .section-title small { display: block; font: 12pt "Patrick Hand", cursive; color: var(--accent); font-weight: 400; }
+
+  /* Hướng dẫn đọc */
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 4mm 0 6mm; }
+  .legend div { border: 1px dashed var(--line); border-radius: 6px; padding: 3mm 4mm; font-size: 9.5pt; }
+
+  /* Mục lục */
+  .toc { columns: 2; column-gap: 10mm; font-size: 9.8pt; }
+  .toc .ch { break-inside: avoid; margin-bottom: 5mm; }
+  .toc .ch b { display: block; color: var(--accent); margin-bottom: 1mm; }
+  .toc ol { margin: 0; padding-left: 5mm; }
+  .toc li { margin: .6mm 0; }
+
+  /* Mở chương */
+  .chapter {
+    break-after: avoid; break-inside: avoid; border-radius: 10px; margin-top: 4mm; padding: 7mm 8mm; margin-bottom: 6mm;
+    background: var(--accent-soft);  /* màu phẳng: gradient bị lặp sai khi in có zoom */
+    border-left: 6px solid var(--accent);
+  }
+  .chapter .num { font: 13pt "Patrick Hand", cursive; color: var(--accent); }
+  .chapter h2 { font-size: 22pt; font-weight: 800; margin: 1mm 0 3mm; }
+  .chapter .goals { display: flex; gap: 6mm; font-size: 9.5pt; }
+  .chapter .goals > div { flex: 1; }
+  .chapter .goals b { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+  .chapter ul { margin: 1mm 0 0; padding-left: 4.5mm; }
+
+  /* Bài học — bố cục Cornell: cột gợi nhớ + cột ghi chú */
+  .lesson { display: grid; grid-template-columns: 34mm 1fr; border-top: 1.5px solid var(--ink); margin: 0 0 6mm; break-inside: avoid; }
+  .lesson.long { break-inside: auto; }
+  .lesson .cue { border-right: 1px dashed #c9bfa6; padding: 2.5mm 3mm 0 0; }
+  .lesson .cue .no { font: 800 20pt "Be Vietnam Pro"; color: var(--accent); line-height: 1; }
+  .lesson .cue .q { font: 11pt/1.3 "Patrick Hand", cursive; color: #3a5bbf; margin-top: 2.5mm; }
+  .lesson .body { padding: 2.5mm 0 0 4mm; }
+  .lesson h3 { font-size: 12.5pt; font-weight: 700; margin-bottom: 1.5mm; }
+  .lesson p { margin: 0 0 2mm; }
+  .lesson ul { margin: 0 0 2mm; padding-left: 4.5mm; }
+  .lesson li { margin: .4mm 0; }
+
+  /* Hộp chú thích */
+  .box, .key, .warn, .meta-box { border-radius: 6px; padding: 2.2mm 3.5mm; margin: 2mm 0; font-size: 9.4pt; break-inside: avoid; }
+  .box::before, .key::before, .warn::before, .meta-box::before { font-weight: 700; display: block; font-size: 8pt; letter-spacing: .6px; text-transform: uppercase; margin-bottom: .5mm; }
+  .key { background: var(--key-soft); border-left: 4px solid var(--key); }
+  .key::before { content: "✔ Ghi nhớ"; color: var(--key); }
+  .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+  .warn::before { content: "⚠ Cẩn thận"; color: var(--warn); }
+  .meta-box { background: #fff7d6; border-left: 4px solid #d7a700; }
+  .meta-box::before { content: "✎ Ví von"; color: #9a7700; }
+  .sticky { background: #fff3a8; padding: 3mm 4mm; transform: rotate(-1.2deg); box-shadow: 2px 3px 0 rgba(0,0,0,.08);
+    font: 12pt/1.35 "Patrick Hand", cursive; color: #463d1a; margin: 3mm 0; break-inside: avoid; }
+
+  /* Bảng lệnh */
+  table { width: 100%; border-collapse: collapse; font-size: 8.9pt; margin: 1.5mm 0 2.5mm; break-inside: avoid; }
+  th { text-align: left; background: #2b303b; color: #fff; font-weight: 600; padding: 1.4mm 2.2mm; }
+  th code { background: rgba(255,255,255,.14); color: inherit; }
+  td { padding: 1.2mm 2.2mm; border-bottom: 1px solid #ece6d6; vertical-align: top; }
+  tr:nth-child(even) td { background: #faf7ef; }
+  td:first-child code { white-space: nowrap; }
+
+  pre { background: #22262f; color: #e8e6df; border-radius: 6px; padding: 2.5mm 3.5mm; font-size: 8.4pt; line-height: 1.5; margin: 1.5mm 0 2.5mm; white-space: pre-wrap; break-inside: avoid; }
+  pre .c { color: #8c95a8; }
+  pre .y { color: #ffd479; }
+  pre .g { color: #9be39b; }
+
+  /* Sơ đồ ba vùng */
+  .flow { display: flex; align-items: center; gap: 2mm; margin: 2mm 0 3mm; font-size: 8.8pt; }
+  .flow .area { flex: 1; text-align: center; border: 1.5px solid var(--ink); border-radius: 6px; padding: 2mm 1mm; background: #fff; }
+  .flow .area b { display: block; font-size: 9.2pt; }
+  .flow .area i { color: var(--muted); font-style: normal; font-size: 8.2pt; }
+  .flow .arr { font: 600 8.2pt "JetBrains Mono"; color: var(--accent); text-align: center; white-space: nowrap; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+
+  /* Ôn tập cuối chương */
+  .review { border: 2px dashed var(--accent); border-radius: 8px; padding: 3mm 5mm; margin: 2mm 0 4mm; break-inside: avoid; background: #fffaf6; }
+  .review h4 { margin: 0 0 1.5mm; font-size: 10.5pt; color: var(--accent); }
+  .review ol { margin: 0; padding-left: 5mm; font-size: 9.4pt; }
+  .review li { margin: .8mm 0; }
+  .review li::marker { font-weight: 700; }
+
+  /* Phụ lục cheat sheet */
+  .cheat { columns: 2; column-gap: 6mm; }
+  .cheat .grp { break-inside: avoid; margin-bottom: 3.5mm; }
+  .cheat h4 { margin: 0 0 1mm; font-size: 10pt; padding: 1mm 2.5mm; background: var(--ink); color: #fff; border-radius: 4px; }
+  .cheat table { margin: 0; font-size: 8.4pt; }
+  .cheat td { padding: .9mm 1.8mm; }
+  .cheat td:first-child { width: 58%; }
+  .cheat td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+  .cheat .grp.wide { column-span: all; }
+  .cheat .grp.wide td:first-child { width: 55%; }
+  .cheat .grp.wide td:first-child code { white-space: nowrap; }
+
+  /* ======== BẢN IN TRẮNG ĐEN (mở file với #in) ========
+     Màu không còn phân biệt được khi in xám, nên mã hoá ý nghĩa bằng kiểu chữ + đường kẻ. */
+  .bw-only { display: none; }
+  .bw .bw-only { display: inline; }
+  .bw .c-only { display: none; }
+  .bw {
+    --ink: #000; --muted: #333; --line: #999; --paper: #fff;
+    --accent: #000; --accent-soft: #fff; --key: #000; --key-soft: #fff;
+    --warn: #000; --warn-soft: #fff; --code-bg: #ececec;
+  }
+  .bw mark, .bw .hl { box-shadow: inset 0 -0.95em 0 #d4d4d4; font-weight: 700; }      /* cốt lõi: nền xám + đậm */
+  .bw mark.g { box-shadow: none; font-weight: 600; text-decoration: underline solid 1.5px; text-underline-offset: 2px; } /* an toàn */
+  .bw mark.p { box-shadow: none; font-weight: 800; text-decoration: underline double 1.5px; text-underline-offset: 2px; } /* nguy hiểm */
+  .bw mark.b { box-shadow: none; font-weight: 400; font-style: italic; text-decoration: underline dotted 1.2px; text-underline-offset: 2px; } /* thuật ngữ */
+  .bw .hand, .bw .lesson .cue .q { color: #222; }
+  .bw .ul { text-decoration-color: #000; }
+  .bw .key { border: 1.2px solid #000; border-left-width: 1.2px; background: #fff; }
+  .bw .warn { border: 1.2px solid #000; border-left: 5px solid #000; background: #f0f0f0; }
+  .bw .meta-box { border: 1.2px dashed #000; background: #fff; }
+  .bw .meta-box::before, .bw .key::before, .bw .warn::before { color: #000; }
+  .bw .sticky { background: #fff; border: 1.2px dashed #000; box-shadow: none; color: #000; transform: none; }
+  .bw .two .box { background: #fff !important; border: 1.2px solid #000 !important; }
+  .bw .chapter { background: #fff; border: 1.5px solid #000; border-left: 6px solid #000; }
+  .bw .review { border-color: #000; background: #fff; }
+  .bw th { background: #dcdcdc; color: #000; border-bottom: 1.5px solid #000; }
+  .bw td { border-bottom-color: #bbb; }
+  .bw tr:nth-child(even) td { background: #fff; }
+  .bw .cheat h4 { background: #dcdcdc; color: #000; border: 1px solid #000; }
+  .bw pre { background: #fff; color: #000; border: 1px solid #000; }
+  .bw pre .c { color: #555; font-style: italic; }
+  .bw pre .y, .bw pre .g { color: #000; font-weight: 700; }
+  .bw .flow .area { border-color: #000; }
+  .bw .cover { background: repeating-linear-gradient(transparent 0 27px, #ddd 27px 28px), #fff; }
+  .bw .cover::before { background: #999; }
+  .bw .cover .tape { background: #e2e2e2; }
+  .bw .cover .stamp { opacity: 1; }
+  .bw .graph circle[fill="#e0592a"] { fill: #000; }
+  .bw .graph circle[fill="#fff08a"], .bw .graph g[fill="#fff08a"] circle { fill: #bbb; }
+  .bw .graph text { fill: #000; }
+  .bw .graph text[fill="#fff"] { fill: #fff; }
+  .bw .graph .acc { fill: #000; }
+  .bw .graph .soft { fill: #bbb; }
+  .bw .graph .lbl { fill: #000; }

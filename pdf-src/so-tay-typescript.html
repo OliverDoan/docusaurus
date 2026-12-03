@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sổ tay ghi chú TypeScript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="so-tay.css">
+<style>
+  @page { @bottom-right { content: "Sổ tay TypeScript"; } }
+  :root { --accent: #2f6fbf; --accent-soft: #e4eefa; }
+</style>
+<script>if (location.hash === "#in") document.documentElement.classList.add("bw");</script>
+</head>
+<body>
+
+<!-- ================= BÌA ================= -->
+<section class="cover">
+  <div class="tape"></div>
+  <div class="inner">
+    <div class="kicker">sổ tay ghi chú · bản tóm gọn</div>
+    <h1>Học <span>TypeScript</span><br>từ gốc đến ngọn</h1>
+    <div class="sub">23 bài trong 6 chương, mỗi bài gói lại thành một trang ghi chú: ý chính được <mark>tô dạ quang</mark>, kiểu dữ liệu minh hoạ bằng code ngắn, lỗi hay gặp đóng khung đỏ.</div>
+    <svg class="graph" width="118mm" height="34mm" viewBox="0 0 520 150">
+      <g stroke="#1f2430" stroke-width="3">
+        <rect class="acc" x="10" y="40" width="130" height="60" rx="8" fill="#2f6fbf"/>
+        <rect x="200" y="40" width="120" height="60" rx="30" fill="#fff"/>
+        <rect class="soft" x="380" y="40" width="130" height="60" rx="8" fill="#fff08a"/>
+      </g>
+      <g stroke="#1f2430" stroke-width="3" fill="none">
+        <path d="M140 70 H200 M320 70 H380"/><path d="M190 62 L200 70 L190 78 M370 62 L380 70 L370 78"/>
+      </g>
+      <g font-family="JetBrains Mono" font-size="17" text-anchor="middle">
+        <text x="75" y="76" fill="#fff">app.ts</text>
+        <text x="260" y="76" fill="#1f2430">tsc</text>
+        <text x="445" y="76" fill="#1f2430">app.js</text>
+      </g>
+      <g font-family="Patrick Hand" font-size="17" text-anchor="middle" class="lbl" fill="#2f6fbf">
+        <text x="260" y="128">kiểm tra kiểu, rồi xoá kiểu</text>
+      </g>
+    </svg>
+  </div>
+  <div class="stamp">KIỂU CƠ BẢN → THU HẸP<br>→ GENERIC → UTILITY<br>→ HỆ SINH THÁI</div>
+  <div class="meta">Tóm từ chuỗi bài <b>TypeScript</b> trên site học tập · bản in 12/2026</div>
+</section>
+
+<!-- ================= HƯỚNG DẪN ĐỌC + MỤC LỤC ================= -->
+<section>
+  <div class="section-title"><small>trước khi đọc</small>Cách dùng cuốn sổ này</div>
+  <p>Mỗi bài được viết theo kiểu <b>ghi chú Cornell</b>: cột trái là <span class="hand">câu hỏi gợi nhớ</span>, cột phải là ghi chú. Ôn bài thì <mark>che cột phải lại</mark>, đọc câu hỏi bên trái rồi tự trả lời.</p>
+  <div class="legend">
+    <div><mark><span class="c-only">Vàng</span><span class="bw-only">Nền xám, chữ đậm</span></mark> khái niệm cốt lõi, phải thuộc.</div>
+    <div><mark class="g"><span class="c-only">Xanh lá</span><span class="bw-only">Gạch chân</span></mark> cách viết nên dùng.</div>
+    <div><mark class="p"><span class="c-only">Hồng</span><span class="bw-only">Đậm, gạch chân đôi</span></mark> "an toàn giả", dễ gây bug.</div>
+    <div><mark class="b"><span class="c-only">Xanh dương</span><span class="bw-only">Nghiêng, gạch chấm</span></mark> thuật ngữ, flag, tên API.</div>
+    <div class="key" style="border-style:none;">Hộp <b>Ghi nhớ</b><span class="bw-only"> (khung mảnh)</span>: một câu đúc kết của bài.</div>
+    <div class="warn" style="border-style:none;">Hộp <b>Cẩn thận</b><span class="bw-only"> (khung có lề trái đậm)</span>: lỗi người mới hay mắc.</div>
+  </div>
+  <div class="section-title" style="margin-top:4mm;"><small>lộ trình · cuối sổ có phụ lục A cheat sheet, B lỗi compiler</small>Mục lục</div>
+  <div class="toc">
+    <div class="ch"><b>Chương 1 · Giới thiệu &amp; cài đặt</b><ol>
+      <li>TypeScript là gì?</li><li>TypeScript vs JavaScript</li><li>Cài đặt và chạy</li><li>tsconfig.json</li></ol></div>
+    <div class="ch"><b>Chương 2 · Kiểu cơ bản</b><ol>
+      <li>Kiểu nguyên thuỷ</li><li>Kiểu object, array, tuple, enum</li><li>any, unknown, never</li><li>as, satisfies, as const</li><li>Suy luận kiểu</li></ol></div>
+    <div class="ch"><b>Chương 3 · Kết hợp &amp; thu hẹp</b><ol>
+      <li>Union, intersection, keyof</li><li>Type guards &amp; discriminated union</li></ol></div>
+    <div class="ch"><b>Chương 4 · Hàm, interface, class</b><ol>
+      <li>Định kiểu hàm</li><li>Interface &amp; type</li><li>Class &amp; access modifier</li><li>Abstract class &amp; kế thừa</li><li>Override &amp; overload</li></ol></div>
+    <div class="ch"><b>Chương 5 · Generic &amp; lập trình trên kiểu</b><ol>
+      <li>Generics</li><li>Utility types</li><li>Advanced types</li><li>Decorators</li></ol></div>
+    <div class="ch"><b>Chương 6 · Module &amp; hệ sinh thái</b><ol>
+      <li>Modules</li><li>Công cụ đi kèm</li></ol></div>
+  </div>
+</section>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<div class="chapter">
+  <div class="num">Chương 1</div>
+  <h2>Giới thiệu &amp; cài đặt</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Hiểu TS thêm gì vào JS, mất gì khi chạy</li><li>Cài, chạy và kiểm tra kiểu đúng cách</li><li>Cấu hình tsconfig cho project mới</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>superset · type erasure · .d.ts</li><li>structural typing · tsc · --noEmit</li><li>strict · target · moduleResolution</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.1</div><div class="q">Type erasure là gì?</div><div class="q">Kiểm tra kiểu lúc runtime được không?</div></div>
+  <div class="body">
+    <h3>TypeScript là gì?</h3>
+    <p><span class="hand">app.ts → tsc (kiểm tra kiểu, rồi xoá kiểu) → app.js → Node / trình duyệt</span></p>
+    <ul>
+      <li>TS là <mark>superset của JavaScript</mark> do Microsoft làm từ 2012: mọi code JS hợp lệ đều là TS hợp lệ, TS chỉ thêm hệ thống kiểu.</li>
+      <li><mark class="b">Type erasure</mark>: <mark>mọi kiểu bị xoá sạch khi biên dịch</mark>. TS không có runtime riêng, nên <mark class="p">không thể kiểm tra kiểu lúc chạy</mark>. Muốn kiểm tra dữ liệu lúc chạy thì dùng Zod hoặc tự viết type guard.</li>
+      <li>Dùng thư viện JS cần file khai báo <code>.d.ts</code>, phần lớn có sẵn qua gói <code>@types/*</code> (DefinitelyTyped).</li>
+      <li>Chuyển dần từ JS: bật <code>allowJs</code>/<code>checkJs</code>, rồi bật <code>noImplicitAny</code> để chặn <code>any</code> ngầm.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.2</div><div class="q">Structural typing khác nominal?</div><div class="q">Khi nào không cần TS?</div></div>
+  <div class="body">
+    <h3>TypeScript vs JavaScript</h3>
+    <table>
+      <tr><th></th><th>JavaScript</th><th>TypeScript</th></tr>
+      <tr><td>Kiểu được xác định</td><td>Lúc chạy (dynamic)</td><td><mark>Lúc biên dịch (static)</mark></td></tr>
+      <tr><td>Phát hiện lỗi sai kiểu</td><td>Khi chương trình đã chạy</td><td>Ngay khi đang gõ code</td></tr>
+      <tr><td>Gợi ý code, đổi tên an toàn</td><td>Hạn chế</td><td>Đầy đủ</td></tr>
+    </table>
+    <ul>
+      <li>TS dùng <mark class="b">structural typing</mark>: <mark>hai kiểu khác tên nhưng cùng "hình dạng" là tương thích</mark>, khác với Java/C# (nominal, so theo tên).</li>
+      <li>Nên dùng cho project vừa và lớn, nhiều người, sống lâu. Có thể bỏ qua với script một file hoặc bản thử nhanh.</li>
+    </ul>
+    <div class="warn">Code qua được biên dịch <mark class="p">vẫn có thể lỗi lúc chạy</mark>: <code>as</code> chỉ "nói dối" compiler. Dữ liệu từ API, người dùng, file phải được kiểm tra ở biên hệ thống.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.3</div><div class="q">Cài global hay local?</div><div class="q">tsx/Bun có kiểm tra kiểu không?</div></div>
+  <div class="body">
+    <h3>Cài đặt và chạy</h3>
+<pre><span class="c"># cài local: mỗi project khoá một version</span>
+npm install --save-dev typescript
+npx tsc --init        <span class="c"># tạo tsconfig.json</span>
+npx tsc --watch       <span class="c"># biên dịch lại khi đổi file</span>
+npx tsc --noEmit      <span class="c"># chỉ kiểm tra kiểu (dùng trong CI)</span>
+npx tsx script.ts     <span class="c"># chạy thẳng .ts khi dev</span></pre>
+    <div class="warn"><mark class="p">tsx, ts-node, Bun, Deno, Node 22.6+ chỉ xoá kiểu rồi chạy, không kiểm tra kiểu.</mark> Vẫn phải chạy <code>tsc --noEmit</code> trong CI để bắt lỗi kiểu.</div>
+    <div class="key"><mark class="g">TypeScript Playground</mark> (typescriptlang.org/play) là chỗ thử kiểu tốt nhất: rê chuột để xem TS suy ra kiểu gì.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.4</div><div class="q"><code>strict</code> bật những gì?</div><div class="q">Flag nào phải bật thêm?</div></div>
+  <div class="body">
+    <h3>tsconfig.json</h3>
+<pre>{
+  <span class="y">"extends"</span>: <span class="g">"@tsconfig/strictest/tsconfig.json"</span>,
+  <span class="y">"compilerOptions"</span>: {
+    <span class="y">"target"</span>: <span class="g">"ES2022"</span>,  <span class="c">// phiên bản JS sinh ra</span>
+    <span class="y">"module"</span>: <span class="g">"ESNext"</span>,
+    <span class="y">"moduleResolution"</span>: <span class="g">"Bundler"</span>,  <span class="c">// Node ESM: "NodeNext"</span>
+    <span class="y">"strict"</span>: <span class="g">true</span>,
+    <span class="y">"noUncheckedIndexedAccess"</span>: <span class="g">true</span>
+  },
+  <span class="y">"include"</span>: [<span class="g">"src"</span>]
+}</pre>
+    <ul>
+      <li><mark><code>"strict": true</code> bật một loạt flag</mark>: <code>strictNullChecks</code>, <code>noImplicitAny</code>, <code>strictFunctionTypes</code>… <mark class="g">Luôn bật cho project mới</mark>. Project cũ thì bật từng flag.</li>
+      <li>Nằm ngoài <code>strict</code>, phải tự bật: <code>noUncheckedIndexedAccess</code>, <code>exactOptionalPropertyTypes</code>, <code>noImplicitOverride</code>, <code>noFallthroughCasesInSwitch</code>.</li>
+      <li>Dùng chung cấu hình qua <code>extends</code> (preset <code>@tsconfig/*</code>). Monorepo dùng <code>references</code> để build từng phần.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 1</h4>
+  <ol>
+    <li>Vì sao không viết được <code>if (x instanceof MyInterface)</code>?</li>
+    <li>Hai interface <code>Point</code> và <code>Vector</code> cùng có <code>x, y</code>: gán qua lại được không?</li>
+    <li>Dev chạy bằng <code>tsx</code> thấy chạy ngon, vì sao CI vẫn báo lỗi kiểu?</li>
+    <li>Project mới nên bật flag nào ngoài <code>strict</code>?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<div class="chapter">
+  <div class="num">Chương 2</div>
+  <h2>Kiểu cơ bản</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Khai báo kiểu cho giá trị, object, mảng, tuple</li><li>Chọn đúng giữa any, unknown, never</li><li>Biết khi nào để TS tự suy luận</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>strictNullChecks · void · readonly</li><li>tuple · enum · literal union</li><li>unknown · as · satisfies · as const</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.1</div><div class="q">void khác undefined?</div><div class="q">string khác String?</div></div>
+  <div class="body">
+    <h3>Kiểu nguyên thuỷ</h3>
+<pre><span class="y">let</span> name: <span class="g">string</span> = <span class="g">"An"</span>;
+<span class="y">let</span> age: <span class="g">number</span> = <span class="g">25</span>;
+<span class="y">let</span> ok: <span class="g">boolean</span> = <span class="g">true</span>;
+<span class="y">let</span> big: <span class="g">bigint</span> = <span class="g">9007199254740993n</span>;      <span class="y">let</span> id: <span class="g">symbol</span> = Symbol();
+<span class="y">let</span> nickname: <span class="g">string | null</span> = <span class="y">null</span>;  <span class="c">// phải ghi rõ null</span>
+<span class="y">function</span> log(msg: string): <span class="g">void</span> {}</pre>
+    <ul>
+      <li><mark class="b">strictNullChecks</mark> là <mark>flag quan trọng nhất</mark>: <code>null</code>/<code>undefined</code> thành kiểu riêng, phải ghi bằng union <code>string | null</code>.</li>
+      <li><code>number</code> không phân biệt số nguyên và số thực. Vượt <code>MAX_SAFE_INTEGER</code> thì dùng <code>bigint</code>.</li>
+      <li><code>void</code> = "bỏ qua giá trị trả về" của hàm. <code>undefined</code> là một giá trị thật.</li>
+    </ul>
+    <div class="warn">Dùng chữ thường <code>string</code>, <code>number</code>, <code>boolean</code>. <mark class="p">Không dùng <code>String</code>, <code>Number</code>, <code>Boolean</code></mark> (object bọc ngoài).</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.2</div><div class="q">Array khác tuple?</div><div class="q">Có nên dùng enum?</div></div>
+  <div class="body">
+    <h3>Kiểu object, array, tuple, enum</h3>
+<pre><span class="y">interface</span> User {
+  <span class="y">readonly</span> id: number;      <span class="c">// không sửa được sau khi tạo</span>
+  name: string;
+  email?: string;           <span class="c">// không bắt buộc</span>
+}
+<span class="y">const</span> tags: string[] = [<span class="g">"ts"</span>, <span class="g">"js"</span>];         <span class="c">// array: dài tuỳ ý</span>
+<span class="y">const</span> point: [number, number] = [<span class="g">10</span>, <span class="g">20</span>];  <span class="c">// tuple: cố định</span>
+<span class="y">type</span> Status = <span class="g">"active"</span> | <span class="g">"inactive"</span>;            <span class="c">// thay cho enum</span></pre>
+    <ul>
+      <li><code>interface</code> mô tả <mark>hình dạng object</mark>: báo lỗi khi thiếu field, sai kiểu, hoặc thêm field lạ vào object literal.</li>
+      <li><code>class</code> vừa là kiểu vừa là giá trị (dùng được với <code>new</code>).</li>
+      <li><mark class="p">enum có sinh code lúc chạy</mark> (numeric enum còn sinh bảng tra ngược). Nhiều team thay bằng <mark class="g">union string literal</mark> cho nhẹ.</li>
+      <li>Bật <code>noUncheckedIndexedAccess</code> để <code>arr[i]</code> có kiểu <code>T | undefined</code>, buộc bạn kiểm tra.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.3</div><div class="q">any khác unknown?</div><div class="q">never dùng làm gì?</div></div>
+  <div class="body">
+    <h3>any, unknown, never</h3>
+    <table>
+      <tr><th>Kiểu</th><th>Nhận giá trị</th><th>Dùng trực tiếp?</th><th>Dùng khi</th></tr>
+      <tr><td><code>any</code></td><td>Mọi thứ</td><td><mark class="p">Được, tắt hẳn kiểm tra</mark></td><td>Chỉ khi chuyển code JS cũ</td></tr>
+      <tr><td><mark class="g"><code>unknown</code></mark></td><td>Mọi thứ</td><td>Không, phải thu hẹp trước</td><td>Dữ liệu chưa rõ: JSON, <code>catch (e)</code></td></tr>
+      <tr><td><code>never</code></td><td>Không gì cả</td><td>–</td><td>Hàm luôn throw, kiểm tra đủ nhánh</td></tr>
+    </table>
+<pre><span class="y">function</span> area(s: Shape): number {
+  <span class="y">switch</span> (s.kind) {
+    <span class="y">case</span> <span class="g">"circle"</span>: <span class="y">return</span> Math.PI * s.r ** <span class="g">2</span>;
+    <span class="y">case</span> <span class="g">"square"</span>: <span class="y">return</span> s.size ** <span class="g">2</span>;
+    <span class="c">// thêm Shape mới mà quên case → lỗi biên dịch ở đây</span>
+    <span class="y">default</span>: { <span class="y">const</span> _x: <span class="g">never</span> = s; <span class="y">throw new</span> Error(); }
+  }
+}</pre>
+    <div class="warn"><mark class="p"><code>any</code> lây lan như virus</mark>: mọi thứ lấy ra từ nó cũng là <code>any</code>, cả chuỗi mất an toàn. <code>Object</code> (hoa) nhận cả primitive nên vô dụng, <code>object</code> (thường) mới là "mọi thứ không phải primitive".</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.4</div><div class="q"><code>: T</code>, <code>as T</code>, <code>satisfies T</code> khác nhau?</div><div class="q">Toán tử <code>!</code>?</div></div>
+  <div class="body">
+    <h3>as, satisfies, as const</h3>
+<pre><span class="y">const</span> routes = { home: <span class="g">"/"</span>, about: <span class="g">"/about"</span> }
+  <span class="y">satisfies</span> Record&lt;string, string&gt;;
+<span class="c">// kiểm tra đúng Record mà vẫn giữ key cụ thể:</span>
+<span class="c">// routes.home có kiểu "/"</span>
+
+<span class="y">const</span> ROLES = [<span class="g">"admin"</span>, <span class="g">"user"</span>] <span class="y">as const</span>;
+<span class="y">type</span> Role = (<span class="y">typeof</span> ROLES)[number];            <span class="c">// "admin" | "user"</span></pre>
+    <table>
+      <tr><th>Cú pháp</th><th>Kiểm tra?</th><th>Kiểu kết quả</th></tr>
+      <tr><td><code>const x: T = …</code></td><td>Có</td><td>Bị nới về <code>T</code> (mất giá trị cụ thể)</td></tr>
+      <tr><td><code>… as T</code></td><td><mark class="p">Gần như không</mark></td><td><code>T</code>, kể cả khi sai</td></tr>
+      <tr><td><mark class="g"><code>… satisfies T</code></mark></td><td>Có</td><td>Giữ nguyên kiểu chi tiết</td></tr>
+      <tr><td><code>… as const</code></td><td>–</td><td>Literal, readonly</td></tr>
+    </table>
+    <div class="warn"><code>value!</code> chỉ <mark class="p">tắt cảnh báo null</mark>, giá trị null thật vẫn làm crash. Tránh <code>as any</code>: tạo cảm giác an toàn giả.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.5</div><div class="q">Khi nào cần ghi kiểu, khi nào để TS tự suy?</div></div>
+  <div class="body">
+    <h3>Suy luận kiểu</h3>
+    <ul>
+      <li><mark class="g">Để TS tự suy luận khi đã rõ</mark>: <code>const n = 5</code> không cần <code>: number</code>. Chỉ ghi kiểu cho <mark>tham số hàm, API công khai</mark>, hoặc khi TS suy sai hay quá rộng.</li>
+      <li><b>Widening:</b> <code>let x = "hi"</code> có kiểu <code>string</code>, còn <code>const y = "hi"</code> giữ literal <code>"hi"</code>.</li>
+      <li><b>Contextual typing:</b> TS suy kiểu từ ngữ cảnh, ví dụ callback của <code>addEventListener("click", …)</code> tự biết <code>e: MouseEvent</code>.</li>
+      <li><b>Thu hẹp theo luồng code:</b> sau <code>typeof</code>, <code>instanceof</code>, <code>in</code>, kiểm tra truthy, TS tự biết kiểu hẹp hơn (xem 3.2).</li>
+      <li>Hàm: tham số là <mark class="b">contravariant</mark>, kiểu trả về là <mark class="b">covariant</mark> (cần <code>strictFunctionTypes</code>).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 2</h4>
+  <ol>
+    <li>Viết kiểu cho tuple <code>[tên, tuổi]</code> và cho mảng các tuple đó.</li>
+    <li>Kết quả <code>JSON.parse</code> nên là <code>any</code> hay <code>unknown</code>? Vì sao?</li>
+    <li>Thêm <code>"triangle"</code> vào <code>Shape</code> mà quên sửa <code>switch</code>: kiểu <code>never</code> giúp gì?</li>
+    <li>Cấu hình theme: muốn kiểm tra đúng kiểu mà vẫn giữ tên key cụ thể, dùng <code>: T</code>, <code>as</code> hay <code>satisfies</code>?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<div class="chapter">
+  <div class="num">Chương 3</div>
+  <h2>Kết hợp &amp; thu hẹp kiểu</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Ghép kiểu bằng union, intersection</li><li>Thu hẹp union về đúng nhánh</li><li>Mô hình hoá trạng thái bằng discriminated union</li></ul></div>
+    <div><b>Từ khoá</b><ul><li><code>A | B</code> · <code>A &amp; B</code> · keyof · <code>T[K]</code></li><li>typeof · instanceof · in</li><li>type predicate · asserts · tag</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.1</div><div class="q">Union là OR hay AND?</div><div class="q"><code>keyof</code> trả về gì?</div></div>
+  <div class="body">
+    <h3>Union, intersection, keyof</h3>
+<pre><span class="y">type</span> Status = <span class="g">"loading"</span> | <span class="g">"success"</span> | <span class="g">"error"</span>;  <span class="c">// union: một trong</span>
+<span class="y">type</span> Admin = User &amp; { permissions: string[] };  <span class="c">// có đủ cả hai</span>
+
+<span class="y">function</span> getProp&lt;T, K <span class="y">extends</span> <span class="g">keyof T</span>&gt;(obj: T, key: K): <span class="g">T[K]</span> {
+  <span class="y">return</span> obj[key];
+}
+getProp(user, <span class="g">"name"</span>);   <span class="c">// string</span>
+getProp(user, <span class="g">"nmae"</span>);   <span class="c">// lỗi ngay khi gõ</span></pre>
+    <ul>
+      <li><mark>Union <code>A | B</code> là HOẶC</mark>: chỉ dùng được thuộc tính chung của mọi nhánh, muốn hơn thì phải thu hẹp. <mark>Intersection <code>A &amp; B</code> là VÀ</mark>: gộp đủ thuộc tính.</li>
+      <li><mark class="g">Literal union</mark> mô hình hoá trạng thái cố định, chặn gõ sai chính tả.</li>
+      <li><code>keyof T</code> là union các key. <code>T[K]</code> lấy kiểu của property <code>K</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.2</div><div class="q">Mỗi loại guard dùng khi nào?</div><div class="q">Discriminated union là gì?</div></div>
+  <div class="body">
+    <h3>Type guards &amp; discriminated union</h3>
+    <table>
+      <tr><th>Guard</th><th>Dùng cho</th></tr>
+      <tr><td><code>typeof x === "string"</code></td><td>Primitive</td></tr>
+      <tr><td><code>x instanceof Date</code></td><td>Instance của class (<mark class="p">không dùng được cho interface</mark>)</td></tr>
+      <tr><td><code>"swim" in pet</code></td><td>Object có field riêng</td></tr>
+      <tr><td><code>x === null</code>, <code>if (x)</code></td><td>Literal, loại null/undefined</td></tr>
+      <tr><td><code>function isFish(p): p is Fish</code></td><td>Tự viết guard (type predicate)</td></tr>
+      <tr><td><code>function assertStr(v): asserts v is string</code></td><td>Thu hẹp sau khi gọi, sai thì throw</td></tr>
+    </table>
+<pre><span class="y">type</span> Result =
+  | { <span class="g">status: "ok"</span>; data: User }
+  | { <span class="g">status: "error"</span>; message: string };
+
+<span class="y">if</span> (res.status === <span class="g">"ok"</span>) res.data.name;   <span class="c">// TS biết chắc có data</span>
+<span class="y">else</span> res.message;</pre>
+    <div class="key"><mark>Discriminated union là pattern mạnh nhất</mark>: các nhánh có chung một field "nhãn" (<code>status</code>, <code>kind</code>), TS tự thu hẹp theo nhãn trong <code>if</code>/<code>switch</code>.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 3</h4>
+  <ol>
+    <li>Với <code>x: string | number</code>, vì sao không gọi được <code>x.toUpperCase()</code> ngay?</li>
+    <li>Viết type predicate <code>isUser(v: unknown): v is User</code>.</li>
+    <li>Mô hình hoá trạng thái gọi API (đang tải / thành công có data / lỗi có message) bằng discriminated union.</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<div class="chapter">
+  <div class="num">Chương 4</div>
+  <h2>Hàm, interface, class</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Định kiểu tham số, giá trị trả về, callback</li><li>Chọn interface hay type</li><li>Dùng access modifier, abstract, override đúng chỗ</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>optional · default · rest · overload</li><li>extends · implements · declaration merging</li><li>public/protected/private · abstract · override</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.1</div><div class="q"><code>b?: string</code> khác <code>b: string | undefined</code>?</div><div class="q">Overload hay generic?</div></div>
+  <div class="body">
+    <h3>Định kiểu hàm</h3>
+<pre><span class="y">function</span> greet(name: string, title?: string, hi = <span class="g">"Chào"</span>) {}
+<span class="y">function</span> sum(...nums: number[]): number {}
+<span class="y">type</span> BinaryOp = (a: number, b: number) =&gt; number;  <span class="c">// kiểu hàm</span>
+
+<span class="y">function</span> parse(x: string): number;  <span class="c">// overload 1</span>
+<span class="y">function</span> parse(x: number): string;  <span class="c">// overload 2</span>
+<span class="y">function</span> parse(x: string | number) { <span class="c">/* cài đặt chung */</span> }</pre>
+    <ul>
+      <li>4 dạng tham số: bắt buộc, không bắt buộc <code>?</code>, có giá trị mặc định, rest <code>...</code>.</li>
+      <li><mark><code>b?: string</code> cho phép không truyền</mark>. <code>b: string | undefined</code> bắt buộc truyền, chỉ là được phép truyền <code>undefined</code>.</li>
+      <li>Overload chỉ tồn tại lúc biên dịch: chữ ký cụ thể viết trước, tổng quát viết sau. <mark class="g">Thường generic dễ đọc hơn</mark>, chỉ dùng overload khi kiểu trả về khác hẳn theo đầu vào.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.2</div><div class="q">interface hay type?</div><div class="q">Declaration merging?</div></div>
+  <div class="body">
+    <h3>Interface &amp; type</h3>
+    <table>
+      <tr><th></th><th><code>interface</code></th><th><code>type</code></th></tr>
+      <tr><td>Mô tả object</td><td>Có</td><td>Có</td></tr>
+      <tr><td>Union, tuple, primitive, hàm</td><td>Không</td><td><mark>Có</mark></td></tr>
+      <tr><td>Mapped, conditional type</td><td>Không</td><td>Có</td></tr>
+      <tr><td>Kế thừa</td><td><code>extends</code> (báo xung đột ngay)</td><td><code>&amp;</code></td></tr>
+      <tr><td>Khai báo cùng tên nhiều lần</td><td><mark>Tự gộp lại</mark></td><td>Lỗi</td></tr>
+    </table>
+    <ul>
+      <li><mark class="g">interface cho object và API công khai, type cho union, tuple, mapped, conditional</mark>. Chọn một quy ước rồi giữ nhất quán.</li>
+      <li><mark class="b">Declaration merging</mark> dùng để mở rộng kiểu có sẵn: thêm field cho <code>Window</code>, <code>Express.Request</code>.</li>
+      <li>Class cam kết tuân theo interface bằng <code>implements</code> (implement được nhiều cái).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.3</div><div class="q">private của TS khác <code>#field</code>?</div><div class="q">Parameter property?</div></div>
+  <div class="body">
+    <h3>Class &amp; access modifier</h3>
+<pre><span class="y">class</span> UserService {
+  <span class="y">static readonly</span> VERSION = <span class="g">"1.0"</span>;
+  <span class="y">constructor</span>(
+    <span class="c">// parameter property: tự khai báo và gán</span>
+    <span class="y">public readonly</span> id: number,
+    <span class="y">private</span> apiKey: string,
+  ) {}
+}</pre>
+    <table>
+      <tr><th>Modifier</th><th>Truy cập từ</th></tr>
+      <tr><td><code>public</code> (mặc định)</td><td>Mọi nơi</td></tr>
+      <tr><td><code>protected</code></td><td>Class này và class con</td></tr>
+      <tr><td><code>private</code></td><td>Chỉ class này</td></tr>
+      <tr><td><code>readonly</code></td><td>Chỉ gán được trong constructor</td></tr>
+    </table>
+    <div class="warn"><mark class="p"><code>private</code> của TS chỉ có tác dụng lúc biên dịch</mark>, JS vẫn đọc được. Cần riêng tư thật thì dùng <code>#field</code>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.4</div><div class="q">Abstract class khác interface?</div></div>
+  <div class="body">
+    <h3>Abstract class &amp; kế thừa</h3>
+<pre><span class="y">abstract class</span> Shape {
+  <span class="y">abstract</span> area(): number;  <span class="c">// con phải cài</span>
+  describe() { <span class="y">return</span> <span class="g">`Diện tích: ${this.area()}`</span>; }
+}
+<span class="y">class</span> Circle <span class="y">extends</span> Shape {
+  <span class="y">constructor</span>(<span class="y">private</span> r: number) { <span class="y">super</span>(); }
+  area() { <span class="y">return</span> Math.PI * <span class="y">this</span>.r ** <span class="g">2</span>; }
+}</pre>
+    <ul>
+      <li>Abstract class <mark>không <code>new</code> được</mark> và ép lớp con cài đặt method abstract. Thiếu là lỗi biên dịch.</li>
+      <li>Đa hình: cùng gọi <code>s.area()</code>, lúc chạy tự chọn đúng bản của class thật.</li>
+    </ul>
+    <div class="key"><mark>Abstract class có code và tồn tại lúc chạy</mark>, kế thừa được một class. <mark>Interface chỉ là hình dạng, bị xoá khi biên dịch</mark>, implement được nhiều cái. Cần chia sẻ code thì dùng abstract class, chỉ cần hợp đồng thì dùng interface.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.5</div><div class="q">Override khác overload?</div><div class="q">Vì sao nên có từ khoá <code>override</code>?</div></div>
+  <div class="body">
+    <h3>Override &amp; overload</h3>
+    <ul>
+      <li><b>Override</b>: lớp con <mark>viết lại</mark> method của lớp cha. <b>Overload</b>: <mark>nhiều chữ ký</mark> cho cùng một tên. Đừng nhầm.</li>
+      <li>Ghi <code>override</code> và bật <code>noImplicitOverride</code>: <mark class="g">TS báo lỗi khi bạn "override" một method mà lớp cha không có</mark> (gõ sai tên, hoặc cha đã đổi tên). Không có nó, JS lặng lẽ tạo method mới.</li>
+      <li>Mở rộng thay vì thay thế: <code>override speak() { return super.speak() + " (yếu)"; }</code></li>
+    </ul>
+<pre><span class="c">// Thay vì overload constructor, dùng static factory có tên rõ ràng</span>
+<span class="y">class</span> Point {
+  <span class="y">static</span> fromXY(x: number, y: number) { <span class="y">return new</span> Point(x, y); }
+  <span class="y">static</span> fromTuple([x, y]: [number, number]) {
+    <span class="y">return new</span> Point(x, y);
+  }
+  <span class="y">private constructor</span>(<span class="y">public</span> x: number, <span class="y">public</span> y: number) {}
+}</pre>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 4</h4>
+  <ol>
+    <li>Viết kiểu cho callback <code>onChange</code> nhận <code>string</code> và không trả gì.</li>
+    <li>Muốn thêm field <code>user</code> vào <code>Express.Request</code>: dùng interface hay type? Vì sao?</li>
+    <li><code>private password</code> có bảo vệ được mật khẩu khỏi code JS bên ngoài không?</li>
+    <li>Lớp cha đổi tên <code>render()</code> thành <code>draw()</code>, lớp con vẫn có <code>render()</code>: flag nào bắt được lỗi này?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<div class="chapter">
+  <div class="num">Chương 5</div>
+  <h2>Generic &amp; lập trình trên kiểu</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Viết hàm, kiểu, class generic</li><li>Sinh kiểu mới từ kiểu có sẵn bằng utility type</li><li>Đọc hiểu mapped, conditional, template literal type</li></ul></div>
+    <div><b>Từ khoá</b><ul><li><code>&lt;T&gt;</code> · <code>extends</code> · default type</li><li>Partial · Pick · Omit · Record · ReturnType</li><li>mapped · conditional · infer · decorator</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.1</div><div class="q">Generic khác any?</div><div class="q">Constraint là gì?</div></div>
+  <div class="body">
+    <h3>Generics</h3>
+<pre><span class="y">function</span> first&lt;T&gt;(arr: T[]): T | undefined { <span class="y">return</span> arr[<span class="g">0</span>]; }
+first([<span class="g">1</span>, <span class="g">2</span>]);          <span class="c">// T tự suy ra là number</span>
+
+<span class="c">// T có kiểu mặc định</span>
+<span class="y">interface</span> ApiResponse&lt;T = unknown&gt; { data: T; error?: string }
+<span class="y">class</span> Stack&lt;T&gt; {
+  <span class="y">private</span> items: T[] = [];
+  push(x: T) { <span class="y">this</span>.items.push(x); }
+}
+
+<span class="c">// constraint: T phải có length</span>
+<span class="y">function</span> longest&lt;T <span class="y">extends</span> { length: number }&gt;(a: T, b: T) {
+  <span class="y">return</span> a.length &gt;= b.length ? a : b;
+}</pre>
+    <ul>
+      <li>Generic <mark>tham số hoá KIỂU</mark>: viết một lần cho nhiều kiểu mà vẫn an toàn. <code>any</code> thì mất kiểm tra, viết riêng từng kiểu thì trùng lặp.</li>
+      <li>Dùng được cho hàm, interface/type và class. TS thường tự suy ra <code>T</code> từ đối số.</li>
+      <li><mark class="b">Constraint</mark> <code>T extends …</code> giới hạn đầu vào, ví dụ <code>K extends keyof T</code>.</li>
+      <li>Tên quy ước: <code>T</code> (type), <code>K</code> (key), <code>V</code> (value), <code>E</code> (element), <code>R</code> (return).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.2</div><div class="q">Tạo DTO bỏ password?</div><div class="q">Lấy kiểu bên trong Promise?</div></div>
+  <div class="body">
+    <h3>Utility types</h3>
+    <p>Utility type <mark>sinh biến thể từ kiểu gốc</mark>: sửa kiểu gốc thì mọi biến thể tự cập nhật.</p>
+    <table>
+      <tr><th>Utility</th><th>Kết quả</th></tr>
+      <tr><td><code>Partial&lt;T&gt;</code> / <code>Required&lt;T&gt;</code></td><td>Mọi field thành không bắt buộc / bắt buộc</td></tr>
+      <tr><td><code>Readonly&lt;T&gt;</code></td><td>Không sửa được (<mark class="p">chỉ một tầng</mark>)</td></tr>
+      <tr><td><code>Pick&lt;T, "a" | "b"&gt;</code> / <mark class="g"><code>Omit&lt;T, "password"&gt;</code></mark></td><td>Chọn / bỏ field</td></tr>
+      <tr><td><code>Record&lt;K, V&gt;</code></td><td>Object với key <code>K</code>, value <code>V</code></td></tr>
+      <tr><td><code>Exclude</code> / <code>Extract</code> / <code>NonNullable</code></td><td>Lọc union</td></tr>
+      <tr><td><code>Parameters&lt;F&gt;</code> / <code>ReturnType&lt;F&gt;</code></td><td>Kiểu tham số / kiểu trả về của hàm</td></tr>
+      <tr><td><code>Awaited&lt;T&gt;</code></td><td>Kiểu bên trong Promise</td></tr>
+    </table>
+<pre><span class="y">type</span> PublicUser = Omit&lt;User, <span class="g">"password"</span>&gt;;
+<span class="y">type</span> UpdateUser = Partial&lt;Pick&lt;User, <span class="g">"name"</span> | <span class="g">"email"</span>&gt;&gt;;
+<span class="y">type</span> Data = Awaited&lt;ReturnType&lt;<span class="y">typeof</span> fetchUser&gt;&gt;;</pre>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.3</div><div class="q">Mapped type?</div><div class="q"><code>infer</code> làm gì?</div></div>
+  <div class="body">
+    <h3>Advanced types</h3>
+<pre><span class="c">// Template literal type: "click" → "onClick"</span>
+<span class="y">type</span> EventName&lt;T <span class="y">extends</span> string&gt; = <span class="g">`on${Capitalize&lt;T&gt;}`</span>;
+
+<span class="c">// Mapped type: duyệt từng key; -readonly bỏ readonly</span>
+<span class="y">type</span> Nullable&lt;T&gt; = { [K <span class="y">in keyof</span> T]: T[K] | <span class="y">null</span> };
+<span class="y">type</span> Mutable&lt;T&gt; = { <span class="g">-readonly</span> [K <span class="y">in keyof</span> T]: T[K] };
+
+<span class="c">// Conditional type + infer</span>
+<span class="y">type</span> ElementOf&lt;T&gt; = T <span class="y">extends</span> (<span class="y">infer</span> U)[] ? U : never;
+<span class="y">type</span> A = ElementOf&lt;string[]&gt;;   <span class="c">// string</span></pre>
+    <ul>
+      <li><mark>"Lập trình trên kiểu"</mark>: sinh kiểu mới tự động từ kiểu khác. Các utility type có sẵn cũng được viết theo cách này.</li>
+      <li><mark class="b">Mapped type</mark> <code>{ [K in keyof T]: … }</code>: dùng <code>+</code>/<code>-</code> để thêm/bỏ <code>?</code> và <code>readonly</code>, dùng <code>as</code> để đổi tên key.</li>
+      <li><mark class="b">Conditional type</mark> <code>T extends U ? X : Y</code>: chọn kiểu theo điều kiện. <code>infer</code> trích kiểu con ra.</li>
+      <li>Conditional type tự <mark class="p">phân phối qua từng nhánh khi T là union</mark>. Bọc <code>[T] extends [U]</code> để tắt.</li>
+      <li>Kiểu đệ quy (<code>DeepReadonly</code>, <code>JSONValue</code>) có giới hạn độ sâu để compiler không treo.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.4</div><div class="q">Decorator chạy theo thứ tự nào?</div><div class="q">Legacy hay chuẩn mới?</div></div>
+  <div class="body">
+    <h3>Decorators</h3>
+<pre>@Controller(<span class="g">"/users"</span>)                       <span class="c">// class decorator</span>
+<span class="y">class</span> UserController {
+  @Get(<span class="g">":id"</span>)                               <span class="c">// method decorator</span>
+  find(@Param(<span class="g">"id"</span>) id: string) {}           <span class="c">// parameter decorator</span>
+}</pre>
+    <ul>
+      <li>Decorator <code>@x</code> là <mark>hàm gắn thêm hành vi hoặc metadata</mark> cho class, method, property, parameter, tách khỏi logic nghiệp vụ (log, DI, ánh xạ ORM).</li>
+      <li>Nhiều decorator chồng nhau: biểu thức được tính từ trên xuống, nhưng <mark>áp dụng từ dưới lên</mark>.</li>
+      <li><mark class="p">Có hai loại, không trộn được</mark>: legacy (cần <code>experimentalDecorators</code> + <code>emitDecoratorMetadata</code>, NestJS, TypeORM, Angular đang dùng) và chuẩn ES (TS 5.0+, chữ ký khác).</li>
+    </ul>
+    <div class="key">App React/Next thường không cần decorator: hàm bậc cao hoặc hook gọn hơn.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 5</h4>
+  <ol>
+    <li>Viết hàm generic <code>groupBy&lt;T, K extends keyof T&gt;</code> (chỉ cần chữ ký).</li>
+    <li>Tạo kiểu cho form sửa user: chỉ <code>name</code>, <code>email</code>, đều không bắt buộc.</li>
+    <li>Lấy kiểu dữ liệu trả về của <code>async function getPosts()</code> mà không khai báo lại.</li>
+    <li>Viết kiểu <code>Getters&lt;T&gt;</code> biến <code>{ name: string }</code> thành <code>{ getName: () =&gt; string }</code>.</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 6 ================= -->
+<div class="chapter">
+  <div class="num">Chương 6</div>
+  <h2>Module &amp; hệ sinh thái</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Tổ chức import/export, tách import type</li><li>Dựng bộ công cụ: lint, format, build, test</li><li>Biết công cụ nào kiểm tra kiểu, công cụ nào không</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>import type · verbatimModuleSyntax · barrel</li><li>typescript-eslint · Prettier · Biome</li><li>esbuild · swc · tsup · Vitest · Zod</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.1</div><div class="q">File nào là module?</div><div class="q">Vì sao tách <code>import type</code>?</div></div>
+  <div class="body">
+    <h3>Modules</h3>
+<pre><span class="y">import type</span> { User } <span class="y">from</span> <span class="g">"./types"</span>;    <span class="c">// bị xoá hẳn khi biên dịch</span>
+<span class="y">import</span> { formatDate } <span class="y">from</span> <span class="g">"./utils"</span>;
+<span class="c">// ép file không có import/export thành module</span>
+<span class="y">export</span> {};</pre>
+    <ul>
+      <li><mark>File có <code>import</code>/<code>export</code> là module</mark>, có phạm vi riêng. File không có thì là script: mọi khai báo thành global, dễ trùng tên.</li>
+      <li><mark class="g"><code>import type</code> / <code>export type</code></mark> bị xoá hoàn toàn khi biên dịch, tránh tác dụng phụ và giúp bundler bỏ kiểu chính xác. Bật <code>verbatimModuleSyntax</code> để bắt buộc viết rõ.</li>
+      <li>Barrel file (<code>index.ts</code> re-export) tiện import, nhưng <mark class="p">dễ làm tree-shaking kém và gây import vòng</mark> trong project lớn.</li>
+      <li><code>namespace</code> là cách cũ, không dùng cho code app. Module augmentation dùng để mở rộng kiểu của thư viện hoặc global.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.2</div><div class="q">Công cụ nào KHÔNG kiểm tra kiểu?</div><div class="q">Bộ công cụ chuẩn?</div></div>
+  <div class="body">
+    <h3>Công cụ đi kèm</h3>
+    <table>
+      <tr><th>Việc</th><th>Công cụ</th><th>Ghi chú</th></tr>
+      <tr><td>Format</td><td>Prettier hoặc Biome</td><td>Thống nhất style</td></tr>
+      <tr><td>Lint</td><td>ESLint + <mark class="b">typescript-eslint</mark></td><td>Chế độ type-aware bắt thêm bug (<code>no-floating-promises</code>) nhưng chậm hơn. TSLint đã bỏ từ 2019</td></tr>
+      <tr><td>Build</td><td>esbuild, swc, Bun, tsup</td><td><mark class="p">Chỉ xoá kiểu, không kiểm tra kiểu</mark></td></tr>
+      <tr><td>Kiểm tra kiểu</td><td><code>tsc --noEmit</code></td><td><mark class="g">Chạy riêng trong CI và pre-commit</mark></td></tr>
+      <tr><td>Sinh <code>.d.ts</code></td><td><code>tsup</code>, <code>tsc --declaration</code></td><td>Khi viết thư viện</td></tr>
+      <tr><td>Test</td><td><mark class="g">Vitest</mark>, Jest, Bun test, <code>node:test</code></td><td>Vitest cho project mới</td></tr>
+      <tr><td>Kiểm tra dữ liệu lúc chạy</td><td><mark class="g">Zod</mark></td><td>Một schema sinh ra cả kiểu</td></tr>
+    </table>
+    <div class="key">Thư viện tiện dụng: <code>type-fest</code> (utility type), tRPC, Drizzle/Prisma: kiểu đi xuyên suốt từ database đến giao diện, chỉ khai báo một nơi.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 6</h4>
+  <ol>
+    <li>Build bằng esbuild thành công: đã chắc là không có lỗi kiểu chưa?</li>
+    <li>Vì sao barrel file có thể làm bundle to hơn?</li>
+    <li>Pipeline CI tối thiểu cho project TS gồm những bước nào?</li>
+  </ol>
+</div>
+
+<!-- ================= PHỤ LỤC A ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục A · tra nhanh khi code</small>Cheat sheet</div>
+  <div class="cheat">
+    <div class="grp"><h4>Toán tử trên kiểu</h4><table>
+      <tr><td><code>A | B</code></td><td>Một trong hai</td></tr>
+      <tr><td><code>A &amp; B</code></td><td>Có đủ cả hai</td></tr>
+      <tr><td><code>keyof T</code></td><td>Union các key</td></tr>
+      <tr><td><code>typeof x</code></td><td>Kiểu của một giá trị</td></tr>
+      <tr><td><code>T[K]</code></td><td>Kiểu của property</td></tr>
+      <tr><td><code>T[number]</code></td><td>Kiểu phần tử mảng</td></tr>
+      <tr><td><code>T extends U ? X : Y</code></td><td>Kiểu điều kiện</td></tr>
+      <tr><td><code>infer U</code></td><td>Trích kiểu con</td></tr></table></div>
+    <div class="grp"><h4>Thu hẹp kiểu</h4><table>
+      <tr><td><code>typeof x === "string"</code></td><td>Primitive</td></tr>
+      <tr><td><code>x instanceof C</code></td><td>Class</td></tr>
+      <tr><td><code>"k" in x</code></td><td>Có field</td></tr>
+      <tr><td><code>x.kind === "a"</code></td><td>Discriminated union</td></tr>
+      <tr><td><code>x is T</code></td><td>Type predicate</td></tr>
+      <tr><td><code>asserts x is T</code></td><td>Assertion function</td></tr></table></div>
+    <div class="grp wide"><h4>Utility types</h4><table>
+      <tr><td><code>Partial&lt;T&gt;</code> · <code>Required&lt;T&gt;</code> · <code>Readonly&lt;T&gt;</code></td><td>Bật/tắt optional, khoá sửa</td></tr>
+      <tr><td><code>Pick&lt;T, K&gt;</code> · <code>Omit&lt;T, K&gt;</code> · <code>Record&lt;K, V&gt;</code></td><td>Chọn, bỏ key · tạo map</td></tr>
+      <tr><td><code>Exclude&lt;U, X&gt;</code> · <code>Extract&lt;U, X&gt;</code> · <code>NonNullable&lt;T&gt;</code></td><td>Lọc union</td></tr>
+      <tr><td><code>Parameters&lt;F&gt;</code> · <code>ReturnType&lt;F&gt;</code> · <code>InstanceType&lt;C&gt;</code></td><td>Kiểu lấy từ hàm, class</td></tr>
+      <tr><td><code>Awaited&lt;T&gt;</code> · <code>NoInfer&lt;T&gt;</code></td><td>Mở Promise · chặn suy luận từ vị trí này</td></tr>
+      <tr><td><code>Uppercase</code> · <code>Lowercase</code> · <code>Capitalize</code> · <code>Uncapitalize</code></td><td>Biến đổi chuỗi literal</td></tr></table></div>
+    <div class="grp"><h4>Khai báo hay dùng</h4><table>
+      <tr><td><code>x?: T</code></td><td>Không bắt buộc</td></tr>
+      <tr><td><code>readonly x: T</code></td><td>Chỉ đọc</td></tr>
+      <tr><td><code>[k: string]: T</code></td><td>Index signature</td></tr>
+      <tr><td><code>[string, number]</code></td><td>Tuple</td></tr>
+      <tr><td><code>(a: A) =&gt; R</code></td><td>Kiểu hàm</td></tr>
+      <tr><td><code>as const</code> · <code>satisfies T</code></td><td>Literal · kiểm tra mà giữ kiểu</td></tr></table></div>
+    <div class="grp"><h4>tsconfig nên bật</h4><table>
+      <tr><td><code>strict</code></td><td>Bộ flag an toàn</td></tr>
+      <tr><td><code>noUncheckedIndexedAccess</code></td><td><code>arr[i]</code> có thể undefined</td></tr>
+      <tr><td><code>noImplicitOverride</code></td><td>Bắt buộc ghi override</td></tr>
+      <tr><td><code>exactOptionalPropertyTypes</code></td><td><code>?</code> khác <code>| undefined</code></td></tr>
+      <tr><td><code>verbatimModuleSyntax</code></td><td>Bắt buộc <code>import type</code></td></tr>
+      <tr><td><code>noFallthroughCasesInSwitch</code></td><td>Chặn quên break</td></tr></table></div>
+  </div>
+</section>
+
+<!-- ================= PHỤ LỤC B ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục B · đọc mã lỗi, biết cách sửa</small>Lỗi compiler hay gặp</div>
+  <table>
+    <tr><th style="width:12%">Mã</th><th style="width:38%">Thông báo (rút gọn)</th><th>Thường do · cách sửa</th></tr>
+    <tr><td><code>TS2322</code></td><td>Type 'X' is not assignable to type 'Y'</td><td>Gán sai kiểu. Sửa giá trị, hoặc xem lại kiểu khai báo</td></tr>
+    <tr><td><code>TS2345</code></td><td>Argument of type 'X' is not assignable to parameter of type 'Y'</td><td>Truyền sai kiểu vào hàm</td></tr>
+    <tr><td><code>TS2339</code></td><td>Property 'x' does not exist on type 'Y'</td><td>Gõ sai tên, hoặc union chưa được thu hẹp</td></tr>
+    <tr><td><code>TS18048</code> <code>TS2532</code></td><td>'x' is possibly 'undefined' / Object is possibly 'undefined'</td><td>Kiểm tra trước (<code>if</code>, <code>?.</code>, <code>??</code>). Tránh dùng <code>!</code> cho qua</td></tr>
+    <tr><td><code>TS7006</code></td><td>Parameter 'x' implicitly has an 'any' type</td><td>Thêm kiểu cho tham số</td></tr>
+    <tr><td><code>TS2741</code></td><td>Property 'x' is missing in type …</td><td>Object thiếu field bắt buộc</td></tr>
+    <tr><td><code>TS2353</code></td><td>Object literal may only specify known properties</td><td>Thêm field lạ hoặc gõ sai tên field</td></tr>
+    <tr><td><code>TS2554</code></td><td>Expected 2 arguments, but got 1</td><td>Gọi hàm thiếu hoặc thừa đối số</td></tr>
+    <tr><td><code>TS2564</code></td><td>Property 'x' has no initializer and is not definitely assigned</td><td>Gán trong constructor, cho giá trị mặc định, hoặc khai báo <code>x?: T</code></td></tr>
+    <tr><td><code>TS2366</code></td><td>Function lacks ending return statement</td><td>Có nhánh không <code>return</code></td></tr>
+    <tr><td><code>TS2367</code></td><td>This comparison appears to be unintentional…</td><td>So sánh hai kiểu không thể bằng nhau, thường do gõ sai literal</td></tr>
+    <tr><td><code>TS2304</code></td><td>Cannot find name 'x'</td><td>Chưa import, hoặc thiếu kiểu môi trường (<code>@types/node</code>, <code>lib: ["DOM"]</code>)</td></tr>
+    <tr><td><code>TS2307</code></td><td>Cannot find module 'x'</td><td>Sai đường dẫn, sai <code>moduleResolution</code>, hoặc chưa cài gói</td></tr>
+    <tr><td><code>TS7016</code></td><td>Could not find a declaration file for module 'x'</td><td>Cài <code>@types/x</code>, hoặc tự viết <code>declare module "x"</code></td></tr>
+    <tr><td><code>TS1259</code></td><td>Module can only be default-imported using 'esModuleInterop'</td><td>Bật <code>esModuleInterop</code>, hoặc <code>import * as x</code></td></tr>
+  </table>
+
+  <div class="box" style="margin-top:5mm; background:#f6f3ea; border-left:4px solid #9a917c; font-size:8.8pt;">
+    <b>Về cách trình bày:</b> sổ tay dùng cùng khuôn với các sổ Git, JavaScript, React: ghi chú Cornell (cột gợi nhớ và cột ghi chú), mở chương bằng mục tiêu, kết chương bằng câu hỏi tự kiểm tra, phụ lục tra cứu nhanh. Nội dung tóm từ chuỗi bài TypeScript trên site, chi tiết và ví dụ đầy đủ xem bài gốc.
+  </div>
+</section>
+
+<!-- ================= TRANG GHI CHÚ ================= -->
+<section class="page">
+  <div class="section-title"><small>của riêng bạn</small>Ghi chú của tôi</div>
+  <div style="height:205mm; background: repeating-linear-gradient(transparent 0 9mm, #d9d1bd 9mm calc(9mm + 1px));"></div>
+</section>
+
+</body>
+</html>

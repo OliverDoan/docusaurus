@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sổ tay ghi chú Next.js</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="so-tay.css">
+<style>
+  @page { @bottom-right { content: "Sổ tay Next.js"; } }
+  :root { --accent: #2b3340; --accent-soft: #eceef2; }
+  .legend { gap: 3mm; margin: 3mm 0 4mm; }
+  .legend div { padding: 2mm 3.5mm; }
+  .toc { font-size: 9.3pt; }
+  .toc .ch { margin-bottom: 3.5mm; }
+  .toc li { margin: .3mm 0; }
+</style>
+<script>if (location.hash === "#in") document.documentElement.classList.add("bw");</script>
+</head>
+<body>
+
+<!-- ================= BÌA ================= -->
+<section class="cover">
+  <div class="tape"></div>
+  <div class="inner">
+    <div class="kicker">sổ tay ghi chú · bản tóm gọn</div>
+    <h1>Học <span>Next.js</span><br>App Router</h1>
+    <div class="sub">29 bài trong 7 chương, mỗi bài gói lại thành một trang ghi chú: ý chính được <mark>tô dạ quang</mark>, quy ước file và code minh hoạ ngắn, lỗi hay gặp đóng khung đỏ.</div>
+    <svg class="graph" width="118mm" height="40mm" viewBox="0 0 520 175">
+      <g stroke="#1f2430" stroke-width="3">
+        <rect class="acc" x="10" y="20" width="150" height="56" rx="8" fill="#2b3340"/>
+        <rect class="soft" x="10" y="100" width="150" height="56" rx="8" fill="#fff08a"/>
+        <rect x="360" y="60" width="150" height="56" rx="28" fill="#fff"/>
+      </g>
+      <g stroke="#1f2430" stroke-width="3" fill="none">
+        <path d="M160 48 C250 48 270 88 360 88 M160 128 C250 128 270 88 360 88"/>
+        <path d="M348 80 L360 88 L348 96"/>
+      </g>
+      <g font-family="JetBrains Mono" font-size="16" text-anchor="middle">
+        <text x="85" y="53" fill="#fff">Server</text>
+        <text x="85" y="133" fill="#1f2430">"use client"</text>
+        <text x="435" y="93" fill="#1f2430">HTML + JS</text>
+      </g>
+      <g font-family="Patrick Hand" font-size="17" class="lbl" fill="#2b3340">
+        <text x="200" y="20">render sẵn, 0 KB JS</text>
+        <text x="200" y="168">chỉ phần cần tương tác</text>
+      </g>
+    </svg>
+  </div>
+  <div class="stamp">ROUTING → DATA → CACHE<br>→ RENDERING → TỐI ƯU<br>→ DEPLOY</div>
+  <div class="meta">Tóm từ chuỗi bài <b>Next.js</b> trên site học tập · bản in 12/2026</div>
+</section>
+
+<!-- ================= HƯỚNG DẪN ĐỌC + MỤC LỤC ================= -->
+<section>
+  <div class="section-title"><small>trước khi đọc</small>Cách dùng cuốn sổ này</div>
+  <p>Mỗi bài được viết theo kiểu <b>ghi chú Cornell</b>: cột trái là <span class="hand">câu hỏi gợi nhớ</span>, cột phải là ghi chú. Ôn bài thì <mark>che cột phải lại</mark>, đọc câu hỏi bên trái rồi tự trả lời.</p>
+  <div class="legend">
+    <div><mark><span class="c-only">Vàng</span><span class="bw-only">Nền xám, chữ đậm</span></mark> khái niệm cốt lõi, phải thuộc.</div>
+    <div><mark class="g"><span class="c-only">Xanh lá</span><span class="bw-only">Gạch chân</span></mark> cách làm nên dùng.</div>
+    <div><mark class="p"><span class="c-only">Hồng</span><span class="bw-only">Đậm, gạch chân đôi</span></mark> lỗi lộ dữ liệu, cache sai.</div>
+    <div><mark class="b"><span class="c-only">Xanh dương</span><span class="bw-only">Nghiêng, gạch chấm</span></mark> tên file, API, option.</div>
+    <div class="key" style="border-style:none;">Hộp <b>Ghi nhớ</b><span class="bw-only"> (khung mảnh)</span>: một câu đúc kết của bài.</div>
+    <div class="warn" style="border-style:none;">Hộp <b>Cẩn thận</b><span class="bw-only"> (khung có lề trái đậm)</span>: lỗi người mới hay mắc.</div>
+  </div>
+
+  <div class="section-title" style="margin-top:4mm;"><small>lộ trình · cuối sổ có phụ lục A cheat sheet, B checklist production</small>Mục lục</div>
+  <div class="toc">
+    <div class="ch"><b>Chương 1 · Nền tảng</b><ol>
+      <li>Vì sao chọn Next.js</li><li>Next.js giữa các framework</li><li>create-next-app</li><li>Bốn chiến lược render</li></ol></div>
+    <div class="ch"><b>Chương 2 · Routing</b><ol>
+      <li>File-based routing</li><li>App Router &amp; Pages Router</li><li>Routing pattern</li><li>Quy ước file &amp; Route Handler</li><li>Route tĩnh và động</li></ol></div>
+    <div class="ch"><b>Chương 3 · Middleware &amp; i18n</b><ol>
+      <li>Middleware cơ bản</li><li>Cookie, header, auth</li><li>Đa ngôn ngữ</li></ol></div>
+    <div class="ch"><b>Chương 4 · Làm việc với dữ liệu</b><ol>
+      <li>Fetch ở server và client</li><li>Nguồn dữ liệu &amp; ORM</li><li>Song song, preload, streaming</li><li>Dữ liệu nhạy cảm</li></ol></div>
+    <div class="ch"><b>Chương 5 · Cache &amp; rendering</b><ol>
+      <li>Bốn lớp cache</li><li>Làm mới cache</li><li>Server &amp; Client Component</li><li>Boundary &amp; streaming</li><li>Node.js &amp; Edge runtime</li></ol></div>
+    <div class="ch"><b>Chương 6 · Style &amp; tối ưu</b><ol>
+      <li>Viết CSS</li><li>Ảnh, font, script</li><li>Bundle &amp; metadata</li><li>Monitoring</li></ol></div>
+    <div class="ch"><b>Chương 7 · Đưa lên production</b><ol>
+      <li>TypeScript, lint, env</li><li>Testing</li><li>Checklist production</li><li>Deployment</li></ol></div>
+  </div>
+</section>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<div class="chapter">
+  <div class="num">Chương 1</div>
+  <h2>Nền tảng</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Biết Next.js thêm gì cho React</li><li>Tạo, chạy, build một project</li><li>Phân biệt SSR, SSG, ISR, CSR</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>framework · SSR · hydrate · SPA</li><li>create-next-app · app/ · page.tsx</li><li>SSG · ISR · revalidate · Server Component</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.1</div><div class="q">Next.js bổ sung gì cho React?</div><div class="q">Khi nào KHÔNG cần?</div></div>
+  <div class="body">
+    <h3>Vì sao chọn Next.js</h3>
+    <ul>
+      <li>Next.js là <mark>framework full-stack trên React</mark> (do Vercel làm): thêm routing theo thư mục, SSR/SSG/ISR, Server Components, Server Actions.</li>
+      <li><mark class="b">SSR</mark> gửi HTML render sẵn rồi <mark class="b">hydrate</mark> (gắn JS vào): <mark>hiện nội dung nhanh hơn và SEO tốt hơn SPA</mark>, vì SPA phải tải JS xong mới vẽ.</li>
+      <li><b>Nên dùng</b> khi cần SEO, trang đầu tải nhanh, app có cả trang public lẫn dashboard.</li>
+      <li><b>Không cần</b> khi làm tool nội bộ không cần SEO, hoặc đã có backend riêng: Vite + React là đủ.</li>
+    </ul>
+    <div class="warn">Đánh đổi: App Router khó học hơn, <mark class="p">nhiều lớp cache dễ gây bug khó hiểu</mark>, một số tính năng chạy tốt nhất trên Vercel.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.2</div><div class="q">Cần học gì trước?</div><div class="q">Next vs Remix vs Astro?</div></div>
+  <div class="body">
+    <h3>Next.js giữa các framework</h3>
+    <p>Nền cần có: <mark>JS hiện đại</mark> (ES6+, <code>async/await</code>, <code>fetch</code>, Request/Response) và <mark>React</mark> (JSX, hooks, Server Components của React 19).</p>
+    <table>
+      <tr><th>Framework</th><th>Điểm mạnh</th><th>Hợp với</th></tr>
+      <tr><td><b>Next.js</b></td><td>Server Components, ecosystem lớn, dễ tuyển người</td><td><mark class="g">Đa số dự án mới</mark></td></tr>
+      <tr><td>Remix / React Router 7</td><td><code>loader</code>/<code>action</code>, form chạy cả khi tắt JS</td><td>App nặng form</td></tr>
+      <tr><td>Astro</td><td>HTML tĩnh, JS chỉ thêm khi cần</td><td>Blog, docs, landing</td></tr>
+      <tr><td>TanStack Start</td><td>Type-safe từ đầu đến cuối, còn mới</td><td>Theo dõi thêm</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.3</div><div class="q">Ký hiệu ○ ƒ ● trong build?</div><div class="q">dev khác start?</div></div>
+  <div class="body">
+    <h3>create-next-app</h3>
+<pre>npx create-next-app@latest my-app   <span class="c"># wizard</span>
+npm run dev                         <span class="c"># dev</span>
+npm run build &amp;&amp; npm run start      <span class="c"># production</span></pre>
+<pre>app/
+├─ layout.tsx      <span class="c"># root layout: &lt;html&gt; &lt;body&gt;</span>
+├─ page.tsx        <span class="c"># route "/"</span>
+└─ blog/page.tsx   <span class="c"># route "/blog"</span></pre>
+    <ul>
+      <li><mark>Mỗi thư mục trong <code>app/</code> là một đoạn URL, file <code>page.tsx</code> làm nó thành route.</mark></li>
+      <li>Báo cáo build: <code>○</code> Static (render lúc build) · <code>ƒ</code> Dynamic (mỗi request) · <code>●</code> ISR (làm mới định kỳ).</li>
+      <li><mark class="g">App Router là mặc định</mark>. Pages Router vẫn được hỗ trợ cho code cũ.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">1.4</div><div class="q">Bốn chiến lược render?</div><div class="q">App Router chọn mode bằng gì?</div></div>
+  <div class="body">
+    <h3>Bốn chiến lược render</h3>
+    <table>
+      <tr><th>Mode</th><th>Render khi nào</th><th>Dùng cho</th></tr>
+      <tr><td><b>SSG</b></td><td>Lúc build</td><td>Trang ít đổi: docs, landing</td></tr>
+      <tr><td><b>ISR</b></td><td>Lúc build, làm mới sau N giây</td><td><mark class="g">E-commerce, tin tức</mark></td></tr>
+      <tr><td><b>SSR</b></td><td>Mỗi request</td><td>Dữ liệu theo user, realtime</td></tr>
+      <tr><td><b>CSR</b></td><td>Trên trình duyệt</td><td>Phần tương tác sau đăng nhập</td></tr>
+    </table>
+<pre><span class="y">await</span> fetch(url);                                 <span class="c">// Static</span>
+<span class="y">await</span> fetch(url, { next: { revalidate: <span class="g">60</span> } });   <span class="c">// ISR</span>
+<span class="y">await</span> fetch(url, { cache: <span class="g">"no-store"</span> });         <span class="c">// Dynamic</span></pre>
+    <div class="key">App Router <mark>bỏ <code>getStaticProps</code>/<code>getServerSideProps</code></mark>. Bạn chỉ nghĩ <b>dữ liệu tĩnh hay động</b>, Next tự chọn cách render. Dùng <code>cookies()</code>, <code>headers()</code>, <code>searchParams</code> là route thành Dynamic.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 1</h4>
+  <ol>
+    <li>Vì sao trang SPA thường SEO kém hơn trang SSR?</li>
+    <li>Tool quản trị nội bộ, không cần SEO: có nên dùng Next.js?</li>
+    <li>Trang chi tiết sản phẩm, giá đổi vài lần một ngày: chọn mode nào?</li>
+    <li>Build xong thấy route có ký hiệu <code>ƒ</code>: nghĩa là gì?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<div class="chapter">
+  <div class="num">Chương 2</div>
+  <h2>Routing</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Dựng route, layout, trang lỗi, trang loading</li><li>Dùng route động, route group, modal</li><li>Viết API bằng Route Handler</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>layout · template · loading · error</li><li><code>[id]</code> · <code>[...slug]</code> · <code>(group)</code> · <code>@slot</code></li><li>route.ts · redirect · rewrite</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.1</div><div class="q">layout khác template?</div><div class="q"><code>params</code> ở Next 15+?</div></div>
+  <div class="body">
+    <h3>File-based routing</h3>
+    <table>
+      <tr><th>File</th><th>Vai trò</th></tr>
+      <tr><td><code>page.tsx</code></td><td>Giao diện của route</td></tr>
+      <tr><td><code>layout.tsx</code></td><td>Khung chung, <mark>giữ nguyên, không render lại khi chuyển trang</mark></td></tr>
+      <tr><td><code>template.tsx</code></td><td>Như layout nhưng mount lại mỗi lần chuyển trang</td></tr>
+      <tr><td><code>loading.tsx</code></td><td>Hiện trong lúc chờ dữ liệu</td></tr>
+      <tr><td><code>error.tsx</code></td><td>Bắt lỗi, <mark class="p">phải là Client Component</mark></td></tr>
+      <tr><td><code>not-found.tsx</code></td><td>Trang 404, hiện khi gọi <code>notFound()</code></td></tr>
+    </table>
+<pre><span class="c">// app/blog/[slug]/page.tsx</span>
+<span class="y">export default async function</span> Page({ params }: {
+  params: <span class="g">Promise</span>&lt;{ slug: string }&gt;;
+}) {
+  <span class="y">const</span> { slug } = <span class="y">await</span> params;  <span class="c">// Promise từ Next 15</span>
+}</pre>
+    <div class="warn">Root layout <mark>bắt buộc, chỉ một</mark>, phải có <code>&lt;html&gt;</code> và <code>&lt;body&gt;</code>. <code>error.tsx</code> <mark class="p">không bắt được lỗi của layout cùng cấp</mark>: cần <code>error.tsx</code> ở cấp cha.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.2</div><div class="q">Hai router khác nhau chỗ nào?</div><div class="q">Migrate thế nào?</div></div>
+  <div class="body">
+    <h3>App Router &amp; Pages Router</h3>
+    <table>
+      <tr><th></th><th>Pages Router (<code>pages/</code>)</th><th>App Router (<code>app/</code>)</th></tr>
+      <tr><td>Component mặc định</td><td>Client</td><td><mark>Server</mark></td></tr>
+      <tr><td>Lấy dữ liệu</td><td><code>getServerSideProps</code>, <code>getStaticProps</code></td><td><code>async</code> component + <code>fetch</code></td></tr>
+      <tr><td>Layout lồng nhau</td><td>Tự làm bằng <code>_app</code></td><td>Có sẵn</td></tr>
+      <tr><td>Streaming, Suspense</td><td>Hạn chế</td><td>Có sẵn</td></tr>
+      <tr><td>API</td><td><code>pages/api/*</code> (req, res)</td><td><code>route.ts</code> (Request, Response)</td></tr>
+    </table>
+    <ul>
+      <li><mark>Hai router chạy song song được</mark> trong một project: migrate dần từng route.</li>
+      <li><mark class="g">Dự án mới dùng App Router</mark>. Dự án cũ đang chạy ổn thì cứ giữ.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.3</div><div class="q"><code>[...slug]</code> khác <code>[[...slug]]</code>?</div><div class="q">Route group đổi URL không?</div></div>
+  <div class="body">
+    <h3>Routing pattern</h3>
+    <table>
+      <tr><th>Thư mục</th><th>Khớp URL</th><th>Dùng khi</th></tr>
+      <tr><td><code>[id]</code></td><td><code>/post/1</code></td><td>Tham số động</td></tr>
+      <tr><td><code>[...slug]</code></td><td><code>/docs/a/b</code> (từ 1 đoạn)</td><td>Docs nhiều cấp</td></tr>
+      <tr><td><code>[[...slug]]</code></td><td>Như trên, <mark>kể cả <code>/docs</code></mark></td><td>Có trang gốc</td></tr>
+      <tr><td><code>(marketing)</code></td><td><mark>Không thêm gì vào URL</mark></td><td>Gom route, đổi layout</td></tr>
+      <tr><td><code>@sidebar</code></td><td>Không thêm gì vào URL</td><td>Parallel route: nhiều vùng trong 1 layout</td></tr>
+      <tr><td><code>(.)photo/[id]</code></td><td>Chặn route khác</td><td>Intercepting: mở modal, F5 ra trang đầy đủ</td></tr>
+    </table>
+    <div class="key"><mark class="g">Route động + route group đủ cho khoảng 90% trường hợp.</mark> Chỉ dùng parallel/intercepting khi UX thật sự cần (modal ảnh kiểu Instagram, dashboard nhiều vùng).</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.4</div><div class="q">Thư mục <code>_lib</code> có thành route?</div><div class="q">Route Handler hay Server Action?</div></div>
+  <div class="body">
+    <h3>Quy ước file &amp; Route Handler</h3>
+<pre><span class="c">// app/api/posts/route.ts</span>
+<span class="y">export async function</span> GET(request: Request) {
+  <span class="y">const</span> q = <span class="y">new</span> URL(request.url).searchParams.get(<span class="g">"q"</span>);
+  <span class="y">return</span> Response.json(<span class="y">await</span> searchPosts(q));
+}
+<span class="y">export async function</span> POST(request: Request) { <span class="c">/* … */</span> }
+<span class="c">// method không export (PUT, DELETE…) tự trả 405</span></pre>
+    <ul>
+      <li><mark>Đặt đúng tên file là Next tự lồng</mark> layout, loading, error quanh page.</li>
+      <li><mark class="b">Co-location</mark>: để component, util riêng cạnh route dùng nó. Thư mục <code>_name</code> là <mark class="b">private folder</mark>, không tạo route.</li>
+      <li>Route Handler dùng <mark>Request/Response chuẩn web</mark>, chạy được cả Edge.</li>
+    </ul>
+    <div class="key"><b>Route Handler</b> cho API public, webhook, OAuth callback, streaming. <mark class="g">Form và mutation trong app thì dùng Server Action</mark>: gọn hơn, type-safe.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">2.5</div><div class="q">Cái gì làm route thành dynamic?</div><div class="q">redirect khác rewrite?</div></div>
+  <div class="body">
+    <h3>Route tĩnh và động</h3>
+    <ul>
+      <li><mark>Next tự nhận diện</mark>: dùng <code>cookies()</code>, <code>headers()</code>, <code>searchParams</code>, <code>fetch</code> với <code>no-store</code> → <b>dynamic</b> (render mỗi request). Còn lại → <b>static</b> (build sẵn, cache ở CDN).</li>
+      <li>Ép kiểu: <code>export const dynamic = "force-static"</code> hoặc <code>"force-dynamic"</code>, <code>revalidate = 60</code>. <mark class="g">Đa số nên để Next tự nhận diện.</mark></li>
+      <li><mark class="b">Streaming</mark>: bọc phần chậm trong <code>&lt;Suspense&gt;</code>, gửi khung trang trước. Các phần chạy song song, tổng thời gian bằng phần chậm nhất.</li>
+      <li><b>Redirect</b> đổi URL trên thanh địa chỉ. <b>Rewrite</b> giữ URL nhưng lấy nội dung từ chỗ khác (proxy API, A/B test).</li>
+    </ul>
+    <div class="warn"><code>redirect()</code> hoạt động bằng cách <mark class="p">throw lỗi đặc biệt</mark> <code>NEXT_REDIRECT</code>. Gọi nó trong <code>try</code> mà <code>catch</code> nuốt lỗi thì redirect không xảy ra: đặt ngoài <code>try</code> hoặc ném lại.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 2</h4>
+  <ol>
+    <li>Muốn trang login không có sidebar mà URL vẫn là <code>/login</code>: làm sao?</li>
+    <li>Vì sao <code>error.tsx</code> phải có <code>"use client"</code>?</li>
+    <li>Webhook từ Stripe nên viết bằng Route Handler hay Server Action?</li>
+    <li>Thêm <code>cookies()</code> vào một trang đang static: chuyện gì xảy ra?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<div class="chapter">
+  <div class="num">Chương 3</div>
+  <h2>Middleware &amp; i18n</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Chặn, chuyển hướng request trước khi render</li><li>Làm auth bằng cookie và JWT</li><li>Làm site đa ngôn ngữ với next-intl</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>middleware.ts / proxy.ts · matcher</li><li>NextResponse · cookies · headers</li><li>next-intl · locale · Intl · hreflang</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.1</div><div class="q">Middleware chạy lúc nào?</div><div class="q">Giới hạn của nó?</div></div>
+  <div class="body">
+    <h3>Middleware cơ bản</h3>
+<pre><span class="c">// middleware.ts (ở gốc project, chỉ MỘT file)</span>
+<span class="y">import</span> { NextResponse, <span class="y">type</span> NextRequest } <span class="y">from</span> <span class="g">"next/server"</span>;
+
+<span class="y">export function</span> middleware(req: NextRequest) {
+  <span class="y">if</span> (!req.cookies.has(<span class="g">"session"</span>))
+    <span class="y">return</span> NextResponse.redirect(<span class="y">new</span> URL(<span class="g">"/login"</span>, req.url));
+  <span class="y">return</span> NextResponse.next();
+}
+<span class="y">export const</span> config = { matcher: [<span class="g">"/dashboard/:path*"</span>] };</pre>
+    <ul>
+      <li><mark>Chạy TRƯỚC route, cho nhiều path cùng lúc</mark>: gom auth, redirect, A/B test, geo, log vào một chỗ.</li>
+      <li>Trả về: <code>next()</code> (cho qua), <code>redirect()</code>, <code>rewrite()</code>, hoặc một response luôn.</li>
+      <li><code>matcher</code> giới hạn path áp dụng: <mark class="g">loại trừ file tĩnh</mark> để không chạy thừa.</li>
+      <li>Chỉ một file cho cả project: logic phức tạp thì tách helper trong <code>lib/middleware/</code> rồi ghép lại.</li>
+    </ul>
+    <div class="warn">Theo bài gốc, middleware chạy trên <b>Edge</b>: <mark class="p">không có <code>fs</code>, không dùng được driver DB kiểu Node</mark>, giới hạn bundle khoảng 1 MB. Từ <b>Next.js 16</b>, file được đổi tên thành <code>proxy.ts</code> (hàm <code>proxy</code>) và chạy trên Node.js: xem lại docs khi nâng cấp.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.2</div><div class="q">Cookie auth cần cờ gì?</div><div class="q">Truyền user xuống page thế nào?</div></div>
+  <div class="body">
+    <h3>Cookie, header, auth</h3>
+<pre><span class="y">const</span> { payload } = <span class="y">await</span> jwtVerify(token, key);
+<span class="y">const</span> headers = <span class="y">new</span> Headers(req.headers);
+headers.set(<span class="g">"x-user-id"</span>, String(payload.sub));
+<span class="y">return</span> NextResponse.next({ request: { headers } });
+<span class="c">// page đọc lại: (await headers()).get("x-user-id")</span></pre>
+    <ul>
+      <li>Cookie auth luôn <mark class="g"><code>httpOnly</code> + <code>secure</code> + <code>sameSite: "lax"</code></mark>. Không để dữ liệu nhạy cảm trong cookie JS đọc được.</li>
+      <li><mark>Auth chuẩn</mark>: middleware kiểm tra chữ ký JWT, đẩy user chưa đăng nhập về <code>/login</code>, truyền id xuống qua header.</li>
+      <li><b>Rate limit</b>: Edge không giữ bộ nhớ lâu, dùng kho ngoài như Upstash (<code>@upstash/ratelimit</code>).</li>
+      <li><b>CORS</b>: xử lý preflight <code>OPTIONS</code>. API có credentials thì <mark class="p">không dùng <code>*</code></mark>, liệt kê origin được phép.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">3.3</div><div class="q">App Router có i18n sẵn không?</div><div class="q">Format ngày, số bằng gì?</div></div>
+  <div class="body">
+    <h3>Đa ngôn ngữ (i18n)</h3>
+<pre>app/[locale]/page.tsx          <span class="c"># URL: /vi, /en</span>
+messages/vi.json               <span class="c"># { "home": { "title": … } }</span>
+
+<span class="y">const</span> t = useTranslations(<span class="g">"home"</span>);
+t(<span class="g">"title"</span>);</pre>
+    <ul>
+      <li><mark class="p">App Router KHÔNG có i18n có sẵn</mark> (Pages Router thì có). <mark class="g">Dùng next-intl</mark>: hỗ trợ TS tốt, chạy cả Server lẫn Client Component.</li>
+      <li>URL theo locale bằng <b>subpath</b> (<code>/vi</code>, <code>/en</code>): đơn giản, tốt cho SEO.</li>
+      <li>Format bằng <mark class="b">Intl API</mark> chuẩn web: <code>DateTimeFormat</code>, <code>NumberFormat</code>, <code>RelativeTimeFormat</code>, <code>PluralRules</code>.</li>
+      <li>Chỉ tải file dịch của locale đang dùng: <code>import(`./messages/${locale}.json`)</code>.</li>
+      <li>Ngôn ngữ viết từ phải sang trái: đặt <code>dir</code> trên <code>&lt;html&gt;</code>, dùng class logic (<code>ms-*</code>, <code>ps-*</code>). SEO: thẻ <code>hreflang</code>, sitemap cho từng locale.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 3</h4>
+  <ol>
+    <li>Vì sao không nên query database trong middleware?</li>
+    <li>Viết <code>matcher</code> chỉ áp dụng cho <code>/admin</code> và mọi trang con.</li>
+    <li>Cookie session thiếu <code>httpOnly</code> thì rủi ro gì?</li>
+    <li>Hiện "3 phút trước" theo đúng ngôn ngữ của user: dùng API nào?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<div class="chapter">
+  <div class="num">Chương 4</div>
+  <h2>Làm việc với dữ liệu</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Chọn fetch ở server hay client</li><li>Tránh waterfall, stream phần chậm</li><li>Không để lộ secret và dữ liệu nhạy cảm</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>async component · TanStack Query</li><li>Promise.all · preload · Suspense · use()</li><li>server-only · NEXT_PUBLIC_ · Server Action · DTO</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.1</div><div class="q">Fetch ở server hay client?</div><div class="q">Pattern hybrid?</div></div>
+  <div class="body">
+    <h3>Fetch ở server và client</h3>
+<pre><span class="y">export default async function</span> Page() {
+  <span class="y">const</span> res = <span class="y">await</span> fetch(<span class="g">"https://api.x/posts"</span>);
+  <span class="y">const</span> posts = <span class="y">await</span> res.json();
+  <span class="y">return</span> &lt;PostList initialData={posts} /&gt;;
+}</pre>
+    <table>
+      <tr><th>Fetch ở</th><th>Khi nào</th></tr>
+      <tr><td><b>Server Component</b></td><td><mark class="g">Lần tải đầu, cần SEO, đọc DB, dùng secret</mark></td></tr>
+      <tr><td><b>Client Component</b></td><td>Theo thao tác người dùng, realtime, optimistic UI</td></tr>
+    </table>
+    <ul>
+      <li>Server Component <mark>là <code>async</code>, <code>await</code> dữ liệu ngay</mark>: secret không lộ, không tốn JS ở client.</li>
+      <li>Cùng URL gọi nhiều lần trong một lần render <mark class="b">chỉ gọi mạng một lần</mark> (dedupe).</li>
+      <li>Ở client, dùng <mark class="g">TanStack Query</mark> (cache, retry, refetch) thay vì tự viết <code>useEffect</code>.</li>
+    </ul>
+    <div class="warn">Option <code>cache</code> và <code>next.revalidate</code> <mark class="p">chỉ có tác dụng phía server</mark>. Trong Client Component, <code>fetch</code> là fetch thường của trình duyệt.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.2</div><div class="q">Có cần API riêng để đọc DB?</div><div class="q">Prisma hay Drizzle?</div></div>
+  <div class="body">
+    <h3>Nguồn dữ liệu &amp; ORM</h3>
+    <ul>
+      <li>Server Component <mark>gọi thẳng DB, REST, GraphQL, CMS</mark>, không cần API trung gian. Biến môi trường không có tiền tố <code>NEXT_PUBLIC_</code> nên không lộ xuống client.</li>
+      <li>REST: bọc <code>fetch</code> trong helper <code>api&lt;T&gt;()</code> để gom header, auth, xử lý lỗi một chỗ. GraphQL: Apollo, urql, graphql-request.</li>
+      <li><mark class="g">Tách truy vấn ra <code>lib/repositories/*</code></mark>: component không biết về DB, dễ test, dễ đổi ORM.</li>
+    </ul>
+    <table>
+      <tr><th></th><th>Prisma</th><th>Drizzle</th></tr>
+      <tr><td>Phong cách</td><td>Viết schema trước, DX tốt</td><td>Giống SQL, kiểu tự suy ra</td></tr>
+      <tr><td>Kích thước</td><td>Lớn</td><td>Nhỏ gọn</td></tr>
+      <tr><td>Chạy trên Edge</td><td>Cần Accelerate</td><td>Có sẵn</td></tr>
+    </table>
+    <div class="key">Trên Edge chỉ dùng được <mark>driver gọi qua HTTP</mark> (Neon, PlanetScale, Turso). Driver TCP như <code>pg</code> chỉ chạy ở Node runtime.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.3</div><div class="q">Waterfall là gì?</div><div class="q">Khi nào nên stream?</div></div>
+  <div class="body">
+    <h3>Song song, preload, streaming</h3>
+<pre><span class="c">// Sai: tuần tự, tổng = 1s + 1s</span>
+<span class="y">const</span> user = <span class="y">await</span> getUser();
+<span class="y">const</span> stats = <span class="y">await</span> getStats();
+
+<span class="c">// Đúng: song song, tổng = bằng request chậm nhất</span>
+<span class="y">const</span> [user, stats] = <span class="y">await</span> <span class="g">Promise.all</span>([
+  getUser(), getStats(),
+]);</pre>
+    <ul>
+      <li><mark class="p">Waterfall</mark>: <code>await</code> lần lượt các request không phụ thuộc nhau làm thời gian cộng dồn. <mark class="g">Không phụ thuộc thì luôn chạy song song.</mark></li>
+      <li>Chỉ tuần tự khi có phụ thuộc thật: cần <code>user.id</code> mới gọi được <code>getOrders</code>.</li>
+      <li><b>Preload</b>: gọi sớm ở layout (không <code>await</code>), component con <code>await</code> lại cùng request, Next dedupe nên chỉ gọi mạng một lần.</li>
+      <li>Mỗi <code>&lt;Suspense&gt;</code> xong độc lập và stream dần. React 19 <code>use(promise)</code> cho phép bắt đầu nhiều promise cùng lúc.</li>
+      <li>Dữ liệu nhanh (&lt;100 ms) thì render một lần là đủ. <mark>Stream khi phần đó chậm (&gt;500 ms).</mark></li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">4.4</div><div class="q">Truyền nguyên object user xuống client có sao?</div><div class="q"><code>NEXT_PUBLIC_</code> nghĩa là gì?</div></div>
+  <div class="body">
+    <h3>Dữ liệu nhạy cảm</h3>
+<pre><span class="c">// lib/db.ts</span>
+<span class="y">import</span> <span class="g">"server-only"</span>;          <span class="c">// client lỡ import → lỗi build</span>
+
+<span class="y">const</span> user = <span class="y">await</span> db.user.findUnique({
+  where: { id },
+  select: { id: <span class="g">true</span>, name: <span class="g">true</span> },   <span class="c">// DTO: chỉ field cần</span>
+});</pre>
+    <ul>
+      <li><mark class="p">Mọi props truyền vào Client Component đều nằm trong HTML/JS gửi xuống</mark>, xem được bằng DevTools. Chỉ truyền <mark class="g">DTO đã lọc field</mark>, không truyền object DB nguyên vẹn.</li>
+      <li>Biến <code>NEXT_PUBLIC_*</code> <mark>bị chèn thẳng vào bundle</mark>: chỉ dùng cho cấu hình công khai. Secret để tên thường, chỉ server đọc.</li>
+      <li><mark class="b">taint API</mark> của React đánh dấu dữ liệu nhạy cảm: lỡ truyền qua ranh giới Server → Client thì báo lỗi.</li>
+    </ul>
+    <div class="warn"><mark class="p">Server Action vẫn là một endpoint public</mark>, ai cũng gọi được. Đầu mỗi action phải <b>kiểm tra quyền</b> và <b>validate input</b> (Zod), giống như API.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 4</h4>
+  <ol>
+    <li>Trang dashboard gọi 3 API độc lập, mỗi cái 800 ms: viết sao để mất khoảng 800 ms?</li>
+    <li>Ô tìm kiếm gợi ý theo từng ký tự gõ: fetch ở server hay client?</li>
+    <li>Đặt <code>NEXT_PUBLIC_STRIPE_SECRET</code> có vấn đề gì?</li>
+    <li>Server Action <code>deletePost(id)</code> thiếu bước gì nếu chỉ có một dòng <code>db.post.delete</code>?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<div class="chapter">
+  <div class="num">Chương 5</div>
+  <h2>Cache &amp; rendering</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Hiểu 4 lớp cache và cách làm mới</li><li>Đặt ranh giới Server/Client đúng chỗ</li><li>Chọn Node.js hay Edge cho từng route</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>memoization · data cache · route cache</li><li>revalidatePath · revalidateTag · tags</li><li>"use client" · "use server" · Suspense · runtime</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.1</div><div class="q">Bốn lớp cache?</div><div class="q">Next 15 đổi gì về <code>fetch</code>?</div></div>
+  <div class="body">
+    <h3>Bốn lớp cache</h3>
+    <table>
+      <tr><th>Lớp</th><th>Lưu gì, ở đâu</th><th>Sống bao lâu</th></tr>
+      <tr><td><b>Request Memoization</b></td><td>Kết quả <code>fetch</code> trùng, trên server</td><td>Một lần render</td></tr>
+      <tr><td><b>Data Cache</b></td><td>Dữ liệu fetch, trên server</td><td>Qua nhiều request, đến khi revalidate</td></tr>
+      <tr><td><b>Full Route Cache</b></td><td>HTML + RSC payload đã render</td><td>Đến khi revalidate hoặc deploy</td></tr>
+      <tr><td><b>Router Cache</b></td><td>Trang đã xem, trên trình duyệt</td><td>Trong phiên dùng</td></tr>
+    </table>
+<pre><span class="y">await</span> fetch(url, { cache: <span class="g">"force-cache"</span> });  <span class="c">// opt-in</span>
+<span class="y">await</span> fetch(url, {
+  next: { revalidate: <span class="g">3600</span>, tags: [<span class="g">"posts"</span>] },
+});
+<span class="c">// dedupe truy vấn DB trong một lần render</span>
+<span class="y">const</span> getUser = <span class="g">cache</span>(<span class="y">async</span> (id) =&gt; db.user.find(id));</pre>
+    <ul>
+      <li><mark>Từ Next 15, <code>fetch</code> KHÔNG cache mặc định</mark>: phải bật bằng <code>force-cache</code> hoặc <code>revalidate</code>.</li>
+      <li>Truy vấn không phải <code>fetch</code> (DB) thì bọc <code>cache()</code> của React để dedupe trong một lần render.</li>
+    </ul>
+    <div class="warn">Dữ liệu riêng từng user mà lỡ cache thì <mark class="p">user này thấy dữ liệu của user khác</mark>. Dữ liệu theo user luôn <code>cache: "no-store"</code>.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.2</div><div class="q">Revalidate có render lại ngay không?</div><div class="q">Path hay tag?</div></div>
+  <div class="body">
+    <h3>Làm mới cache</h3>
+<pre><span class="g">"use server"</span>;
+<span class="y">export async function</span> updatePost(id: string, data: FormData) {
+  <span class="y">await</span> db.post.update(<span class="c">/* … */</span>);
+  revalidateTag(<span class="g">"posts"</span>);          <span class="c">// mọi fetch tag "posts"</span>
+  revalidatePath(<span class="g">`/posts/${id}`</span>);  <span class="c">// một trang</span>
+}</pre>
+    <ul>
+      <li><b>Theo thời gian</b> (<code>revalidate: N</code>) là <mark class="b">stale-while-revalidate</mark>: trả bản cũ ngay, tạo bản mới ở nền, <mark class="g">user không phải chờ</mark>.</li>
+      <li><b>Theo yêu cầu</b>: <code>revalidateTag</code>/<code>revalidatePath</code> <mark>chỉ đánh dấu cũ</mark>, request kế tiếp mới render lại.</li>
+      <li><code>revalidatePath</code> cần đường dẫn tuyệt đối. Route động: <code>revalidatePath("/products/[slug]", "page")</code>.</li>
+      <li><mark class="g"><code>revalidateTag</code> mịn hơn và xuyên route</mark>: một tag dùng ở nhiều trang, làm mới một lần là đồng bộ hết.</li>
+      <li>CMS gọi webhook vào Route Handler → <code>revalidateTag</code>: site tĩnh cập nhật ngay, không cần build lại.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.3</div><div class="q">Server Component không làm được gì?</div><div class="q">Ba cách dùng directive?</div></div>
+  <div class="body">
+    <h3>Server &amp; Client Component</h3>
+    <table>
+      <tr><th></th><th>Server (mặc định)</th><th>Client (<code>"use client"</code>)</th></tr>
+      <tr><td><code>async</code>, đọc DB, secret</td><td><mark>Có</mark></td><td>Không</td></tr>
+      <tr><td>Hook, onClick, <code>window</code></td><td>Không</td><td><mark>Có</mark></td></tr>
+      <tr><td>Vào bundle JS gửi xuống</td><td>Không</td><td>Có</td></tr>
+    </table>
+<pre><span class="c">// Server bọc Client, truyền Server xuống qua children</span>
+&lt;ClientTabs&gt;
+  &lt;ServerPostList /&gt;     <span class="c">{/* vẫn render ở server */}</span>
+&lt;/ClientTabs&gt;</pre>
+    <ul>
+      <li><code>"use client"</code> ở đầu file <mark>đánh dấu ranh giới</mark>: mọi thứ file đó import đều thành Client.</li>
+      <li><mark class="p">Client không import trực tiếp được Server Component</mark>: truyền qua <code>children</code> hoặc props.</li>
+      <li><mark class="g">Mặc định để Server, đẩy <code>"use client"</code> xuống càng sâu (component lá) càng tốt.</mark></li>
+      <li><code>"use client"</code> đầu file = file Client · <code>"use server"</code> đầu file = file chứa Server Action · <code>"use server"</code> trong hàm = hàm đó là Server Action.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.4</div><div class="q">Props Server → Client có giới hạn gì?</div><div class="q">Vì sao parent không nên await?</div></div>
+  <div class="body">
+    <h3>Boundary &amp; streaming</h3>
+<pre><span class="y">export default function</span> Page() {  <span class="c">// KHÔNG await</span>
+  <span class="y">return</span> (&lt;&gt;
+    &lt;Header /&gt;
+    &lt;Suspense fallback={&lt;Skeleton /&gt;}&gt;&lt;Reviews /&gt;&lt;/Suspense&gt;
+    &lt;Suspense fallback={&lt;Skeleton /&gt;}&gt;&lt;Related /&gt;&lt;/Suspense&gt;
+  &lt;/&gt;);
+}</pre>
+    <ul>
+      <li>Gửi khung trang và nội dung chính ngay, <mark>phần chậm bọc <code>&lt;Suspense&gt;</code> để stream sau</mark>: không còn màn hình trắng.</li>
+      <li><mark class="p">Parent <code>await</code> trước Suspense thì vẫn bị waterfall.</mark> Để mỗi component con tự <code>await</code>, chúng sẽ chạy song song.</li>
+      <li>Props từ Server sang Client <mark>phải serialize được</mark> (JSON, Date, Promise…). Hàm thường không truyền được, Server Action thì được.</li>
+      <li>Gói <code>server-only</code>/<code>client-only</code> báo lỗi build khi import sai môi trường.</li>
+      <li><code>loading.tsx</code> = Suspense bọc cả trang khi chuyển route. Bên trong vẫn thêm Suspense cho từng phần.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">5.5</div><div class="q">Node.js hay Edge?</div><div class="q">Chọn runtime ở đâu?</div></div>
+  <div class="body">
+    <h3>Node.js &amp; Edge runtime</h3>
+<pre><span class="y">export const</span> runtime = <span class="g">"edge"</span>;   <span class="c">// hoặc "nodejs" (mặc định)</span></pre>
+    <table>
+      <tr><th></th><th>Node.js</th><th>Edge</th></tr>
+      <tr><td>API có sẵn</td><td><mark>Đầy đủ</mark>: <code>fs</code>, native module, ORM qua TCP</td><td>Chỉ Web API chuẩn</td></tr>
+      <tr><td>Khởi động nguội</td><td>1–3 giây</td><td><mark>Vài mili giây</mark></td></tr>
+      <tr><td>Vị trí</td><td>Một vài region</td><td>Gần user khắp thế giới</td></tr>
+      <tr><td>Giới hạn</td><td>Ít</td><td>Bundle ~1 MB, giới hạn CPU</td></tr>
+      <tr><td>Hợp với</td><td>Tính toán nặng, DB, file</td><td>Kiểm tra auth, chuyển hướng, cá nhân hoá nhẹ</td></tr>
+    </table>
+    <div class="key"><mark class="g">Mặc định để Node.js.</mark> Chỉ chuyển Edge cho route nhỏ, cần nhanh, không đụng thư viện Node. Hybrid: Edge chặn và chuyển hướng, Node làm việc nặng.</div>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 5</h4>
+  <ol>
+    <li>Admin sửa bài viết, trang chủ vẫn hiện tiêu đề cũ: kiểm tra lớp cache nào, sửa bằng gì?</li>
+    <li>Nút "Thích" cần <code>onClick</code> trong một trang Server: tách thế nào cho bundle nhỏ nhất?</li>
+    <li>Vì sao không truyền được <code>onSave={() =&gt; …}</code> từ Server Component xuống Client?</li>
+    <li>Route xuất PDF dùng thư viện cần <code>fs</code>: đặt <code>runtime</code> gì?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 6 ================= -->
+<div class="chapter">
+  <div class="num">Chương 6</div>
+  <h2>Style &amp; tối ưu</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Chọn cách viết CSS hợp với Server Component</li><li>Tối ưu ảnh, font, script, bundle</li><li>Đo hiệu năng từ người dùng thật</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>Tailwind · CSS Modules · clsx</li><li>next/image · next/font · next/script · dynamic()</li><li>metadata · Web Vitals · Sentry · OpenTelemetry</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.1</div><div class="q">Global CSS import ở đâu?</div><div class="q">CSS-in-JS dùng được không?</div></div>
+  <div class="body">
+    <h3>Viết CSS</h3>
+    <table>
+      <tr><th>Cách</th><th>Khi nào</th></tr>
+      <tr><td><mark class="g">Tailwind v4</mark></td><td>Mặc định cho project mới: không phải đặt tên class, CSS thừa bị loại khi build</td></tr>
+      <tr><td>CSS Modules <code>.module.css</code></td><td>Style riêng một component, tên class tự sinh nên không đụng nhau</td></tr>
+      <tr><td>Global CSS</td><td>Reset, biến màu. <mark>Chỉ import một lần ở root layout</mark></td></tr>
+      <tr><td>Sass/SCSS</td><td>Codebase cũ đang dùng</td></tr>
+    </table>
+    <ul>
+      <li><mark class="p">Tránh CSS-in-JS chạy lúc runtime</mark> (styled-components, Emotion) với Server Component. Chọn loại sinh CSS lúc build: vanilla-extract, Panda, StyleX.</li>
+      <li>Ghép class có điều kiện bằng <code>clsx</code> + <code>tailwind-merge</code> (hàm <code>cn()</code>).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.2</div><div class="q"><code>&lt;Image&gt;</code> hơn <code>&lt;img&gt;</code> chỗ nào?</div><div class="q">strategy của script?</div></div>
+  <div class="body">
+    <h3>Ảnh, font, script</h3>
+<pre><span class="y">import</span> Image <span class="y">from</span> <span class="g">"next/image"</span>;
+<span class="y">import</span> { Inter } <span class="y">from</span> <span class="g">"next/font/google"</span>;
+<span class="y">const</span> inter = Inter({ subsets: [<span class="g">"latin", "vietnamese"</span>] });
+
+&lt;Image src=<span class="g">"/hero.jpg"</span> width={<span class="g">1200</span>} height={<span class="g">600</span>}
+  alt=<span class="g">"…"</span> priority /&gt;
+&lt;Script src=<span class="g">"/chat.js"</span> strategy=<span class="g">"lazyOnload"</span> /&gt;</pre>
+    <ul>
+      <li><mark class="g"><code>&lt;Image&gt;</code></mark> tự nén WebP/AVIF, đổi cỡ theo màn hình, lazy load, <mark>chống nhảy layout (CLS)</mark>: cần <code>width</code>/<code>height</code> hoặc <code>fill</code>. Ảnh đầu trang thêm <code>priority</code>.</li>
+      <li><code>next/font</code> tự host font, tải trước, không nhấp nháy chữ.</li>
+      <li><code>next/script</code>: <code>afterInteractive</code> (mặc định), <code>lazyOnload</code> cho pixel quảng cáo, chat.</li>
+      <li><code>public/</code> chứa file tĩnh không qua tối ưu: favicon, robots.txt, PDF. Video lớn hơn 5 MB đưa lên dịch vụ stream (Mux, Cloudflare Stream).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.3</div><div class="q">Lazy load component bằng gì?</div><div class="q">Metadata cho SEO?</div></div>
+  <div class="body">
+    <h3>Bundle &amp; metadata</h3>
+<pre><span class="y">const</span> Chart = dynamic(() =&gt; <span class="y">import</span>(<span class="g">"./Chart"</span>), { ssr: <span class="g">false</span> });
+
+<span class="y">export async function</span> generateMetadata({ params }) {
+  <span class="y">const</span> post = <span class="y">await</span> getPost((<span class="y">await</span> params).slug);  <span class="c">// dedupe</span>
+  <span class="y">return</span> { title: post.title, description: post.excerpt };
+}</pre>
+    <ul>
+      <li><mark><code>dynamic()</code> tách component nặng</mark> (chart, editor, map) khỏi bundle đầu. Chỉ dùng trong Client Component.</li>
+      <li><code>export const metadata</code> hoặc <code>generateMetadata</code> sinh <code>&lt;head&gt;</code>. Fetch trong metadata và page được dedupe.</li>
+      <li><mark class="g">Ưu tiên Server Component</mark> là cách giảm JS hiệu quả nhất.</li>
+      <li>Import đường dẫn con (<code>lodash/debounce</code>). Thư viện icon: bật <code>optimizePackageImports</code>.</li>
+    </ul>
+    <div class="warn">Mục tiêu <b>First Load JS &lt; 200 KB</b>, nhưng <mark class="p">đừng <code>dynamic()</code> mọi thứ</mark>: chia quá nhỏ sinh quá nhiều request.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">6.4</div><div class="q">Field data khác lab data?</div><div class="q">Công cụ theo dõi lỗi?</div></div>
+  <div class="body">
+    <h3>Monitoring</h3>
+    <ul>
+      <li><mark>Đo Web Vitals từ người dùng thật</mark> (field data) bằng <code>useReportWebVitals</code>. Quan trọng hơn Lighthouse (lab data) vì phản ánh máy và mạng thật.</li>
+      <li>Vercel Analytics + Speed Insights: lượt xem và Web Vitals, xem theo p50/p75/p95.</li>
+      <li><code>instrumentation.ts</code> + <mark class="b">OpenTelemetry</mark> (<code>@vercel/otel</code>): trace phân tán, tìm bước chậm.</li>
+      <li><mark class="g">Sentry</mark> bắt lỗi production: exception, promise bị reject, lỗi render.</li>
+      <li>Đặt <mark class="b">sampling rate</mark>: không cần trace 100% traffic, tiết kiệm chi phí.</li>
+    </ul>
+    <table>
+      <tr><th>Chỉ số</th><th>Đo gì</th><th>Đạt khi</th></tr>
+      <tr><td>LCP</td><td>Nội dung lớn nhất hiện ra</td><td>&lt; 2,5 s</td></tr>
+      <tr><td>INP</td><td>Độ trễ khi bấm, gõ</td><td>&lt; 200 ms</td></tr>
+      <tr><td>CLS</td><td>Mức nhảy layout</td><td>&lt; 0,1</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 6</h4>
+  <ol>
+    <li>Ảnh banner đầu trang làm LCP chậm: thêm thuộc tính gì cho <code>&lt;Image&gt;</code>?</li>
+    <li>Vì sao styled-components gây khó với Server Component?</li>
+    <li>Trình soạn thảo rich text 300 KB chỉ mở khi bấm "Sửa": tải thế nào?</li>
+    <li>Lighthouse 98 điểm nhưng user kêu chậm: nên đo thêm gì?</li>
+  </ol>
+</div>
+
+<!-- ================= CHƯƠNG 7 ================= -->
+<div class="chapter">
+  <div class="num">Chương 7</div>
+  <h2>Đưa lên production</h2>
+  <div class="goals">
+    <div><b>Học xong bạn sẽ</b><ul><li>Cấu hình TS, lint, biến môi trường an toàn</li><li>Test component, Server Action, luồng E2E</li><li>Rà checklist và chọn nơi deploy</li></ul></div>
+    <div><b>Từ khoá</b><ul><li>NEXT_PUBLIC_ · Zod · t3-env</li><li>Vitest · RTL · Playwright · MSW</li><li>standalone · export · Vercel · Docker</li></ul></div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">7.1</div><div class="q">Đổi <code>NEXT_PUBLIC_</code> cần làm gì?</div><div class="q">Env type-safe?</div></div>
+  <div class="body">
+    <h3>TypeScript, lint, biến môi trường</h3>
+<pre><span class="y">export const</span> env = createEnv({  <span class="c">// @t3-oss/env-nextjs</span>
+  server: { DATABASE_URL: z.string().url() },
+  client: { NEXT_PUBLIC_API_URL: z.string().url() },
+  runtimeEnv: process.env,
+});  <span class="c">// thiếu, sai → build lỗi</span></pre>
+    <ul>
+      <li><mark><code>NEXT_PUBLIC_*</code> được chèn vào bundle lúc build</mark>: <mark class="p">đổi giá trị phải build lại</mark>. Cần cấu hình đổi lúc chạy thì lấy qua API.</li>
+      <li>TS: bật <code>strict</code>. <code>next build</code> có chạy kiểm tra kiểu. Next tự sinh kiểu cho route.</li>
+      <li>ESLint với <code>next/core-web-vitals</code>: bắt dùng <code>&lt;img&gt;</code>, <code>&lt;a&gt;</code> thay vì <code>&lt;Image&gt;</code>, <code>&lt;Link&gt;</code>.</li>
+      <li><mark class="g">Validate env bằng Zod</mark> hoặc <code>@t3-oss/env-nextjs</code>: tách biến server/client, thiếu biến thì build hỏng sớm.</li>
+      <li>MDX có sẵn qua <code>@next/mdx</code>. Site nhiều nội dung thêm Contentlayer, Velite.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">7.2</div><div class="q">Test Server Component async thế nào?</div><div class="q">Mock fetch bằng gì?</div></div>
+  <div class="body">
+    <h3>Testing</h3>
+    <table>
+      <tr><th>Cần test</th><th>Công cụ, cách làm</th></tr>
+      <tr><td>Hàm, logic</td><td>Vitest</td></tr>
+      <tr><td>Client Component</td><td>Vitest + React Testing Library: render, click, kiểm tra UI</td></tr>
+      <tr><td>Server Component <code>async</code></td><td><mark class="p">Chưa có công cụ chính thức</mark>: test logic tách riêng, hoặc <code>renderToString</code></td></tr>
+      <tr><td>Server Action</td><td>Gọi thẳng hàm với <code>FormData</code> giả, kiểm tra validate và kết quả</td></tr>
+      <tr><td>Luồng thật</td><td><mark class="g">Playwright</mark>: đăng nhập, thanh toán</td></tr>
+      <tr><td>Mock API</td><td><mark class="b">MSW</mark> chặn <code>fetch</code> ở tầng mạng</td></tr>
+    </table>
+    <div class="key">Theo <mark>kim tự tháp test</mark>: nhiều unit test, ít E2E. <mark class="g">Đưa logic ra hàm thuần</mark> thì Server Component còn lại rất mỏng, ít cần test.</div>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">7.3</div><div class="q">Năm nhóm cần rà?</div></div>
+  <div class="body">
+    <h3>Checklist production</h3>
+    <table>
+      <tr><th>Nhóm</th><th>Việc chính</th></tr>
+      <tr><td><b>Hiệu năng</b></td><td>First Load JS &lt; 200 KB · mọi <code>&lt;img&gt;</code> thành <code>&lt;Image&gt;</code> · đạt LCP, INP, CLS</td></tr>
+      <tr><td><b>Bảo mật</b></td><td><mark>Secret trong env, không hardcode</mark> · header CSP, <code>X-Frame-Options</code>, HSTS · cookie <code>httpOnly</code> + <code>secure</code></td></tr>
+      <tr><td><b>SEO</b></td><td>Metadata riêng từng trang · JSON-LD · <code>sitemap.ts</code>, <code>robots.ts</code></td></tr>
+      <tr><td><b>Tiếp cận (a11y)</b></td><td>HTML đúng ngữ nghĩa · form có label · tương phản ≥ 4,5:1</td></tr>
+      <tr><td><b>Xử lý lỗi</b></td><td><code>error.tsx</code>, <code>not-found.tsx</code> · <mark class="p">API không trả chi tiết lỗi nội bộ</mark></td></tr>
+    </table>
+    <p>Bản đầy đủ ở Phụ lục B, in ra tích trước mỗi lần deploy.</p>
+  </div>
+</div>
+
+<div class="lesson">
+  <div class="cue"><div class="no">7.4</div><div class="q">Ba chế độ <code>output</code>?</div><div class="q">Static export mất gì?</div></div>
+  <div class="body">
+    <h3>Deployment</h3>
+<pre><span class="c">// next.config.ts</span>
+<span class="y">export default</span> { output: <span class="g">"standalone"</span> };  <span class="c">// tự host</span></pre>
+    <table>
+      <tr><th><code>output</code></th><th>Deploy lên</th><th>Lưu ý</th></tr>
+      <tr><td>(mặc định)</td><td><mark class="g">Vercel</mark>, Netlify, Amplify</td><td>Không cần cấu hình, đủ tính năng nhất trên Vercel</td></tr>
+      <tr><td><code>standalone</code></td><td>Node, Docker, VPS + Nginx</td><td>Tự lo SSL, CDN, scale, cache ISR</td></tr>
+      <tr><td><code>export</code></td><td>Host tĩnh bất kỳ</td><td><mark class="p">Mất SSR, Server Action, API, middleware, ISR</mark></td></tr>
+    </table>
+    <ul>
+      <li>Cloudflare Pages: chạy ở edge, gói miễn phí rộng. AWS Amplify: hợp khi đã dùng hệ AWS.</li>
+      <li><code>export</code> chỉ hợp blog, docs, portfolio.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review">
+  <h4>Tự kiểm tra · Chương 7</h4>
+  <ol>
+    <li>Đổi <code>NEXT_PUBLIC_API_URL</code> trên server rồi restart, app vẫn gọi URL cũ: vì sao?</li>
+    <li>Viết test cho Server Action <code>createPost</code> khi tiêu đề rỗng.</li>
+    <li>Công ty bắt buộc chạy trên Kubernetes nội bộ: chọn <code>output</code> nào?</li>
+    <li>Site docs muốn host trên GitHub Pages: những tính năng nào không dùng được?</li>
+  </ol>
+</div>
+
+<!-- ================= PHỤ LỤC A ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục A · tra nhanh khi code</small>Cheat sheet</div>
+  <div class="cheat">
+    <div class="grp"><h4>File đặc biệt trong app/</h4><table>
+      <tr><td><code>page.tsx</code></td><td>UI của route</td></tr>
+      <tr><td><code>layout.tsx</code></td><td>Khung giữ nguyên</td></tr>
+      <tr><td><code>template.tsx</code></td><td>Khung mount lại</td></tr>
+      <tr><td><code>loading.tsx</code></td><td>Suspense cả trang</td></tr>
+      <tr><td><code>error.tsx</code></td><td>Bắt lỗi (Client)</td></tr>
+      <tr><td><code>not-found.tsx</code></td><td>Trang 404</td></tr>
+      <tr><td><code>route.ts</code></td><td>API endpoint</td></tr>
+      <tr><td><code>middleware.ts</code></td><td>Chạy trước route (Next 16: <code>proxy.ts</code>)</td></tr></table></div>
+    <div class="grp"><h4>Tên thư mục</h4><table>
+      <tr><td><code>[id]</code></td><td>Tham số động</td></tr>
+      <tr><td><code>[...slug]</code></td><td>Bắt nhiều đoạn</td></tr>
+      <tr><td><code>[[...slug]]</code></td><td>Bắt cả 0 đoạn</td></tr>
+      <tr><td><code>(group)</code></td><td>Gom, không vào URL</td></tr>
+      <tr><td><code>@slot</code></td><td>Parallel route</td></tr>
+      <tr><td><code>(.)x</code> <code>(..)x</code></td><td>Intercepting route</td></tr>
+      <tr><td><code>_lib</code></td><td>Private, không thành route</td></tr></table></div>
+    <div class="grp wide"><h4>Cache &amp; render</h4><table>
+      <tr><td><code>fetch(url)</code></td><td>Không cache (Next 15+)</td></tr>
+      <tr><td><code>fetch(url, { cache: "force-cache" })</code></td><td>Cache đến khi revalidate</td></tr>
+      <tr><td><code>fetch(url, { next: { revalidate: 60, tags: ["x"] } })</code></td><td>ISR 60 giây, gắn tag</td></tr>
+      <tr><td><code>revalidateTag("x")</code> · <code>revalidatePath("/p")</code></td><td>Đánh dấu cũ theo tag / đường dẫn</td></tr>
+      <tr><td><code>export const dynamic = "force-static" | "force-dynamic"</code></td><td>Ép kiểu render cả route</td></tr>
+      <tr><td><code>export const revalidate = 3600</code> · <code>runtime = "edge"</code></td><td>ISR cả route · chọn runtime</td></tr></table></div>
+    <div class="grp"><h4>Hàm từ next/*</h4><table>
+      <tr><td><code>cookies()</code> <code>headers()</code></td><td>Đọc request (await)</td></tr>
+      <tr><td><code>redirect()</code> <code>notFound()</code></td><td>Chuyển hướng, 404</td></tr>
+      <tr><td><code>useRouter()</code> <code>usePathname()</code></td><td>Điều hướng (Client)</td></tr>
+      <tr><td><code>useParams()</code> <code>useSearchParams()</code></td><td>Đọc URL (Client)</td></tr>
+      <tr><td><code>dynamic()</code></td><td>Lazy load component</td></tr></table></div>
+    <div class="grp"><h4>Directive &amp; gói</h4><table>
+      <tr><td><code>"use client"</code></td><td>File là Client</td></tr>
+      <tr><td><code>"use server"</code></td><td>Server Action</td></tr>
+      <tr><td><code>import "server-only"</code></td><td>Cấm client import</td></tr>
+      <tr><td><code>NEXT_PUBLIC_*</code></td><td>Env lộ ra client</td></tr>
+      <tr><td><code>useActionState</code></td><td>Trạng thái form action</td></tr></table></div>
+  </div>
+</section>
+
+<!-- ================= PHỤ LỤC B ================= -->
+<section class="page">
+  <div class="section-title"><small>phụ lục B · in ra, tích trước mỗi lần deploy</small>Checklist production</div>
+  <table>
+    <tr><th style="width:5%">☐</th><th style="width:20%">Nhóm</th><th>Việc cần kiểm</th></tr>
+    <tr><td>☐</td><td>Hiệu năng</td><td><code>next build</code>: First Load JS mỗi route dưới 200 KB</td></tr>
+    <tr><td>☐</td><td>Hiệu năng</td><td>Không còn <code>&lt;img&gt;</code>, ảnh đầu trang có <code>priority</code></td></tr>
+    <tr><td>☐</td><td>Hiệu năng</td><td>Font qua <code>next/font</code>, script bên thứ ba có <code>strategy</code></td></tr>
+    <tr><td>☐</td><td>Hiệu năng</td><td>Không có waterfall: request độc lập dùng <code>Promise.all</code> hoặc Suspense</td></tr>
+    <tr><td>☐</td><td>Cache</td><td>Dữ liệu theo user không bị cache chung</td></tr>
+    <tr><td>☐</td><td>Cache</td><td>Mỗi mutation gọi <code>revalidateTag</code>/<code>revalidatePath</code> đúng chỗ</td></tr>
+    <tr><td>☐</td><td>Bảo mật</td><td>Không secret nào có tiền tố <code>NEXT_PUBLIC_</code>, không hardcode</td></tr>
+    <tr><td>☐</td><td>Bảo mật</td><td>Mọi Server Action, Route Handler kiểm tra quyền và validate input</td></tr>
+    <tr><td>☐</td><td>Bảo mật</td><td>Props xuống Client chỉ là DTO; file DB có <code>import "server-only"</code></td></tr>
+    <tr><td>☐</td><td>Bảo mật</td><td>Header CSP, HSTS, <code>X-Frame-Options</code>; cookie <code>httpOnly</code> + <code>secure</code> + <code>sameSite</code></td></tr>
+    <tr><td>☐</td><td>SEO</td><td>Mỗi trang có title, description riêng; Open Graph image</td></tr>
+    <tr><td>☐</td><td>SEO</td><td>Có <code>sitemap.ts</code>, <code>robots.ts</code>, JSON-LD cho trang chính</td></tr>
+    <tr><td>☐</td><td>a11y</td><td>HTML đúng ngữ nghĩa, form có label, ảnh có <code>alt</code>, tương phản ≥ 4,5:1</td></tr>
+    <tr><td>☐</td><td>Lỗi</td><td>Có <code>error.tsx</code>, <code>global-error.tsx</code>, <code>not-found.tsx</code></td></tr>
+    <tr><td>☐</td><td>Lỗi</td><td>Response lỗi không lộ stack trace, câu SQL</td></tr>
+    <tr><td>☐</td><td>Theo dõi</td><td>Sentry hoặc tương đương đã bật; đo Web Vitals từ user thật</td></tr>
+    <tr><td>☐</td><td>Cấu hình</td><td>Env được validate lúc build; <code>tsc --noEmit</code> và lint xanh</td></tr>
+    <tr><td>☐</td><td>Test</td><td>Unit test xanh; E2E cho đăng nhập và luồng chính</td></tr>
+  </table>
+
+  <div class="box" style="margin-top:5mm; background:#f6f3ea; border-left:4px solid #9a917c; font-size:8.8pt;">
+    <b>Về cách trình bày:</b> sổ tay dùng cùng khuôn với các sổ Git, JavaScript, TypeScript, React: ghi chú Cornell, mở chương bằng mục tiêu, kết chương bằng câu hỏi tự kiểm tra, phụ lục tra cứu nhanh. Nội dung tóm từ chuỗi bài Next.js trên site (viết theo Next.js 15). Next.js 16 có một số thay đổi như <code>middleware.ts</code> → <code>proxy.ts</code>: đối chiếu docs chính thức khi dùng bản mới.
+  </div>
+</section>
+
+<!-- ================= TRANG GHI CHÚ ================= -->
+<section class="page">
+  <div class="section-title"><small>của riêng bạn</small>Ghi chú của tôi</div>
+  <div style="height:205mm; background: repeating-linear-gradient(transparent 0 9mm, #d9d1bd 9mm calc(9mm + 1px));"></div>
+</section>
+
+</body>
+</html>
