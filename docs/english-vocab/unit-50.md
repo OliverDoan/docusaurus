@@ -34,6 +34,14 @@ Từ đài thiên văn trên Trái Đất, cô ấy ngắm Mặt Trăng, các v�
 | 23 | **object** *(n)* | /ˈɒbdʒɪkt/ | vật thể | Scientists saw a strange **object** in the sky. |
 | 24 | **freeze** *(v)* | /friːz/ | đóng băng | Water **freezes** quickly in space. |
 
+## Chuyện chêm
+
+Bạn gái tôi mê thiên văn từ bé. Đêm nào trời trong, cô ấy cũng chỉ cho tôi từng **star**, từng **cluster** sao, và dải **galaxy** mờ như sữa. Cô ấy bảo **earth** chỉ là một hạt bụi, **moon** thì nhỏ hơn nữa, còn **planet** nào cũng có câu chuyện riêng.
+
+Tháng trước có nguyệt thực, một hiện tượng **lunar** hiếm, kèm mưa sao băng **stellar** rất đẹp. Cô ấy xem bản đồ để biết **direction**, rủ tôi lên **observatory** trên núi. Ở đó trưng bày mô hình **spacecraft**, ai cũng mơ được bay vào **space** và **travel** giữa các vì sao.
+
+Hai đứa bàn về **life** và **death** của các ngôi sao, về hành tinh nào **liveable**, có **alien** hay không. Cô ấy **amaze** tôi bằng một sự thật **mind-blowing**: ngôi sao ta thấy **shine** đêm nay có khi đã **explode** từ lâu. Chúng ta làm từ **dust** của các vì sao, mỗi **object** trên trời đều là họ hàng xa. Tôi nghe say mê, quên cả gió núi lạnh đến mức muốn **freeze**.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

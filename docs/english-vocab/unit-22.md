@@ -34,6 +34,14 @@ Cầm tấm bản đồ, nhóm bạn đi dọc bờ biển ngắm vịnh và đ�
 | 23 | **wildlife** *(n)* | /ˈwaɪldlaɪf/ | động vật hoang dã | The park is full of **wildlife**. |
 | 24 | **surprisingly** *(adv)* | /səˈpraɪzɪŋli/ | một cách đáng ngạc nhiên | **Surprisingly**, the trip wasn't expensive at all. |
 
+## Chuyện chêm
+
+Cầm tấm **map** in sẵn, nhóm chúng tôi đi dọc **coast** miền Trung. Trước mặt là cả một **bay** xanh ngắt, lấp ló những **island** nhỏ và **cliff** dựng đứng. **Scenery** **gorgeous** đến mức bạn gái tôi bảo đây đúng là một **wonder**. Biển **surround** cả ba phía, đứa thì nằm **sunbathe**, đứa thuê cần đi **fishing**.
+
+Hôm sau cả nhóm rời biển lên **mountain**, băng qua **forest** để tìm **waterfall**. Sau thác là một **cave** sâu hun hút, bên dưới là một **lake** nước xanh lục. Đường đi **rough**, phải vịn từng thân **bamboo** mà leo, nước suối **icy** đến tê cả chân.
+
+Trong hang tối om, tôi bật **lighter** soi đường thì thấy một con **spider** to bằng bàn tay. Ra khỏi hang, chúng tôi ghé một **sanctuary** chuyên cứu hộ **wildlife**. Hành trình vất vả vậy mà **surprisingly** chẳng ai than mệt.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

@@ -34,6 +34,14 @@ Cô ấy trồng một khu vườn nhỏ, cùng người yêu thu hoạch rau, t
 | 23 | **pickle** *(v)* | /ˈpɪkl/ | muối chua | Grandma **pickles** cabbage every winter. |
 | 24 | **spoil** *(v)* | /spɔɪl/ | làm hỏng, bị hỏng | Fresh fruit **spoils** quickly in hot weather. |
 
+## Chuyện chêm
+
+Bạn gái tôi thuê một mảnh đất nhỏ sau nhà để **plant** rau. Chỉ một tuần, những **sprout** xanh đã nhú lên, và tháng sau hai đứa đã được **harvest** mẻ đầu tiên: **cabbage** cuộn chặt, **lettuce** non, vài củ **onion** và một rổ **cucumber**. Góc vườn có luống **herb** đủ loại, thơm nhất là **basil**.
+
+Dưới gốc cây ẩm, cô ấy còn trồng thử **mushroom**, cạnh chậu **olive** mang từ Ý về. Trái cây thì có **grapefruit** Diễn, **mandarin** chín vàng và cây **kumquat** chưng Tết, quả nào cũng **sour** đến nhăn mặt.
+
+Cuối tuần, hai đứa ra chợ mua **durian**, **jackfruit** và **mangosteen**. Măng cụt thì **juicy**, còn bạn gái tôi thích nhất loại bưởi **seedless**. Tôi cắt từng **slice** mít xếp vào **bowl**, còn dưa chuột thừa thì đem **pickle** cho khỏi **spoil**.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

@@ -34,6 +34,14 @@ Sáng nào anh ấy cũng ngủ quên dù báo thức kêu, vội chải tóc đ
 | 23 | **become** *(v)* | /bɪˈkʌm/ | trở nên, trở thành | Getting up early has **become** a habit. |
 | 24 | **comb** *(v)* | /kəʊm/ | chải (tóc) | He **combs** his hair several times a day to look good. |
 
+## Chuyện chêm
+
+Sáng nào **alarm** cũng kêu, và sáng nào tôi cũng **oversleep**. **Routine** của tôi ngày nào cũng **same**: dậy muộn, chạy đi làm, về nhà, rồi lại **repeat**. **Boredom** ngấm dần vào từng ngày.
+
+Cuối tuần thì đến **housework**. Tôi cầm **broom** quét nhà, **dust** **float** lơ lửng trong nắng. Bồn rửa đầy bát **dirty**, **dish** chồng cao như núi, tôi **wash** mãi không hết. Bạn gái tôi đến chơi, nhìn đống **mess** rồi lắc đầu, tự tay sắp xếp lại cho có **order**, gấp quần áo **perfectly**.
+
+Công ty thì **workload** ngập đầu, tôi phải **reschedule** cả lịch hẹn với cô ấy. Cô ấy khuyên tôi **reduce** việc làm thêm, ít nhất **midday** phải nghỉ ăn trưa đàng hoàng. Giờ tôi có lịch dọn nhà **weekly**, tối **return** về sớm hơn. Cuộc sống dần **become** dễ thở, sáng ra còn kịp **comb** tóc cho tử tế.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

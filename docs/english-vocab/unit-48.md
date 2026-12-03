@@ -34,6 +34,14 @@ Người dân đi bỏ phiếu chọn lãnh đạo, chính phủ họp hội ngh
 | 23 | **uninterested** *(adj)* | /ʌnˈɪntrəstɪd/ | không quan tâm, thờ ơ | Many young people are **uninterested** in politics. |
 | 24 | **nationality** *(n)* | /ˌnæʃəˈnæləti/ | quốc tịch | What is your **nationality**? |
 
+## Chuyện chêm
+
+Khu phố tôi sắp mở đường, người dân gửi **request** lên phường, có người còn **demand** phải bồi thường cao hơn. Ông tổ trưởng không **agree**, bảo luật không **allow** như vậy. **Decision** cuối cùng thuộc về người có **power**, và mọi người đợi xem **leader** của phường nói gì.
+
+Cuối tuần có một **conference** lớn, nghe nói cả **president** hội đồng và vài **politician** cũng về dự. Đại diện **government** giải thích dự án là kế hoạch của **state**, không phải của một **party** nào. Hàng xóm giơ tay **vote**, đa số đồng ý **change** phương án cho **suitable** hơn với dân.
+
+Ông cụ đầu ngõ từng là **soldier**, một **patriot** đúng nghĩa, kể chuyện ngày **independence** cho bọn trẻ nghe. Với ông, **issue** nào cũng nhỏ so với **case** của cả nước, **goal** chung mới quan trọng. Bạn gái tôi vốn **uninterested** với chính trị, vậy mà ngồi nghe say sưa, còn hỏi ông về **nationality** của mấy người lính nước ngoài trong chuyện.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

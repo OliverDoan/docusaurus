@@ -34,6 +34,14 @@ Giờ cao điểm giao thông đông đúc, người ta bấm còi inh ỏi, m�
 | 23 | **fuel** *(n)* | /ˈfjuːəl/ | nhiên liệu | We're running out of **fuel**. |
 | 24 | **worse** *(adj)* | /wɜːs/ | tệ hơn | Traffic gets **worse** every year. |
 
+## Chuyện chêm
+
+Sáu giờ chiều, **traffic** ở ngã tư **heavy** như mọi ngày. **Light** đỏ kéo dài ba phút, tôi cố **patient** nhưng càng chờ càng **annoyed**. Phía sau ai cũng **honk** inh ỏi, một **cyclist** len giữa dòng xe, **pedestrian** chẳng có chỗ qua đường, còn **passenger** trên xe buýt thì ngán ngẩm nhìn ra cửa sổ.
+
+Bạn gái tôi ngồi sau, nhắc tôi tránh cái **hole** to giữa đường. Xe một bác bị sụp bánh, tôi phải xuống **push** giúp. Đúng lúc đó, một gã chạy **fast** như bay, **pass** ẩu qua hàng xe, và lối lái **crazy** ấy gây ra **accident** chỉ vài giây sau.
+
+Mọi người **quickly** gọi cấp cứu, một **officer** có mặt ngay. Gã kia bị đo **speed** vượt quá ba mươi cây số và nhận **fine** rất nặng. Từ đó tôi lái **carefully** hơn hẳn, chở bạn gái về nhà **safely**, chỉ dừng ở **station** xăng để đổ thêm **fuel**. Kẹt xe mỗi năm một **worse**, nhưng lái ẩu thì còn tệ hơn nhiều.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

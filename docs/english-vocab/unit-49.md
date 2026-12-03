@@ -34,6 +34,14 @@ Thất nghiệp và gần như tuyệt vọng, anh ấy vay vốn mở công ty 
 | 23 | **percent** *(n)* | /pəˈsent/ | phần trăm | Sales went up by twenty **percent**. |
 | 24 | **financial** *(adj)* | /faɪˈnænʃl/ | (thuộc) tài chính | The start-up had serious **financial** problems. |
 
+## Chuyện chêm
+
+Năm ngoái, tôi rơi vào cảnh **unemployment** sau khi công ty cũ giải thể. Tôi quyết định mở một **start-up** nhỏ, vay **loan** ngân hàng, nhận **cheque** đầu tư từ bạn bè, có khoản phải **transfer** từ nước ngoài bằng **currency** khác.
+
+Tôi làm **research** suốt ba tháng, ra mắt **product** đầu tiên: giỏ quà đặc sản. **Customer** đầu tiên là chính bạn gái tôi. **Goods** dần bán chạy, tôi bắt đầu **trade** cả với khách **abroad**. Nhưng rồi một lô hàng hỏng, tôi thấy mọi thứ **hopeless**, tưởng không còn gì **possible** nữa.
+
+Bạn gái tôi bảo **situation** nào cũng **recover** được nếu bình tĩnh. Sau một buổi **discussion** dài và nghe **advice** của cô ấy, tôi tái cấu trúc **business**, học cách **manage** dòng tiền bài bản như một người **professional**. Giờ doanh thu **average** mỗi tháng tăng hai mươi **percent**, và lần đầu tiên tôi thấy yên tâm về chuyện **financial**.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

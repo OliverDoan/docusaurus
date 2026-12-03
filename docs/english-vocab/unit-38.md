@@ -34,6 +34,14 @@ Từ người lạ thành bạn thân, rồi thành người yêu — mối quan
 | 23 | **married** *(adj)* | /ˈmærid/ | đã kết hôn | They've been **married** for ten years. |
 | 24 | **divorce** *(n)* | /dɪˈvɔːs/ | ly hôn | Their **divorce** surprised everyone. |
 
+## Chuyện chêm
+
+Ngày đầu gặp nhau, bạn gái tôi chỉ là một **stranger** ở câu lạc bộ sách. Rồi hai đứa thành **buddy**, sau đó là **bestie**. **Friendship** ấy lớn lên nhờ chung **interest**: cùng mê sách cũ, cùng ghét dậy sớm. Tôi bắt đầu nghĩ cô ấy là **soulmate** của mình.
+
+Lúc đó tôi vẫn **single**, nhưng chẳng biết **flirt**. Mất ba tháng tôi mới dám rủ cô ấy đi **date** đầu tiên. **Relationship** bắt đầu từ một buổi tối **romantic** bên hồ, và **romance** cứ thế tự nhiên. Tôi thành **boyfriend**, cô ấy thành **girlfriend**, rồi thành **partner** của nhau.
+
+Cô ấy thích **cuddle** nhưng không **clingy**, cũng chẳng **needy**. Hai đứa luôn **honest** với nhau và cố **understand** nhau. Cũng có **argument**, có **mistake**, nhưng ai sai thì nhận. Bạn bè hỏi khi nào **married**, chúng tôi chỉ cười: cưới thì từ từ, quan trọng là không bao giờ phải nghĩ đến **divorce**.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

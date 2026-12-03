@@ -34,6 +34,14 @@ Lo lắng vì cân nặng và tình trạng sức khoẻ, một chàng trai bắ
 | 23 | **obviously** *(adv)* | /ˈɒbviəsli/ | rõ ràng | **Obviously**, he feels much healthier now. |
 | 24 | **unlikely** *(adj)* | /ʌnˈlaɪkli/ | khó xảy ra | People who exercise are **unlikely** to get sick often. |
 
+## Chuyện chêm
+
+Năm ngoái tôi bắt đầu lo cho **health** của mình, vì trước đó chẳng có chút **care** nào cho bản thân, **condition** tệ dần, **weight** tăng vọt. Tôi **anxious** mỗi lần bước lên cân, **embarrassed** khi mặc lại áo cũ không vừa. Thức khuya và đồ ăn nhanh đang **damage** cơ thể, và tôi muốn **prevent** trước khi quá muộn.
+
+Tôi bắt đầu **exercise** mỗi sáng, mơ có thân hình **muscular**. Không chỉ **body**, tôi chăm cả **mind**. Huấn luyện viên dạy tôi theo dõi **heartbeat**, giữ **blood** lưu thông, tập thở **mindful** để **brain** được nghỉ. Nhờ vậy cả ngày tôi đều **awake**, **remain** tập trung đến tối.
+
+Bạn gái tôi **curious** không biết tôi kiên trì được bao lâu. Ba tháng sau, kết quả **extraordinary**: giảm tám cân, **sight** đỡ mỏi, đi **dentist** khám định kỳ cũng được khen. Giờ tập luyện đã thành nếp, nên **obviously** chuyện bỏ cuộc là điều **unlikely**.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

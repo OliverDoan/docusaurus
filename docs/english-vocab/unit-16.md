@@ -34,6 +34,14 @@ Anh ấy đi chợ và vào bếp nấu một bữa tối thật ngon để mờ
 | 23 | **yummy** *(adj)* | /ˈjʌmi/ | ngon | "This is so **yummy**!" she said. |
 | 24 | **vegetarian** *(adj/n)* | /ˌvedʒəˈteəriən/ | người ăn chay; thuộc về ăn chay | Her best friend is a **vegetarian**. |
 
+## Chuyện chêm
+
+Tối nay tôi muốn nấu cho bạn gái tôi một bữa thật ngon. Ra chợ, tôi mua ít **beef**, một miếng **pork** và vài lát **bacon**. Kế hoạch là **boil** rau, **grill** thịt bò và **stir-fry** thịt lợn với hành. Xách túi **groceries** nặng trĩu về nhà, tôi bắt tay **prepare** ngay.
+
+Muốn **serve** đủ món nên tôi bật hết các họng **stove**. Món chính là **hotpot**, kèm một nồi **soup** nhỏ. Tôi lỡ tay thả cả nắm **chilli** nên nước lẩu **spicy** xé lưỡi, đành thêm chút đường cho **sweet** hơn. Thịt kho thì **savoury** nhưng hơi **oily**, miếng bò nướng lại hơi **dry**, chỉ có bacon là **crispy** đúng ý.
+
+Bảy giờ, **stomach** của bạn gái tôi đã réo, cô ấy bắt đầu **hangry** vì chờ lâu. May mà chén **sauce** chấm cứu cả bữa: cô ấy khen **yummy** liên tục. Lần sau tôi sẽ thử nấu một bữa **vegetarian** cho đổi vị.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

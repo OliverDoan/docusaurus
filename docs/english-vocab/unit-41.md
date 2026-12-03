@@ -34,6 +34,14 @@ Cô nàng nghiện mua sắm lượn khắp trung tâm thương mại mùa xả 
 | 23 | **cash** *(n)* | /kæʃ/ | tiền mặt | Do you pay by card or in **cash**? |
 | 24 | **gift** *(n)* | /ɡɪft/ | quà tặng | I bought a **gift** for my mum's birthday. |
 
+## Chuyện chêm
+
+Bạn gái tôi tự nhận mình là **shopaholic**, tháng nào cũng **overspend**. **Shopping** là thú vui số một của cô ấy. Cuối tuần, hai đứa lượn **mall**, cô ấy dừng ở từng **shelf**. Đang mùa **sale**, cả tầng treo biển **clearance**, **discount** tới bảy mươi phần trăm, món nào cũng như **bargain**.
+
+Về nhà, cô ấy lại **order** thêm vài món trên mạng. **Delivery** hôm sau đã tới, kèm **receipt** dài cả gang tay. Có món cô ấy **cancel** vì đổi ý, món thì phải **return**, món thì đem **exchange** vì hàng **damaged**.
+
+Nhưng cũng có lúc cô ấy săn được đồ **rare** và **unusual** ở chợ đồ cũ, như chiếc bình **ancient** mà giá lại **inexpensive**. Ông chủ chuyên hàng **wholesale**, là một **seller** rất vui tính, chỉ nhận **cash**. Cô ấy mua chiếc bình làm **gift** sinh nhật cho mẹ tôi.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

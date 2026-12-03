@@ -34,6 +34,14 @@ Cô ấy ăn mặc sang trọng, da rám nắng, tóc xoăn, có hình xăm nh�
 | 23 | **especially** *(adv)* | /ɪˈspeʃəli/ | đặc biệt là, nhất là | I love her style, **especially** her shoes. |
 | 24 | **politely** *(adv)* | /pəˈlaɪtli/ | một cách lịch sự | He **politely** said she looked lovely. |
 
+## Chuyện chêm
+
+Người ta thường nhìn **outside** trước tiên. Bạn gái tôi có **figure** khá **attractive** dù cô ấy tự thấy mình **ordinary**. Hồi cấp ba cô ấy chẳng **good-looking** gì, người **skinny** như que củi, giờ thì **slim** và hơi **curvy**, má còn **chubby** đáng yêu.
+
+**Skin** cô ấy **tanned** sau mùa hè, tóc **curly** tự nhiên. Tôi thì lười **shave** nên râu lởm chởm. Cô ấy có một **tattoo** nhỏ ở cổ tay và một cái **piercing** ở vành tai.
+
+Cô ấy biết cách **dress**: **wear** váy liền đơn giản mà trông rất **classy**. Phòng cô ấy lúc nào cũng **tidy**, còn phòng tôi thì **messy**, áo **dirty** vứt khắp nơi. Cô ấy hay **show** tôi cách phối đồ, **especially** trước khi đi gặp bố mẹ cô ấy. Cô ấy bảo hãy nhìn người **politely**, nhìn vào con người chứ đừng chỉ nhìn vẻ ngoài.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

@@ -34,6 +34,14 @@ Anh ấy đi xe máy theo đường tắt rồi lạc, đột nhiên động cơ
 | 23 | **charge** *(v)* | /tʃɑːdʒ/ | tính phí | How much did they **charge** you? |
 | 24 | **wheel** *(n)* | /wiːl/ | bánh xe | The front **wheel** is bent. |
 
+## Chuyện chêm
+
+Thứ Bảy, tôi chở bạn gái bằng **motorbike** về quê. Trên đường toàn **truck** chở hàng, qua sông còn phải đi **boat**. Bình xăng **full** từ sáng, xe lại được bảo dưỡng **regularly**, nên tôi tự tin lắm.
+
+Nghĩ mình **navigate** giỏi, tôi quyết định **turn** vào một **shortcut**. Nửa tiếng sau thì hai đứa **lost** giữa cánh đồng, đúng là một **nightmare**. **Suddenly**, **smoke** bốc lên từ **engine**, tôi bóp **brake** gấp, suýt **hit** một chiếc **bicycle** chở rơm và một chiếc **tricycle** bán kem.
+
+Một bác nông dân cho hai đứa **lift** ra thị trấn, nhất định không nhận **fare**. Ở **garage**, **mechanic** mất một tiếng để **fix** động cơ và **charge** ba trăm nghìn, tiện thay luôn cái **wheel** sau đã mòn.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

@@ -34,6 +34,14 @@ Một giải đấu cầu lông thu hút các vận động viên mạnh nhất,
 | 23 | **winner** *(n)* | /ˈwɪnə(r)/ | người thắng | The **winners** celebrated on the pitch. |
 | 24 | **loser** *(n)* | /ˈluːzə(r)/ | người thua | Even the **losers** got a big round of applause. |
 
+## Chuyện chêm
+
+Trường tôi tổ chức một **tournament** cầu lông lớn, như một **contest** chung cho cả thành phố. **Match** nào cũng kịch tính, ai cũng mong vào **final**. **Badminton** vốn là môn bạn gái tôi mê, cô ấy mang theo cả **racquet** riêng đến xem. Toàn **athlete** giỏi tham dự, có cả một **sportsman** từng đánh giải quốc gia, lẫn một **footballer** chuyển sang chơi cầu lông cho vui.
+
+Tay vợt **strong** nào cũng hạ người **weak** chỉ trong vài phút. Ai cũng **compete** hết sức, mỗi **competitor** đều có một nhóm **supporter** hò reo. Hai nhóm cổ động viên còn **argue** to tiếng về một quả cầu ra ngoài hay không.
+
+Sân bên cạnh, **team** bóng đá của trường đang tập. **Captain** gào khản giọng, **coach** bắt cả đội ở lại **practice** thêm một tiếng cho trận chung kết tuần sau. Còn bên cầu lông, **score** cuối là 21–19, đúng như bạn gái tôi đoán ai sẽ **win**. Người nâng **cup** là **winner** trẻ nhất giải, còn **loser** vẫn được cả sân vỗ tay.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

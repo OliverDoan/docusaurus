@@ -34,6 +34,14 @@ Sau một đêm như ác mộng, kiệt sức và mất nước, anh ấy phải
 | 23 | **speedy** *(adj)* | /ˈspiːdi/ | nhanh chóng | His friends wished him a **speedy** recovery. |
 | 24 | **fit** *(adj)* | /fɪt/ | khỏe mạnh | Now he is back to work and feeling **fit**. |
 
+## Chuyện chêm
+
+Đêm đó là một **nightmare** thật sự. Bụng tôi **painful** quặn thắt, nôn đến **exhausted**, người **dehydrated** vì **lose** quá nhiều nước. Bạn gái tôi gọi xe đưa tôi vào phòng **emergency**, và bác sĩ quyết định **admit** tôi ngay.
+
+Nằm giường bên là một **patient** lớn tuổi cũng bị ngộ độc. Bác sĩ **explain** rằng tôi bị nhiễm khuẩn đường ruột, đang **consider** có cần truyền thêm nước không. Tôi được cho đủ loại **medicine**: **pill** trắng, **capsule** đỏ, cả **painkiller** cho cơn đau. **Effect** đến rất nhanh, nửa tiếng sau tôi ngủ thiếp đi.
+
+Ra viện, bạn gái tôi ghé **pharmacy** mua thêm thuốc. **Chemist** đưa một **packet** men vi sinh, dặn uống để **remove** vi khuẩn xấu và **repair** đường ruột. Tôi **recover** **slowly**, ăn cháo cả tuần. Nhờ được chăm kỹ, quá trình hồi phục **speedy** hơn dự đoán, giờ tôi đã **fit** trở lại.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

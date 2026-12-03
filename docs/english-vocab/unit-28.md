@@ -34,6 +34,14 @@ Anh ấy lập thời gian biểu tập luyện cùng huấn luyện viên, ch�
 | 23 | **brave** *(adj)* | /breɪv/ | dũng cảm | You have to be **brave** to dive into deep water. |
 | 24 | **net** *(n)* | /net/ | lưới | The ball hit the **net** and fell back. |
 
+## Chuyện chêm
+
+Tôi quyết tâm **train** nghiêm túc, thuê hẳn một **trainer** lập **timetable** tập luyện. Anh ấy kiểm tra **form** và **ability** của tôi, bảo ở **age** này vẫn còn kịp. Sáng tôi **jogging** quanh hồ, chiều tập **running** nước rút, cuối tháng còn thử **racing** cùng nhóm chạy.
+
+Mục tiêu là **burn** mỡ bụng và **gain** cơ. Ngày nào cũng một trăm cái **push-up**, rồi **lift** tạ đến khi tay run. Trainer gọi tôi là **beast**, còn tôi thì suýt rơi **tear** vì mỏi.
+
+Cuối tuần, hai đứa đi **hiking** lên núi, hoặc **ride** xe đạp quanh hồ. Mùa hè thì **swimming** ở biển, thử **diving** ngắm san hô, còn bạn gái tôi chỉ dám **snorkel** trên mặt nước. Chúng tôi **paddle** kayak ra đảo, hôm sau học **sailing** trên thuyền buồm nhỏ. Tôi thấy mình **brave** nhất là lúc giúp ngư dân kéo **net** vào bờ.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

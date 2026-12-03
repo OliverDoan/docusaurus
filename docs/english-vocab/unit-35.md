@@ -34,6 +34,14 @@ Anh bạn mọt máy tính chê chiếc máy in cũ đã lỗi thời, liền c�
 | 23 | **lightning** *(n)* | /ˈlaɪtnɪŋ/ | tia chớp, sét; nhanh như chớp | The new phone charges at **lightning** speed. |
 | 24 | **future** *(n)* | /ˈfjuːtʃə(r)/ | tương lai | Robots will do more jobs in the **future**. |
 
+## Chuyện chêm
+
+Tôi tự nhận mình là một **nerd** chính hiệu, mê mọi thứ liên quan đến **technology**. Đồ **advanced** nào tôi cũng muốn thử, còn đồ **outdated** thì nhìn là ngứa mắt. Tôi thích máy móc **western** vì thiết kế đẹp, mua hẳn một chiếc TV **smart** **screen** to.
+
+Ở nhà bạn gái tôi có chiếc **printer** cũ, bấm **button** nào cũng kẹt giấy. Nó in sai **information** nên tôi bảo nó **totally** hỏng rồi. Thật ra tôi **extremely** muốn có cớ để nâng cấp: thay **hardware**, cài **software** mới.
+
+Tôi **install** driver mới, **delete** phần mềm cũ, chọn bản **support** hệ điều hành mới nhất rồi **update** toàn bộ. Tiện tay tôi **replace** luôn cục mực, **change** cài đặt mạng, **select** chế độ tiết kiệm **power**. Mọi thứ xong nhanh như **lightning**. Bạn gái tôi cười bảo cứ đà này thì trong **future** nhà toàn máy móc.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

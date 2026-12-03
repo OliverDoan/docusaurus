@@ -34,6 +34,14 @@ Một blogger đăng bài lên trang cá nhân, video bỗng lan truyền khắp
 | 23 | **chat** *(v)* | /tʃæt/ | trò chuyện, nhắn tin | We **chatted** online until midnight. |
 | 24 | **socially** *(adv)* | /ˈsəʊʃəli/ | mang tính xã hội, về mặt giao tiếp xã hội | Social media keeps us **socially** connected. |
 
+## Chuyện chêm
+
+Bạn gái tôi là một **user** chăm chỉ của mạng xã hội và còn là **blogger** nghiệp dư. Cô ấy có một **page** riêng và cả một **website** nhỏ. Sáng nào thức dậy cô ấy cũng lướt **feed**, **access** đủ mọi ứng dụng. Cô ấy **upload** ảnh món ăn, **download** ảnh mẫu về sửa, rồi viết một **post** kèm **status** dài.
+
+Một hôm, cô ấy **swipe** qua video nấu ăn của mình và thấy nó đã **viral**, thành cả một **trend**. Nhiều người bảo blog của cô ấy **reliable**, công thức nào cũng làm được. Video **attract** hàng nghìn lượt **attention**, các nhãn hàng bắt đầu gửi **advertisement**, chuyện viết blog bỗng thành **profitable**.
+
+Nhưng không phải **opinion** nào cũng dễ nghe. Có người vào **complain** rằng món ăn quá mặn, rồi còn **unfriend** cô ấy. Tôi bảo buồn vì chuyện ấy là **unnecessary**. Tối đó hai đứa tắt điện thoại, ngồi **chat** trực tiếp với nhau, sống **socially** theo kiểu cũ một bữa.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

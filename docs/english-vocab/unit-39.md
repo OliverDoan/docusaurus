@@ -34,6 +34,14 @@ Xa nhà, cô ấy thấy nhớ nhà, buồn chán và ẩm ương; may có ngư�
 | 23 | **serious** *(adj)* | /ˈsɪəriəs/ | nghiêm túc; nghiêm trọng | Are you **serious** about her? |
 | 24 | **laugh** *(v)* | /lɑːf/ | cười (thành tiếng) | His jokes made everyone **laugh**. |
 
+## Chuyện chêm
+
+Ai là **human** thì cũng có lúc yếu lòng. Năm đầu đi làm xa, bạn gái tôi có **feeling** lạ lẫm, **mood** thất thường, **moody** cả ngày. Cô ấy **confused** với công việc mới, có lúc **jealous** khi thấy bạn bè ở quê sum họp. Cô ấy **homesick** đến mức gọi về nhà mỗi tối.
+
+Những ngày **dull**, trời **gloomy**, **sadness** cứ bám lấy cô ấy. **Happiness** dường như ở đâu xa lắm, có tuần cô ấy gần như **depressed**. Rồi một hôm cô ấy **delighted** vì được về phép, nhưng lại phải **lie** với mẹ rằng mình ổn.
+
+Cô ấy bảo đó là **fault** của mình, và **ashamed** vì đã nói dối. Tôi **willing** bay vào thăm, cố tỏ ra **helpful**: nấu ăn, **feed** cô ấy đủ bữa, **pamper** cô ấy hết mức. Cô ấy **grateful** lắm, bảo chừng đó là **enough** rồi. Hôm tôi về, cô ấy đang **serious** dặn dò tôi đủ thứ thì bỗng phá lên **laugh** vì cái áo tôi mặc ngược.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

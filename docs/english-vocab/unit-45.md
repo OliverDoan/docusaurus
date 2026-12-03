@@ -34,6 +34,14 @@ Cuối tuần, hai người bạn thân rủ nhau đi cắm trại, nướng bá
 | 23 | **manicure** *(n)* | /ˈmænɪkjʊə(r)/ | làm móng tay | She treats herself to a **manicure** every month. |
 | 24 | **afford** *(v)* | /əˈfɔːd/ | có đủ tiền, đủ khả năng | I can't **afford** such an expensive hobby. |
 
+## Chuyện chêm
+
+Mỗi người một **hobby**, nhưng **pleasure** lớn nhất của hai đứa là cùng nhau **enjoy** cuối tuần. Bạn gái tôi chơi **chess** cực giỏi, môn **indoor** duy nhất tôi chịu thua. Cô ấy từng là **champion** của trường, đi thi cả **championship** cấp thành phố, đúng là một tay **ace**.
+
+Tháng trước, hai đứa đi **camping** ở ven hồ. **Stuff** mang theo nhiều đến mức chiếc xe chật cứng, nhưng **getaway** ngắn ấy rất đáng. Tối đến có buổi giao lưu **social** với mấy nhóm cắm trại khác, ai có khiếu **musical** thì đàn hát.
+
+Những **event** như vậy, hay một buổi **get-together** cuối tháng, giúp chúng tôi **connect** với bạn bè. Ngồi quanh lửa trại, mọi người bàn **news** thể thao rồi **confide** đủ chuyện. Bạn gái tôi khoe vừa học **sew** và **knit** khăn len, tuần sau sẽ **bake** bánh. Tôi đùa rằng cô ấy sẽ **destroy** căn bếp mất. Cô ấy bảo tiền **manicure** tháng này dồn hết vào mua len, vì không thể **afford** cả hai.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

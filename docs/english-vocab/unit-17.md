@@ -34,6 +34,14 @@ Sau một tối vui ở quán rượu, anh ấy tỉnh dậy với cơn say và 
 | 23 | **habit** *(n)* | /ˈhæbɪt/ | thói quen | Drinking water is a good **habit**. |
 | 24 | **litre** *(n)* | /ˈliːtə(r)/ | lít | Try to drink two **litres** of water a day. |
 
+## Chuyện chêm
+
+Tối thứ Sáu, nhóm bạn kéo tôi đi nhậu. Trên bàn đầy **beer**, vài ly **wine**, thêm mấy **shot** rượu mạnh. Hết **bottle** này lại mở chai khác, **glass** nào cũng đầy, bia thì ngâm nguyên một **bucket** đá. Thằng bạn cứ **pour** liên tục, cả bàn hô **cheers** không ngớt.
+
+Tôi vốn không giỏi chuyện **drinking**, mới vài ly đã **tipsy**. Sáng hôm sau tỉnh dậy với cơn **hangover** khủng khiếp, chỉ nhớ mang máng đường từ **pub** về nhà. Cổ họng khô khốc, tôi **thirsty** đến mức uống cạn cả bình nước.
+
+Bạn gái tôi làm cho tôi ly **smoothie** rau xanh, thay nước ngọt **sparkling** bằng nước lọc. Ly **coffee** quen thuộc cũng bị bỏ **cream**, tôi chỉ được **stir** chút mật ong. Cô ấy bắt tôi theo chế độ **detox** một tuần, tránh hẳn **alcohol**. Mấy ngày đầu thiếu **energy**, tôi thấy mình **useless** hẳn, nhưng dần dần cũng bỏ được **habit** cũ, mỗi ngày uống đủ hai **litre** nước.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

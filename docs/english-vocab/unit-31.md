@@ -34,6 +34,14 @@ Ban nhạc biểu diễn trực tiếp những giai điệu bắt tai, khán gi�
 | 23 | **remind** *(v)* | /rɪˈmaɪnd/ | gợi nhớ, nhắc nhở | This song **reminds** me of my first love. |
 | 24 | **cry** *(v)* | /kraɪ/ | khóc | She **cried** when she heard that song. |
 
+## Chuyện chêm
+
+Tối thứ Bảy, tôi rủ bạn gái đi nghe nhạc ở một quán nhỏ. Ban nhạc có một **musician** già và một **singer** trẻ, mỗi người một **style**. Người thổi **flute**, người chơi **guitar**, cậu em út thì đánh **drum**. **Instrument** nào họ cũng **play** thành thạo.
+
+Họ **perform** hoàn toàn **live**, không hề **record** sẵn. Bài nào cũng có **tune** dễ nghe, **lyrics** đơn giản mà **catchy**. Nửa đầu toàn bài **upbeat**, xen vài bản **classical** phối lại, thêm chút nhạc **electronic** cho trẻ trung. Có lúc tiếng trống **loud** quá, chủ quán phải vặn nhỏ **volume**.
+
+Đến bài cuối, cô ca sĩ hát **quietly** một bản ballad. Cả quán **clap** theo nhịp để **encourage** cô ấy. Nhưng bài hát lại **remind** bạn gái tôi chuyện cũ, và cô ấy lặng lẽ **cry** trên vai tôi.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

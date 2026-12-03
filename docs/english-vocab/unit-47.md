@@ -34,6 +34,14 @@ Tên trộm có súng đột nhập vào căn hộ, cảnh sát bắt giữ, cò
 | 23 | **law** *(n)* | /lɔː/ | luật pháp | Everyone must obey the **law**. |
 | 24 | **tax** *(n)* | /tæks/ | thuế | He went to prison for not paying **tax**. |
 
+## Chuyện chêm
+
+Tuần trước, có kẻ đột nhập định **steal** đồ ở căn hộ tầng dưới. Cảnh sát đến **arrest** hắn ngay trong đêm, nhưng vẫn phải **prove** hắn là thủ phạm mới tống được vào **prison**. Hàng xóm bảo hắn là **criminal** có tiếng, một **thief** chuyên nghiệp.
+
+Bạn gái tôi xem phim nhiều nên tưởng tượng hắn là một **outlaw** hay một **spy** gì đó. Thực tế, **policeman** kể rằng **guard** tòa nhà đã **stop** hắn ở cầu thang. Hắn từng vào **jail** hai lần, giờ lại thành **prisoner**, tay đeo **handcuffs** đi ra xe.
+
+Ở tòa, hắn bị tuyên **guilty**, dù luật sư cố tìm cách **defence**. May mà hắn không định **murder** hay **attack** ai, trong túi chỉ có khẩu **gun** nhựa. Vụ việc không quá **serious**, nhưng hắn từng **trick** nhiều người già rồi **blame** cho người khác. Trước **law** ai cũng như nhau, nghe đâu hắn còn nợ cả **tax** chưa đóng.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

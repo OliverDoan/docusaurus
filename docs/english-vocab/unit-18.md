@@ -34,6 +34,14 @@ Cô ấy học công thức bí mật của một đầu bếp để nấu món 
 | 23 | **hunger** *(n)* | /ˈhʌŋɡə(r)/ | cơn đói | He couldn't hide his **hunger**. |
 | 24 | **chopstick** *(n)* | /ˈtʃɒpstɪk/ | đũa | Can you use **chopsticks**? |
 
+## Chuyện chêm
+
+Bạn gái tôi vốn không giỏi **cooking**, nên cô ấy xin học một **chef** quen. Ông đưa cho cô ấy một **recipe** đặc trưng của **cuisine** miền Trung, dặn kỹ phải nêm **seasoning** sao cho dậy **flavour**. Lần đầu cô ấy nấu thì **plain** quá, lần sau lại **strong** đến mức tôi uống liền ba cốc nước.
+
+Lần thứ ba thì **delicious** thật sự, **tasty** đến mức tôi xin thêm bát. Nhưng cũng có lần **terrible**: miếng cá còn **raw** ở giữa, thịt gà **undercooked** nên phải đem **roast** lại. Đầu bếp dặn nên chọn đồ **fresh** thay vì đồ **frozen**, nhất là **seafood**, và vắt thêm **lemon** cho bớt tanh.
+
+Cô ấy học được cách **add** một thìa nước mắm vào phút cuối, đó chính là **secret** của cả món. Giờ tủ lạnh nhà tôi chẳng còn **leftovers**, hai đứa cũng thôi gọi **takeaway**. Mỗi khi **hunger** kéo tới, tôi chỉ việc cầm sẵn đôi **chopstick** ngồi chờ.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

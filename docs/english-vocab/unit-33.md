@@ -34,6 +34,14 @@ Một nữ diễn viên nổi tiếng bước qua cánh cổng mạ vàng tới 
 | 23 | **immigration** *(n)* | /ˌɪmɪˈɡreɪʃn/ | thủ tục nhập cảnh | It took an hour to get through **immigration**. |
 | 24 | **refuse** *(v)* | /rɪˈfjuːz/ | từ chối | He **refused** to answer the reporters. |
 
+## Chuyện chêm
+
+Ở sân bay, hai đứa tình cờ gặp một **celebrity**. Đó là một **star** thật sự: **actress** nổi tiếng, từng làm **model** cho nhiều hãng lớn. Bạn gái tôi bảo mình thật **lucky**, vì cô ấy xem mọi phim của chị ta, từ **comedy**, **drama** cho đến lồng tiếng **cartoon**. **Film** nào có chị ấy cô ấy cũng **interested**.
+
+Một đám **fan** ùa tới và **scream** ầm ĩ. Vài cô bé còn **copy** cả kiểu tóc của chị ấy. Nhóm **paparazzi** bám theo không rời, dù chị chỉ muốn giữ đời sống **private**. Chị bảo chuyện **personal** thì xin đừng hỏi.
+
+Chị đeo chiếc vòng **golden**, xách túi da **shiny**, cả bộ đồ **fancy** đến chói mắt. Nghe nói phần lớn thu nhập chị góp cho **charity**. Đến **gate**, chị **enter** khu vực **immigration** rồi nhẹ nhàng **refuse** chụp ảnh cùng ai nữa.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

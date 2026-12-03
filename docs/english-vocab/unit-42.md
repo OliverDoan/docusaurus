@@ -34,6 +34,14 @@ Cô ấy diện đồ thật sành điệu: túi xách, vòng tay bạc, kính r
 | 23 | **colourful** *(adj)* | /ˈkʌləfl/ | nhiều màu sắc | Kids love **colourful** T-shirts. |
 | 24 | **fur** *(n)* | /fɜː(r)/ | lông thú | Many brands no longer use real **fur**. |
 
+## Chuyện chêm
+
+Bạn gái tôi ăn mặc **well** có tiếng, lúc nào cũng **stylish** đến mức ai đi qua cũng **notice**. Hôm đi chơi, cô ấy chọn **trainer** trắng, nhưng ra biển thì đổi sang **flip-flop**, tối dạo phố lại mang **sandal** quai mảnh, không cần **sock**.
+
+Cổ tay cô ấy đeo **bracelet**, cổ đeo **necklace**, ngón áp út là chiếc **ring** tôi tặng. Cô ấy dị ứng **metal** rẻ tiền nên chỉ đeo đồ **silver**. Tôi thì đơn giản: đội **cap**, đi đám cưới thì thắt **tie** và cài **belt** cho chỉnh tề.
+
+Túi đồ đi chơi của cô ấy có đủ **hairband**, **hair dryer** mini và thỏi **lipstick**. Cô ấy **fasten** khóa chiếc **handbag**, bỏ đồ ăn vào **basket**, đeo **sunglasses** to bản. Trông cô ấy **colourful** như một bức tranh, chỉ có chiếc áo khoác **fur** giả là tôi cấm mang ra biển.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

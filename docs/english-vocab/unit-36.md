@@ -34,6 +34,14 @@ title: "Unit 36: Tính cách và cách nhìn người"
 | 23 | **develop** *(v)* | /dɪˈveləp/ | phát triển (tính cách, mối quan hệ) | Their friendship **developed** over the years. |
 | 24 | **result** *(n)* | /rɪˈzʌlt/ | kết quả | As a **result**, they became close friends. |
 
+## Chuyện chêm
+
+Mẹ tôi hay dặn đừng vội **judge** ai qua **attitude** lần đầu gặp. Ai cũng tưởng bạn gái tôi là **type** người **sociable**, đi đâu cũng đông bạn, chẳng bao giờ **lonely**. Cô ấy **funny**, **playful**, lúc nào cũng **joyful**, có hôm **hyper** đến mức cả nhà chóng mặt.
+
+Còn ông chú hàng xóm thì nổi tiếng **short-tempered**, mặt lúc nào cũng nhăn, chẳng **easy-going** chút nào. Ấy vậy mà ông rất **kind**, **warm-hearted**, ai nhờ gì cũng giúp, đúng kiểu một **pushover**. Ông chẳng hề **cruel** hay **rude** như lời đồn, chỉ hay **mad** khi ai vứt rác bừa trước cửa.
+
+Ông sống **neat** đến từng góc nhà, lại có cô con gái **girly** là một **enthusiast** đồ handmade. Phải **trust** nhau, rút ngắn **distance** thì tình làng nghĩa xóm mới **develop**. **Result** là giờ ông thành người hai đứa tôi quý nhất xóm.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

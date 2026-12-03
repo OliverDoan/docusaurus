@@ -34,6 +34,14 @@ Cô ấy mở tủ quần áo, lục từ áo mưa, áo khoác da, quần jeans 
 | 23 | **mend** *(v)* | /mend/ | vá, sửa | My grandma **mended** the hole in my shirt. |
 | 24 | **loose** *(adj)* | /luːs/ | rộng, lỏng | I prefer **loose** clothes in summer. |
 
+## Chuyện chêm
+
+Sáng Chủ nhật, bạn gái tôi mở **wardrobe**, lục tìm một **outfit** đi dã ngoại. Cô ấy lôi ra **raincoat**, **jacket**, **hoodie**, mấy chiếc **jeans**, cả **shorts** lẫn **underwear** để soạn vào vali.
+
+Cô ấy mê chất liệu tốt: áo khoác **leather**, váy **silk**, áo phông **cotton**. Áo nào cô ấy cũng kiểm tra từng **pocket**, từng **sleeve**, từng **collar**. Với cô ấy, **fashion** không phải chạy theo mốt: món **old-fashioned** phối khéo vẫn **eye-catching**. Cô ấy chọn chân váy có **pattern** kẻ ô cho **match** với áo len.
+
+Thử xong, cô ấy **unzip** váy, **undress** rồi treo lại gọn gàng. Chiếc áo sơ mi **tailor-made** cũ bị sứt chỉ ở tay, cô ấy ngồi **mend** lại. Còn chiếc áo len tôi tặng thì hơi **loose**, cô ấy bảo mặc rộng thế mới ấm.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

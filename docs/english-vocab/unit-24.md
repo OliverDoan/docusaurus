@@ -34,6 +34,14 @@ Từ một cơn cảm lạnh với ho và đau họng, cô ấy lo sợ mình m�
 | 23 | **drop** *(n)* | /drɒp/ | giọt (thuốc) | Put two **drops** in each eye. |
 | 24 | **ease** *(v)* | /iːz/ | làm dịu | This medicine will **ease** the pain. |
 
+## Chuyện chêm
+
+Tuần trước bạn gái tôi bị **ill**. Ban đầu chỉ là **cold** nhẹ, rồi chuyển thành **flu**. Cô ấy **cough** suốt đêm, **sore** cả **throat**, sáng dậy thêm **headache** và **ache** khắp người. Mỗi lần ho, **pain** lại nhói lên, **hurt** cả lồng ngực.
+
+Đọc mạng nhiều, cô ấy sinh ra **fear** rằng mình ốm **seriously**, mắc **disease** gì đó như **cancer** hay **diabetes**. Đêm ấy cô ấy đọc đủ thứ bài báo, từ bệnh tim đến **autism**, đọc gì cũng thấy giống mình. Cô ấy **suffer** thêm hai ngày nữa, tôi phải trấn an mãi rằng cảm cúm hoàn toàn **curable**.
+
+Lúc thái gừng nấu cháo, cô ấy còn **injure** ngón tay, **bleed** một vệt dài. Thế là tôi đưa cô ấy đi viện để **check** cả hai thứ. Bác sĩ kê **prescription** gồm siro ho và thuốc nhỏ mũi, mỗi lần hai **drop**, để **ease** cơn đau họng.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

@@ -34,6 +34,14 @@ Cuối tuần, nhóm bạn đi xem xiếc và ảo thuật, rồi kéo nhau ra q
 | 23 | **particularly** *(adv)* | /pəˈtɪkjələli/ | đặc biệt là, nhất là | I **particularly** liked the ending. |
 | 24 | **leave** *(v)* | /liːv/ | rời đi, rời khỏi | We **left** the cinema after midnight. |
 
+## Chuyện chêm
+
+Cuối tuần, nhóm bạn rủ nhau đi tìm thứ gì đó **entertain**. Cả bọn đi xem **circus** có tiết mục **magic**. **Show** **excellent**, **enjoyable** từ đầu đến cuối, màn ảo thuật **engaging** đến mức bạn gái tôi quên cả chớp mắt.
+
+Xong cả nhóm kéo nhau đi **party** nhạc **pop**. Bạn gái tôi **dance** không nghỉ, còn tôi ngồi ở **bar** nói chuyện với **barman**. Anh ta pha cho tôi một **drink** lạ, kèm đĩa **snack** khô.
+
+Cả bọn bàn về bộ phim chuyển thể từ **comic** vừa xem. **Hero** thì đẹp trai nhưng **character** phụ mới đáng nhớ. **Series** dài ba phần, có **scene** khá **silly**: phản diện bị **punish** bằng cách phải ăn kem. Tôi viết một **review** ngắn, **particularly** khen nhạc phim, rồi cả nhóm **leave** khi quán đóng cửa.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

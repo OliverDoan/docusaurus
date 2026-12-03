@@ -34,6 +34,14 @@ Cô ấy thường xuyên đi xem triển lãm, đắm chìm trong tranh và đi
 | 23 | **personally** *(adv)* | /ˈpɜːsənəli/ | cá nhân tôi thấy, một cách cá nhân | **Personally**, I prefer modern art. |
 | 24 | **remember** *(v)* | /rɪˈmembə(r)/ | nhớ | I still **remember** that night clearly. |
 
+## Chuyện chêm
+
+Bạn gái tôi mơ làm **artist** từ nhỏ, đầu óc lúc nào cũng **artistic**. Phòng cô ấy treo đầy **artwork**: tranh của một **painter** già tặng, và vài **painting** sơn dầu cô ấy tự vẽ. Cô ấy thích **create** những thứ mới lạ, cách nghĩ rất **inventive**, luôn thử **technique** khác nhau, từ **drawing** bằng than chì đến **photography**.
+
+Cuối tuần, hai đứa đi xem **sculpture** ở một **exhibition** lớn. Cô ấy còn mê **literature**, hay rủ tôi vào **theatre** xem kịch, thỉnh thoảng đi nghe **concert**. Có lần xem xong cô ấy hào hứng đến mức suýt **shout** lên giữa sảnh.
+
+Nhiều tác phẩm của các họa sĩ **well-known** thật sự **fantastic**. Cô ấy bảo **beauty** của nghệ thuật nằm ở **value** tinh thần chứ không ở giá tiền. Vì cô ấy đi xem **frequently**, tôi cũng dần **immerse** mình vào những bức tranh. **Personally**, tôi không hiểu hết, nhưng tôi **remember** từng buổi đi xem cùng cô ấy.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

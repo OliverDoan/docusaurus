@@ -34,6 +34,14 @@ Làm việc chăm chỉ đến mức ám ảnh, một cô gái học cách ngh�
 | 23 | **dream** *(n)* | /driːm/ | giấc mơ | She had a sweet **dream** about the beach. |
 | 24 | **through** *(prep)* | /θruː/ | xuyên suốt | She slept **through** the night without waking up. |
 
+## Chuyện chêm
+
+Bạn gái tôi làm việc **hard** đến mức chẳng ai theo kịp. Dự án cuối năm **stressful**, cô ấy **obsess** với từng con số, **quite** thường xuyên **forget** cả ăn trưa. Cô ấy bảo nghỉ ngơi là **waste** thời gian.
+
+Tối về, cô ấy lại cày phim **detective**, cố **defeat** hung thủ trước khi phim hết. Thời gian **free** gần như không còn. Tôi bèn đề nghị: cứ đến **noon** là phải có một **break** thật **proper**: không điện thoại, không email.
+
+Cô ấy thử **lie** xuống ghế, nhắm mắt **imagine** mình đang ở biển, căn phòng **silent** đến nghe rõ tiếng thở. Lâu dần cô ấy **calm** hơn, học cách **meditate** mười phút mỗi ngày. Biết **rest** đúng lúc thì **relaxation** đến tự nhiên, tối **sleep** ngon hơn hẳn. Cô ấy không vì thế mà **lazy**, ngược lại còn **active** hơn trước. Giờ đến **dream** cũng nhẹ nhàng, cô ấy ngủ một mạch **through** đêm.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

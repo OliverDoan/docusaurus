@@ -126,3 +126,283 @@ Trước chuyến về quê, tôi kể cho bạn gái về **climate** ở đó.
 Mùa xuân có **drizzle** lất phất, mùa hè hay có **shower** bất chợt. Tháng chín là mùa **typhoon**, có năm còn **flood** ngập cả làng. Những ngày **pleasant** thì ít, ngày **nasty** thì nhiều, có hôm nắng nóng thật **awful**, không khí **humid** đến mức quần áo phơi mãi không khô.
 
 Chiều về có **breeze** từ sông thổi vào, trời lác đác vài **cloud**. Tôi xem bản tin **forecast**: tuần sau **temperature** khoảng ba mươi lăm độ **Celsius**, đợt nắng nóng sẽ **last** cả một **period** dài. Có một cơn bão đang **approach** nhưng chưa vào bờ. Tôi dặn bạn gái mang áo mỏng và ô, vì đó là kiểu thời tiết **typical** của quê tôi.
+
+## [Unit 16: Nấu ăn & bữa tối](./unit-16)
+
+Tối nay tôi muốn nấu cho bạn gái tôi một bữa thật ngon. Ra chợ, tôi mua ít **beef**, một miếng **pork** và vài lát **bacon**. Kế hoạch là **boil** rau, **grill** thịt bò và **stir-fry** thịt lợn với hành. Xách túi **groceries** nặng trĩu về nhà, tôi bắt tay **prepare** ngay.
+
+Muốn **serve** đủ món nên tôi bật hết các họng **stove**. Món chính là **hotpot**, kèm một nồi **soup** nhỏ. Tôi lỡ tay thả cả nắm **chilli** nên nước lẩu **spicy** xé lưỡi, đành thêm chút đường cho **sweet** hơn. Thịt kho thì **savoury** nhưng hơi **oily**, miếng bò nướng lại hơi **dry**, chỉ có bacon là **crispy** đúng ý.
+
+Bảy giờ, **stomach** của bạn gái tôi đã réo, cô ấy bắt đầu **hangry** vì chờ lâu. May mà chén **sauce** chấm cứu cả bữa: cô ấy khen **yummy** liên tục. Lần sau tôi sẽ thử nấu một bữa **vegetarian** cho đổi vị.
+
+## [Unit 17: Đồ uống & detox](./unit-17)
+
+Tối thứ Sáu, nhóm bạn kéo tôi đi nhậu. Trên bàn đầy **beer**, vài ly **wine**, thêm mấy **shot** rượu mạnh. Hết **bottle** này lại mở chai khác, **glass** nào cũng đầy, bia thì ngâm nguyên một **bucket** đá. Thằng bạn cứ **pour** liên tục, cả bàn hô **cheers** không ngớt.
+
+Tôi vốn không giỏi chuyện **drinking**, mới vài ly đã **tipsy**. Sáng hôm sau tỉnh dậy với cơn **hangover** khủng khiếp, chỉ nhớ mang máng đường từ **pub** về nhà. Cổ họng khô khốc, tôi **thirsty** đến mức uống cạn cả bình nước.
+
+Bạn gái tôi làm cho tôi ly **smoothie** rau xanh, thay nước ngọt **sparkling** bằng nước lọc. Ly **coffee** quen thuộc cũng bị bỏ **cream**, tôi chỉ được **stir** chút mật ong. Cô ấy bắt tôi theo chế độ **detox** một tuần, tránh hẳn **alcohol**. Mấy ngày đầu thiếu **energy**, tôi thấy mình **useless** hẳn, nhưng dần dần cũng bỏ được **habit** cũ, mỗi ngày uống đủ hai **litre** nước.
+
+## [Unit 18: Công thức & kỹ thuật nấu](./unit-18)
+
+Bạn gái tôi vốn không giỏi **cooking**, nên cô ấy xin học một **chef** quen. Ông đưa cho cô ấy một **recipe** đặc trưng của **cuisine** miền Trung, dặn kỹ phải nêm **seasoning** sao cho dậy **flavour**. Lần đầu cô ấy nấu thì **plain** quá, lần sau lại **strong** đến mức tôi uống liền ba cốc nước.
+
+Lần thứ ba thì **delicious** thật sự, **tasty** đến mức tôi xin thêm bát. Nhưng cũng có lần **terrible**: miếng cá còn **raw** ở giữa, thịt gà **undercooked** nên phải đem **roast** lại. Đầu bếp dặn nên chọn đồ **fresh** thay vì đồ **frozen**, nhất là **seafood**, và vắt thêm **lemon** cho bớt tanh.
+
+Cô ấy học được cách **add** một thìa nước mắm vào phút cuối, đó chính là **secret** của cả món. Giờ tủ lạnh nhà tôi chẳng còn **leftovers**, hai đứa cũng thôi gọi **takeaway**. Mỗi khi **hunger** kéo tới, tôi chỉ việc cầm sẵn đôi **chopstick** ngồi chờ.
+
+## [Unit 19: Ăn uống lành mạnh](./unit-19)
+
+Sau Tết, hai đứa quyết định **follow** một chế độ ăn lành mạnh và cố **stay** với nó đến cùng. Đó là một **diet** khá **strict**: tạm biệt mấy món **crappy** ngoài đường. Bạn gái tôi bảo cách này rất **useful**, giảm cân **efficient** hơn hẳn chạy bộ, còn **benefit** lớn nhất là ăn ít **sugar** nên da đẹp, làm chậm **ageing**.
+
+Hai đứa tự đi chợ chọn từng **ingredient**, cân đúng **amount** rau thịt cho mỗi bữa. Bữa nào cũng **home-cooked**, và tôi phải hứa không **snack** sau chín giờ tối. Bạn gái tôi **allergic** với **peanut**, nên món nào có đậu phộng đều được thay bằng **pea** luộc.
+
+Rau ăn **leaf** được rửa thật kỹ, **peel** cam thì đem phơi làm trà. Cô ấy chỉ mua rau từ **crop** sạch ở chợ quê, mỗi ngày ăn đủ **variety** màu sắc. Tôi học cách **mix** salad, sáng nào cũng tập **breathe** sâu năm phút. Tuần đầu khá **tiring**, nhưng giờ hai đứa đều thấy nhẹ cả người.
+
+## [Unit 20: Vườn rau trái](./unit-20)
+
+Bạn gái tôi thuê một mảnh đất nhỏ sau nhà để **plant** rau. Chỉ một tuần, những **sprout** xanh đã nhú lên, và tháng sau hai đứa đã được **harvest** mẻ đầu tiên: **cabbage** cuộn chặt, **lettuce** non, vài củ **onion** và một rổ **cucumber**. Góc vườn có luống **herb** đủ loại, thơm nhất là **basil**.
+
+Dưới gốc cây ẩm, cô ấy còn trồng thử **mushroom**, cạnh chậu **olive** mang từ Ý về. Trái cây thì có **grapefruit** Diễn, **mandarin** chín vàng và cây **kumquat** chưng Tết, quả nào cũng **sour** đến nhăn mặt.
+
+Cuối tuần, hai đứa ra chợ mua **durian**, **jackfruit** và **mangosteen**. Măng cụt thì **juicy**, còn bạn gái tôi thích nhất loại bưởi **seedless**. Tôi cắt từng **slice** mít xếp vào **bowl**, còn dưa chuột thừa thì đem **pickle** cho khỏi **spoil**.
+
+## [Unit 21: Thiên nhiên và làng quê](./unit-21)
+
+Kỳ nghỉ này, hai đứa về một **part** hẻo lánh phía Bắc, nơi có **range** núi cao bao quanh những ngọn **hill** thấp. Ngôi làng nằm gọn trong **valley**, đường xuống khá **steep** nhưng làng thì **quiet** lạ thường. Chúng tôi đi bộ **leisurely**, **explore** từng ngõ nhỏ.
+
+Một bà **neighbour** của homestay vui vẻ cho **permission** vào thăm nhà sàn. Bà kể về **custom** cưới hỏi, chỉ cho xem **architecture** mái lá và những món **handicraft** đan tay. Người ở đây **grow** lúa nước, cày bừa vẫn nhờ con **buffalo**, cả làng **rely** vào mùa vụ.
+
+Hôm sau hai đứa vào **rainforest** sau núi. **Bug** nhiều đến mức tôi **hardly** dám mở miệng. Đường mòn trơn trượt khá **dangerous**, nhưng bạn gái tôi **brave** hơn tôi nhiều, cứ thế đi trước. **Nature** ở đây còn nguyên sơ vì dân làng ai cũng có ý thức **protect** rừng. Về đến homestay, cả hai đều **satisfied**.
+
+## [Unit 22: Cảnh đẹp thiên nhiên](./unit-22)
+
+Cầm tấm **map** in sẵn, nhóm chúng tôi đi dọc **coast** miền Trung. Trước mặt là cả một **bay** xanh ngắt, lấp ló những **island** nhỏ và **cliff** dựng đứng. **Scenery** **gorgeous** đến mức bạn gái tôi bảo đây đúng là một **wonder**. Biển **surround** cả ba phía, đứa thì nằm **sunbathe**, đứa thuê cần đi **fishing**.
+
+Hôm sau cả nhóm rời biển lên **mountain**, băng qua **forest** để tìm **waterfall**. Sau thác là một **cave** sâu hun hút, bên dưới là một **lake** nước xanh lục. Đường đi **rough**, phải vịn từng thân **bamboo** mà leo, nước suối **icy** đến tê cả chân.
+
+Trong hang tối om, tôi bật **lighter** soi đường thì thấy một con **spider** to bằng bàn tay. Ra khỏi hang, chúng tôi ghé một **sanctuary** chuyên cứu hộ **wildlife**. Hành trình vất vả vậy mà **surprisingly** chẳng ai than mệt.
+
+## [Unit 23: Sức khỏe thể chất và tinh thần](./unit-23)
+
+Năm ngoái tôi bắt đầu lo cho **health** của mình, vì trước đó chẳng có chút **care** nào cho bản thân, **condition** tệ dần, **weight** tăng vọt. Tôi **anxious** mỗi lần bước lên cân, **embarrassed** khi mặc lại áo cũ không vừa. Thức khuya và đồ ăn nhanh đang **damage** cơ thể, và tôi muốn **prevent** trước khi quá muộn.
+
+Tôi bắt đầu **exercise** mỗi sáng, mơ có thân hình **muscular**. Không chỉ **body**, tôi chăm cả **mind**. Huấn luyện viên dạy tôi theo dõi **heartbeat**, giữ **blood** lưu thông, tập thở **mindful** để **brain** được nghỉ. Nhờ vậy cả ngày tôi đều **awake**, **remain** tập trung đến tối.
+
+Bạn gái tôi **curious** không biết tôi kiên trì được bao lâu. Ba tháng sau, kết quả **extraordinary**: giảm tám cân, **sight** đỡ mỏi, đi **dentist** khám định kỳ cũng được khen. Giờ tập luyện đã thành nếp, nên **obviously** chuyện bỏ cuộc là điều **unlikely**.
+
+## [Unit 24: Bệnh tật và triệu chứng](./unit-24)
+
+Tuần trước bạn gái tôi bị **ill**. Ban đầu chỉ là **cold** nhẹ, rồi chuyển thành **flu**. Cô ấy **cough** suốt đêm, **sore** cả **throat**, sáng dậy thêm **headache** và **ache** khắp người. Mỗi lần ho, **pain** lại nhói lên, **hurt** cả lồng ngực.
+
+Đọc mạng nhiều, cô ấy sinh ra **fear** rằng mình ốm **seriously**, mắc **disease** gì đó như **cancer** hay **diabetes**. Đêm ấy cô ấy đọc đủ thứ bài báo, từ bệnh tim đến **autism**, đọc gì cũng thấy giống mình. Cô ấy **suffer** thêm hai ngày nữa, tôi phải trấn an mãi rằng cảm cúm hoàn toàn **curable**.
+
+Lúc thái gừng nấu cháo, cô ấy còn **injure** ngón tay, **bleed** một vệt dài. Thế là tôi đưa cô ấy đi viện để **check** cả hai thứ. Bác sĩ kê **prescription** gồm siro ho và thuốc nhỏ mũi, mỗi lần hai **drop**, để **ease** cơn đau họng.
+
+## [Unit 25: Thuốc men và hồi phục](./unit-25)
+
+Đêm đó là một **nightmare** thật sự. Bụng tôi **painful** quặn thắt, nôn đến **exhausted**, người **dehydrated** vì **lose** quá nhiều nước. Bạn gái tôi gọi xe đưa tôi vào phòng **emergency**, và bác sĩ quyết định **admit** tôi ngay.
+
+Nằm giường bên là một **patient** lớn tuổi cũng bị ngộ độc. Bác sĩ **explain** rằng tôi bị nhiễm khuẩn đường ruột, đang **consider** có cần truyền thêm nước không. Tôi được cho đủ loại **medicine**: **pill** trắng, **capsule** đỏ, cả **painkiller** cho cơn đau. **Effect** đến rất nhanh, nửa tiếng sau tôi ngủ thiếp đi.
+
+Ra viện, bạn gái tôi ghé **pharmacy** mua thêm thuốc. **Chemist** đưa một **packet** men vi sinh, dặn uống để **remove** vi khuẩn xấu và **repair** đường ruột. Tôi **recover** **slowly**, ăn cháo cả tuần. Nhờ được chăm kỹ, quá trình hồi phục **speedy** hơn dự đoán, giờ tôi đã **fit** trở lại.
+
+## [Unit 26: Nghỉ ngơi và thư giãn](./unit-26)
+
+Bạn gái tôi làm việc **hard** đến mức chẳng ai theo kịp. Dự án cuối năm **stressful**, cô ấy **obsess** với từng con số, **quite** thường xuyên **forget** cả ăn trưa. Cô ấy bảo nghỉ ngơi là **waste** thời gian.
+
+Tối về, cô ấy lại cày phim **detective**, cố **defeat** hung thủ trước khi phim hết. Thời gian **free** gần như không còn. Tôi bèn đề nghị: cứ đến **noon** là phải có một **break** thật **proper**: không điện thoại, không email.
+
+Cô ấy thử **lie** xuống ghế, nhắm mắt **imagine** mình đang ở biển, căn phòng **silent** đến nghe rõ tiếng thở. Lâu dần cô ấy **calm** hơn, học cách **meditate** mười phút mỗi ngày. Biết **rest** đúng lúc thì **relaxation** đến tự nhiên, tối **sleep** ngon hơn hẳn. Cô ấy không vì thế mà **lazy**, ngược lại còn **active** hơn trước. Giờ đến **dream** cũng nhẹ nhàng, cô ấy ngủ một mạch **through** đêm.
+
+## [Unit 27: Thể thao và thi đấu](./unit-27)
+
+Trường tôi tổ chức một **tournament** cầu lông lớn, như một **contest** chung cho cả thành phố. **Match** nào cũng kịch tính, ai cũng mong vào **final**. **Badminton** vốn là môn bạn gái tôi mê, cô ấy mang theo cả **racquet** riêng đến xem. Toàn **athlete** giỏi tham dự, có cả một **sportsman** từng đánh giải quốc gia, lẫn một **footballer** chuyển sang chơi cầu lông cho vui.
+
+Tay vợt **strong** nào cũng hạ người **weak** chỉ trong vài phút. Ai cũng **compete** hết sức, mỗi **competitor** đều có một nhóm **supporter** hò reo. Hai nhóm cổ động viên còn **argue** to tiếng về một quả cầu ra ngoài hay không.
+
+Sân bên cạnh, **team** bóng đá của trường đang tập. **Captain** gào khản giọng, **coach** bắt cả đội ở lại **practice** thêm một tiếng cho trận chung kết tuần sau. Còn bên cầu lông, **score** cuối là 21–19, đúng như bạn gái tôi đoán ai sẽ **win**. Người nâng **cup** là **winner** trẻ nhất giải, còn **loser** vẫn được cả sân vỗ tay.
+
+## [Unit 28: Rèn luyện thể chất](./unit-28)
+
+Tôi quyết tâm **train** nghiêm túc, thuê hẳn một **trainer** lập **timetable** tập luyện. Anh ấy kiểm tra **form** và **ability** của tôi, bảo ở **age** này vẫn còn kịp. Sáng tôi **jogging** quanh hồ, chiều tập **running** nước rút, cuối tháng còn thử **racing** cùng nhóm chạy.
+
+Mục tiêu là **burn** mỡ bụng và **gain** cơ. Ngày nào cũng một trăm cái **push-up**, rồi **lift** tạ đến khi tay run. Trainer gọi tôi là **beast**, còn tôi thì suýt rơi **tear** vì mỏi.
+
+Cuối tuần, hai đứa đi **hiking** lên núi, hoặc **ride** xe đạp quanh hồ. Mùa hè thì **swimming** ở biển, thử **diving** ngắm san hô, còn bạn gái tôi chỉ dám **snorkel** trên mặt nước. Chúng tôi **paddle** kayak ra đảo, hôm sau học **sailing** trên thuyền buồm nhỏ. Tôi thấy mình **brave** nhất là lúc giúp ngư dân kéo **net** vào bờ.
+
+## [Unit 29: Giao thông và đường phố](./unit-29)
+
+Sáu giờ chiều, **traffic** ở ngã tư **heavy** như mọi ngày. **Light** đỏ kéo dài ba phút, tôi cố **patient** nhưng càng chờ càng **annoyed**. Phía sau ai cũng **honk** inh ỏi, một **cyclist** len giữa dòng xe, **pedestrian** chẳng có chỗ qua đường, còn **passenger** trên xe buýt thì ngán ngẩm nhìn ra cửa sổ.
+
+Bạn gái tôi ngồi sau, nhắc tôi tránh cái **hole** to giữa đường. Xe một bác bị sụp bánh, tôi phải xuống **push** giúp. Đúng lúc đó, một gã chạy **fast** như bay, **pass** ẩu qua hàng xe, và lối lái **crazy** ấy gây ra **accident** chỉ vài giây sau.
+
+Mọi người **quickly** gọi cấp cứu, một **officer** có mặt ngay. Gã kia bị đo **speed** vượt quá ba mươi cây số và nhận **fine** rất nặng. Từ đó tôi lái **carefully** hơn hẳn, chở bạn gái về nhà **safely**, chỉ dừng ở **station** xăng để đổ thêm **fuel**. Kẹt xe mỗi năm một **worse**, nhưng lái ẩu thì còn tệ hơn nhiều.
+
+## [Unit 30: Xe cộ và sửa chữa](./unit-30)
+
+Thứ Bảy, tôi chở bạn gái bằng **motorbike** về quê. Trên đường toàn **truck** chở hàng, qua sông còn phải đi **boat**. Bình xăng **full** từ sáng, xe lại được bảo dưỡng **regularly**, nên tôi tự tin lắm.
+
+Nghĩ mình **navigate** giỏi, tôi quyết định **turn** vào một **shortcut**. Nửa tiếng sau thì hai đứa **lost** giữa cánh đồng, đúng là một **nightmare**. **Suddenly**, **smoke** bốc lên từ **engine**, tôi bóp **brake** gấp, suýt **hit** một chiếc **bicycle** chở rơm và một chiếc **tricycle** bán kem.
+
+Một bác nông dân cho hai đứa **lift** ra thị trấn, nhất định không nhận **fare**. Ở **garage**, **mechanic** mất một tiếng để **fix** động cơ và **charge** ba trăm nghìn, tiện thay luôn cái **wheel** sau đã mòn.
+
+## [Unit 31: Âm nhạc và biểu diễn](./unit-31)
+
+Tối thứ Bảy, tôi rủ bạn gái đi nghe nhạc ở một quán nhỏ. Ban nhạc có một **musician** già và một **singer** trẻ, mỗi người một **style**. Người thổi **flute**, người chơi **guitar**, cậu em út thì đánh **drum**. **Instrument** nào họ cũng **play** thành thạo.
+
+Họ **perform** hoàn toàn **live**, không hề **record** sẵn. Bài nào cũng có **tune** dễ nghe, **lyrics** đơn giản mà **catchy**. Nửa đầu toàn bài **upbeat**, xen vài bản **classical** phối lại, thêm chút nhạc **electronic** cho trẻ trung. Có lúc tiếng trống **loud** quá, chủ quán phải vặn nhỏ **volume**.
+
+Đến bài cuối, cô ca sĩ hát **quietly** một bản ballad. Cả quán **clap** theo nhịp để **encourage** cô ấy. Nhưng bài hát lại **remind** bạn gái tôi chuyện cũ, và cô ấy lặng lẽ **cry** trên vai tôi.
+
+## [Unit 32: Nghệ thuật và sáng tạo](./unit-32)
+
+Bạn gái tôi mơ làm **artist** từ nhỏ, đầu óc lúc nào cũng **artistic**. Phòng cô ấy treo đầy **artwork**: tranh của một **painter** già tặng, và vài **painting** sơn dầu cô ấy tự vẽ. Cô ấy thích **create** những thứ mới lạ, cách nghĩ rất **inventive**, luôn thử **technique** khác nhau, từ **drawing** bằng than chì đến **photography**.
+
+Cuối tuần, hai đứa đi xem **sculpture** ở một **exhibition** lớn. Cô ấy còn mê **literature**, hay rủ tôi vào **theatre** xem kịch, thỉnh thoảng đi nghe **concert**. Có lần xem xong cô ấy hào hứng đến mức suýt **shout** lên giữa sảnh.
+
+Nhiều tác phẩm của các họa sĩ **well-known** thật sự **fantastic**. Cô ấy bảo **beauty** của nghệ thuật nằm ở **value** tinh thần chứ không ở giá tiền. Vì cô ấy đi xem **frequently**, tôi cũng dần **immerse** mình vào những bức tranh. **Personally**, tôi không hiểu hết, nhưng tôi **remember** từng buổi đi xem cùng cô ấy.
+
+## [Unit 33: Người nổi tiếng và danh vọng](./unit-33)
+
+Ở sân bay, hai đứa tình cờ gặp một **celebrity**. Đó là một **star** thật sự: **actress** nổi tiếng, từng làm **model** cho nhiều hãng lớn. Bạn gái tôi bảo mình thật **lucky**, vì cô ấy xem mọi phim của chị ta, từ **comedy**, **drama** cho đến lồng tiếng **cartoon**. **Film** nào có chị ấy cô ấy cũng **interested**.
+
+Một đám **fan** ùa tới và **scream** ầm ĩ. Vài cô bé còn **copy** cả kiểu tóc của chị ấy. Nhóm **paparazzi** bám theo không rời, dù chị chỉ muốn giữ đời sống **private**. Chị bảo chuyện **personal** thì xin đừng hỏi.
+
+Chị đeo chiếc vòng **golden**, xách túi da **shiny**, cả bộ đồ **fancy** đến chói mắt. Nghe nói phần lớn thu nhập chị góp cho **charity**. Đến **gate**, chị **enter** khu vực **immigration** rồi nhẹ nhàng **refuse** chụp ảnh cùng ai nữa.
+
+## [Unit 34: Mạng xã hội](./unit-34)
+
+Bạn gái tôi là một **user** chăm chỉ của mạng xã hội và còn là **blogger** nghiệp dư. Cô ấy có một **page** riêng và cả một **website** nhỏ. Sáng nào thức dậy cô ấy cũng lướt **feed**, **access** đủ mọi ứng dụng. Cô ấy **upload** ảnh món ăn, **download** ảnh mẫu về sửa, rồi viết một **post** kèm **status** dài.
+
+Một hôm, cô ấy **swipe** qua video nấu ăn của mình và thấy nó đã **viral**, thành cả một **trend**. Nhiều người bảo blog của cô ấy **reliable**, công thức nào cũng làm được. Video **attract** hàng nghìn lượt **attention**, các nhãn hàng bắt đầu gửi **advertisement**, chuyện viết blog bỗng thành **profitable**.
+
+Nhưng không phải **opinion** nào cũng dễ nghe. Có người vào **complain** rằng món ăn quá mặn, rồi còn **unfriend** cô ấy. Tôi bảo buồn vì chuyện ấy là **unnecessary**. Tối đó hai đứa tắt điện thoại, ngồi **chat** trực tiếp với nhau, sống **socially** theo kiểu cũ một bữa.
+
+## [Unit 35: Công nghệ và thiết bị](./unit-35)
+
+Tôi tự nhận mình là một **nerd** chính hiệu, mê mọi thứ liên quan đến **technology**. Đồ **advanced** nào tôi cũng muốn thử, còn đồ **outdated** thì nhìn là ngứa mắt. Tôi thích máy móc **western** vì thiết kế đẹp, mua hẳn một chiếc TV **smart** **screen** to.
+
+Ở nhà bạn gái tôi có chiếc **printer** cũ, bấm **button** nào cũng kẹt giấy. Nó in sai **information** nên tôi bảo nó **totally** hỏng rồi. Thật ra tôi **extremely** muốn có cớ để nâng cấp: thay **hardware**, cài **software** mới.
+
+Tôi **install** driver mới, **delete** phần mềm cũ, chọn bản **support** hệ điều hành mới nhất rồi **update** toàn bộ. Tiện tay tôi **replace** luôn cục mực, **change** cài đặt mạng, **select** chế độ tiết kiệm **power**. Mọi thứ xong nhanh như **lightning**. Bạn gái tôi cười bảo cứ đà này thì trong **future** nhà toàn máy móc.
+
+## [Unit 36: Tính cách và cách nhìn người](./unit-36)
+
+Mẹ tôi hay dặn đừng vội **judge** ai qua **attitude** lần đầu gặp. Ai cũng tưởng bạn gái tôi là **type** người **sociable**, đi đâu cũng đông bạn, chẳng bao giờ **lonely**. Cô ấy **funny**, **playful**, lúc nào cũng **joyful**, có hôm **hyper** đến mức cả nhà chóng mặt.
+
+Còn ông chú hàng xóm thì nổi tiếng **short-tempered**, mặt lúc nào cũng nhăn, chẳng **easy-going** chút nào. Ấy vậy mà ông rất **kind**, **warm-hearted**, ai nhờ gì cũng giúp, đúng kiểu một **pushover**. Ông chẳng hề **cruel** hay **rude** như lời đồn, chỉ hay **mad** khi ai vứt rác bừa trước cửa.
+
+Ông sống **neat** đến từng góc nhà, lại có cô con gái **girly** là một **enthusiast** đồ handmade. Phải **trust** nhau, rút ngắn **distance** thì tình làng nghĩa xóm mới **develop**. **Result** là giờ ông thành người hai đứa tôi quý nhất xóm.
+
+## [Unit 37: Ngoại hình](./unit-37)
+
+Người ta thường nhìn **outside** trước tiên. Bạn gái tôi có **figure** khá **attractive** dù cô ấy tự thấy mình **ordinary**. Hồi cấp ba cô ấy chẳng **good-looking** gì, người **skinny** như que củi, giờ thì **slim** và hơi **curvy**, má còn **chubby** đáng yêu.
+
+**Skin** cô ấy **tanned** sau mùa hè, tóc **curly** tự nhiên. Tôi thì lười **shave** nên râu lởm chởm. Cô ấy có một **tattoo** nhỏ ở cổ tay và một cái **piercing** ở vành tai.
+
+Cô ấy biết cách **dress**: **wear** váy liền đơn giản mà trông rất **classy**. Phòng cô ấy lúc nào cũng **tidy**, còn phòng tôi thì **messy**, áo **dirty** vứt khắp nơi. Cô ấy hay **show** tôi cách phối đồ, **especially** trước khi đi gặp bố mẹ cô ấy. Cô ấy bảo hãy nhìn người **politely**, nhìn vào con người chứ đừng chỉ nhìn vẻ ngoài.
+
+## [Unit 38: Tình bạn và tình yêu](./unit-38)
+
+Ngày đầu gặp nhau, bạn gái tôi chỉ là một **stranger** ở câu lạc bộ sách. Rồi hai đứa thành **buddy**, sau đó là **bestie**. **Friendship** ấy lớn lên nhờ chung **interest**: cùng mê sách cũ, cùng ghét dậy sớm. Tôi bắt đầu nghĩ cô ấy là **soulmate** của mình.
+
+Lúc đó tôi vẫn **single**, nhưng chẳng biết **flirt**. Mất ba tháng tôi mới dám rủ cô ấy đi **date** đầu tiên. **Relationship** bắt đầu từ một buổi tối **romantic** bên hồ, và **romance** cứ thế tự nhiên. Tôi thành **boyfriend**, cô ấy thành **girlfriend**, rồi thành **partner** của nhau.
+
+Cô ấy thích **cuddle** nhưng không **clingy**, cũng chẳng **needy**. Hai đứa luôn **honest** với nhau và cố **understand** nhau. Cũng có **argument**, có **mistake**, nhưng ai sai thì nhận. Bạn bè hỏi khi nào **married**, chúng tôi chỉ cười: cưới thì từ từ, quan trọng là không bao giờ phải nghĩ đến **divorce**.
+
+## [Unit 39: Cảm xúc và tâm trạng](./unit-39)
+
+Ai là **human** thì cũng có lúc yếu lòng. Năm đầu đi làm xa, bạn gái tôi có **feeling** lạ lẫm, **mood** thất thường, **moody** cả ngày. Cô ấy **confused** với công việc mới, có lúc **jealous** khi thấy bạn bè ở quê sum họp. Cô ấy **homesick** đến mức gọi về nhà mỗi tối.
+
+Những ngày **dull**, trời **gloomy**, **sadness** cứ bám lấy cô ấy. **Happiness** dường như ở đâu xa lắm, có tuần cô ấy gần như **depressed**. Rồi một hôm cô ấy **delighted** vì được về phép, nhưng lại phải **lie** với mẹ rằng mình ổn.
+
+Cô ấy bảo đó là **fault** của mình, và **ashamed** vì đã nói dối. Tôi **willing** bay vào thăm, cố tỏ ra **helpful**: nấu ăn, **feed** cô ấy đủ bữa, **pamper** cô ấy hết mức. Cô ấy **grateful** lắm, bảo chừng đó là **enough** rồi. Hôm tôi về, cô ấy đang **serious** dặn dò tôi đủ thứ thì bỗng phá lên **laugh** vì cái áo tôi mặc ngược.
+
+## [Unit 40: Giải trí và đi chơi](./unit-40)
+
+Cuối tuần, nhóm bạn rủ nhau đi tìm thứ gì đó **entertain**. Cả bọn đi xem **circus** có tiết mục **magic**. **Show** **excellent**, **enjoyable** từ đầu đến cuối, màn ảo thuật **engaging** đến mức bạn gái tôi quên cả chớp mắt.
+
+Xong cả nhóm kéo nhau đi **party** nhạc **pop**. Bạn gái tôi **dance** không nghỉ, còn tôi ngồi ở **bar** nói chuyện với **barman**. Anh ta pha cho tôi một **drink** lạ, kèm đĩa **snack** khô.
+
+Cả bọn bàn về bộ phim chuyển thể từ **comic** vừa xem. **Hero** thì đẹp trai nhưng **character** phụ mới đáng nhớ. **Series** dài ba phần, có **scene** khá **silly**: phản diện bị **punish** bằng cách phải ăn kem. Tôi viết một **review** ngắn, **particularly** khen nhạc phim, rồi cả nhóm **leave** khi quán đóng cửa.
+
+## [Unit 41: Mua sắm](./unit-41)
+
+Bạn gái tôi tự nhận mình là **shopaholic**, tháng nào cũng **overspend**. **Shopping** là thú vui số một của cô ấy. Cuối tuần, hai đứa lượn **mall**, cô ấy dừng ở từng **shelf**. Đang mùa **sale**, cả tầng treo biển **clearance**, **discount** tới bảy mươi phần trăm, món nào cũng như **bargain**.
+
+Về nhà, cô ấy lại **order** thêm vài món trên mạng. **Delivery** hôm sau đã tới, kèm **receipt** dài cả gang tay. Có món cô ấy **cancel** vì đổi ý, món thì phải **return**, món thì đem **exchange** vì hàng **damaged**.
+
+Nhưng cũng có lúc cô ấy săn được đồ **rare** và **unusual** ở chợ đồ cũ, như chiếc bình **ancient** mà giá lại **inexpensive**. Ông chủ chuyên hàng **wholesale**, là một **seller** rất vui tính, chỉ nhận **cash**. Cô ấy mua chiếc bình làm **gift** sinh nhật cho mẹ tôi.
+
+## [Unit 42: Phụ kiện thời trang](./unit-42)
+
+Bạn gái tôi ăn mặc **well** có tiếng, lúc nào cũng **stylish** đến mức ai đi qua cũng **notice**. Hôm đi chơi, cô ấy chọn **trainer** trắng, nhưng ra biển thì đổi sang **flip-flop**, tối dạo phố lại mang **sandal** quai mảnh, không cần **sock**.
+
+Cổ tay cô ấy đeo **bracelet**, cổ đeo **necklace**, ngón áp út là chiếc **ring** tôi tặng. Cô ấy dị ứng **metal** rẻ tiền nên chỉ đeo đồ **silver**. Tôi thì đơn giản: đội **cap**, đi đám cưới thì thắt **tie** và cài **belt** cho chỉnh tề.
+
+Túi đồ đi chơi của cô ấy có đủ **hairband**, **hair dryer** mini và thỏi **lipstick**. Cô ấy **fasten** khóa chiếc **handbag**, bỏ đồ ăn vào **basket**, đeo **sunglasses** to bản. Trông cô ấy **colourful** như một bức tranh, chỉ có chiếc áo khoác **fur** giả là tôi cấm mang ra biển.
+
+## [Unit 43: Tủ quần áo](./unit-43)
+
+Sáng Chủ nhật, bạn gái tôi mở **wardrobe**, lục tìm một **outfit** đi dã ngoại. Cô ấy lôi ra **raincoat**, **jacket**, **hoodie**, mấy chiếc **jeans**, cả **shorts** lẫn **underwear** để soạn vào vali.
+
+Cô ấy mê chất liệu tốt: áo khoác **leather**, váy **silk**, áo phông **cotton**. Áo nào cô ấy cũng kiểm tra từng **pocket**, từng **sleeve**, từng **collar**. Với cô ấy, **fashion** không phải chạy theo mốt: món **old-fashioned** phối khéo vẫn **eye-catching**. Cô ấy chọn chân váy có **pattern** kẻ ô cho **match** với áo len.
+
+Thử xong, cô ấy **unzip** váy, **undress** rồi treo lại gọn gàng. Chiếc áo sơ mi **tailor-made** cũ bị sứt chỉ ở tay, cô ấy ngồi **mend** lại. Còn chiếc áo len tôi tặng thì hơi **loose**, cô ấy bảo mặc rộng thế mới ấm.
+
+## [Unit 44: Thói quen hằng ngày](./unit-44)
+
+Sáng nào **alarm** cũng kêu, và sáng nào tôi cũng **oversleep**. **Routine** của tôi ngày nào cũng **same**: dậy muộn, chạy đi làm, về nhà, rồi lại **repeat**. **Boredom** ngấm dần vào từng ngày.
+
+Cuối tuần thì đến **housework**. Tôi cầm **broom** quét nhà, **dust** **float** lơ lửng trong nắng. Bồn rửa đầy bát **dirty**, **dish** chồng cao như núi, tôi **wash** mãi không hết. Bạn gái tôi đến chơi, nhìn đống **mess** rồi lắc đầu, tự tay sắp xếp lại cho có **order**, gấp quần áo **perfectly**.
+
+Công ty thì **workload** ngập đầu, tôi phải **reschedule** cả lịch hẹn với cô ấy. Cô ấy khuyên tôi **reduce** việc làm thêm, ít nhất **midday** phải nghỉ ăn trưa đàng hoàng. Giờ tôi có lịch dọn nhà **weekly**, tối **return** về sớm hơn. Cuộc sống dần **become** dễ thở, sáng ra còn kịp **comb** tóc cho tử tế.
+
+## [Unit 45: Sở thích và thời gian rảnh](./unit-45)
+
+Mỗi người một **hobby**, nhưng **pleasure** lớn nhất của hai đứa là cùng nhau **enjoy** cuối tuần. Bạn gái tôi chơi **chess** cực giỏi, môn **indoor** duy nhất tôi chịu thua. Cô ấy từng là **champion** của trường, đi thi cả **championship** cấp thành phố, đúng là một tay **ace**.
+
+Tháng trước, hai đứa đi **camping** ở ven hồ. **Stuff** mang theo nhiều đến mức chiếc xe chật cứng, nhưng **getaway** ngắn ấy rất đáng. Tối đến có buổi giao lưu **social** với mấy nhóm cắm trại khác, ai có khiếu **musical** thì đàn hát.
+
+Những **event** như vậy, hay một buổi **get-together** cuối tháng, giúp chúng tôi **connect** với bạn bè. Ngồi quanh lửa trại, mọi người bàn **news** thể thao rồi **confide** đủ chuyện. Bạn gái tôi khoe vừa học **sew** và **knit** khăn len, tuần sau sẽ **bake** bánh. Tôi đùa rằng cô ấy sẽ **destroy** căn bếp mất. Cô ấy bảo tiền **manicure** tháng này dồn hết vào mua len, vì không thể **afford** cả hai.
+
+## [Unit 46: Đại học và thi cử](./unit-46)
+
+Năm cuối cấp, tôi nộp **application** vào một **university** lớn, mơ có tấm **degree** ngành văn. Lớp tôi có một **professor** nghiêm khắc và một **instructor** trẻ rất nhiệt tình. Họ **provide** đủ tài liệu, mỗi **lecture** dài hai tiếng, mỗi **session** thảo luận đều có một **presentation** nhóm.
+
+Giáo sư dặn: muốn có **qualification** tốt thì phải **achieve** đủ điểm chuyên cần, ai lười sẽ **fail**. Ông **warn** cả lớp rằng **term** này **exam** rất khó, **score** dưới năm là học lại.
+
+**Stress** đến mức tôi mất ngủ, may có bạn gái tôi bên cạnh. Cô ấy giúp tôi **focused**, **plan** thời gian biểu và **complete** bài thuyết trình đúng hạn. **Major** của tôi là văn học, bài cuối kỳ về **poetry** thời Đường. Tôi qua được lớp **advanced** với điểm cao, và quyết định học **further** lên thạc sĩ.
+
+## [Unit 47: Tội phạm và pháp luật](./unit-47)
+
+Tuần trước, có kẻ đột nhập định **steal** đồ ở căn hộ tầng dưới. Cảnh sát đến **arrest** hắn ngay trong đêm, nhưng vẫn phải **prove** hắn là thủ phạm mới tống được vào **prison**. Hàng xóm bảo hắn là **criminal** có tiếng, một **thief** chuyên nghiệp.
+
+Bạn gái tôi xem phim nhiều nên tưởng tượng hắn là một **outlaw** hay một **spy** gì đó. Thực tế, **policeman** kể rằng **guard** tòa nhà đã **stop** hắn ở cầu thang. Hắn từng vào **jail** hai lần, giờ lại thành **prisoner**, tay đeo **handcuffs** đi ra xe.
+
+Ở tòa, hắn bị tuyên **guilty**, dù luật sư cố tìm cách **defence**. May mà hắn không định **murder** hay **attack** ai, trong túi chỉ có khẩu **gun** nhựa. Vụ việc không quá **serious**, nhưng hắn từng **trick** nhiều người già rồi **blame** cho người khác. Trước **law** ai cũng như nhau, nghe đâu hắn còn nợ cả **tax** chưa đóng.
+
+## [Unit 48: Chính trị và quyền lực](./unit-48)
+
+Khu phố tôi sắp mở đường, người dân gửi **request** lên phường, có người còn **demand** phải bồi thường cao hơn. Ông tổ trưởng không **agree**, bảo luật không **allow** như vậy. **Decision** cuối cùng thuộc về người có **power**, và mọi người đợi xem **leader** của phường nói gì.
+
+Cuối tuần có một **conference** lớn, nghe nói cả **president** hội đồng và vài **politician** cũng về dự. Đại diện **government** giải thích dự án là kế hoạch của **state**, không phải của một **party** nào. Hàng xóm giơ tay **vote**, đa số đồng ý **change** phương án cho **suitable** hơn với dân.
+
+Ông cụ đầu ngõ từng là **soldier**, một **patriot** đúng nghĩa, kể chuyện ngày **independence** cho bọn trẻ nghe. Với ông, **issue** nào cũng nhỏ so với **case** của cả nước, **goal** chung mới quan trọng. Bạn gái tôi vốn **uninterested** với chính trị, vậy mà ngồi nghe say sưa, còn hỏi ông về **nationality** của mấy người lính nước ngoài trong chuyện.
+
+## [Unit 49: Khởi nghiệp và tài chính](./unit-49)
+
+Năm ngoái, tôi rơi vào cảnh **unemployment** sau khi công ty cũ giải thể. Tôi quyết định mở một **start-up** nhỏ, vay **loan** ngân hàng, nhận **cheque** đầu tư từ bạn bè, có khoản phải **transfer** từ nước ngoài bằng **currency** khác.
+
+Tôi làm **research** suốt ba tháng, ra mắt **product** đầu tiên: giỏ quà đặc sản. **Customer** đầu tiên là chính bạn gái tôi. **Goods** dần bán chạy, tôi bắt đầu **trade** cả với khách **abroad**. Nhưng rồi một lô hàng hỏng, tôi thấy mọi thứ **hopeless**, tưởng không còn gì **possible** nữa.
+
+Bạn gái tôi bảo **situation** nào cũng **recover** được nếu bình tĩnh. Sau một buổi **discussion** dài và nghe **advice** của cô ấy, tôi tái cấu trúc **business**, học cách **manage** dòng tiền bài bản như một người **professional**. Giờ doanh thu **average** mỗi tháng tăng hai mươi **percent**, và lần đầu tiên tôi thấy yên tâm về chuyện **financial**.
+
+## [Unit 50: Trái Đất và vũ trụ](./unit-50)
+
+Bạn gái tôi mê thiên văn từ bé. Đêm nào trời trong, cô ấy cũng chỉ cho tôi từng **star**, từng **cluster** sao, và dải **galaxy** mờ như sữa. Cô ấy bảo **earth** chỉ là một hạt bụi, **moon** thì nhỏ hơn nữa, còn **planet** nào cũng có câu chuyện riêng.
+
+Tháng trước có nguyệt thực, một hiện tượng **lunar** hiếm, kèm mưa sao băng **stellar** rất đẹp. Cô ấy xem bản đồ để biết **direction**, rủ tôi lên **observatory** trên núi. Ở đó trưng bày mô hình **spacecraft**, ai cũng mơ được bay vào **space** và **travel** giữa các vì sao.
+
+Hai đứa bàn về **life** và **death** của các ngôi sao, về hành tinh nào **liveable**, có **alien** hay không. Cô ấy **amaze** tôi bằng một sự thật **mind-blowing**: ngôi sao ta thấy **shine** đêm nay có khi đã **explode** từ lâu. Chúng ta làm từ **dust** của các vì sao, mỗi **object** trên trời đều là họ hàng xa. Tôi nghe say mê, quên cả gió núi lạnh đến mức muốn **freeze**.

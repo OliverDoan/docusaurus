@@ -34,6 +34,14 @@ Hai người cùng theo một chế độ ăn lành mạnh: bớt đường, n�
 | 23 | **breathe** *(v)* | /briːð/ | hít thở | **Breathe** deeply and relax. |
 | 24 | **tiring** *(adj)* | /ˈtaɪərɪŋ/ | gây mệt mỏi | Cooking every day can be **tiring**. |
 
+## Chuyện chêm
+
+Sau Tết, hai đứa quyết định **follow** một chế độ ăn lành mạnh và cố **stay** với nó đến cùng. Đó là một **diet** khá **strict**: tạm biệt mấy món **crappy** ngoài đường. Bạn gái tôi bảo cách này rất **useful**, giảm cân **efficient** hơn hẳn chạy bộ, còn **benefit** lớn nhất là ăn ít **sugar** nên da đẹp, làm chậm **ageing**.
+
+Hai đứa tự đi chợ chọn từng **ingredient**, cân đúng **amount** rau thịt cho mỗi bữa. Bữa nào cũng **home-cooked**, và tôi phải hứa không **snack** sau chín giờ tối. Bạn gái tôi **allergic** với **peanut**, nên món nào có đậu phộng đều được thay bằng **pea** luộc.
+
+Rau ăn **leaf** được rửa thật kỹ, **peel** cam thì đem phơi làm trà. Cô ấy chỉ mua rau từ **crop** sạch ở chợ quê, mỗi ngày ăn đủ **variety** màu sắc. Tôi học cách **mix** salad, sáng nào cũng tập **breathe** sâu năm phút. Tuần đầu khá **tiring**, nhưng giờ hai đứa đều thấy nhẹ cả người.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

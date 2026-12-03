@@ -34,6 +34,14 @@ Giáo sư cảnh báo cả lớp phải hoàn thành bài thuyết trình trư�
 | 23 | **advanced** *(adj)* | /ədˈvɑːnst/ | nâng cao | This is an **advanced** English course. |
 | 24 | **further** *(adj)* | /ˈfɜːðə(r)/ | thêm, xa hơn | Contact us for **further** information. |
 
+## Chuyện chêm
+
+Năm cuối cấp, tôi nộp **application** vào một **university** lớn, mơ có tấm **degree** ngành văn. Lớp tôi có một **professor** nghiêm khắc và một **instructor** trẻ rất nhiệt tình. Họ **provide** đủ tài liệu, mỗi **lecture** dài hai tiếng, mỗi **session** thảo luận đều có một **presentation** nhóm.
+
+Giáo sư dặn: muốn có **qualification** tốt thì phải **achieve** đủ điểm chuyên cần, ai lười sẽ **fail**. Ông **warn** cả lớp rằng **term** này **exam** rất khó, **score** dưới năm là học lại.
+
+**Stress** đến mức tôi mất ngủ, may có bạn gái tôi bên cạnh. Cô ấy giúp tôi **focused**, **plan** thời gian biểu và **complete** bài thuyết trình đúng hạn. **Major** của tôi là văn học, bài cuối kỳ về **poetry** thời Đường. Tôi qua được lớp **advanced** với điểm cao, và quyết định học **further** lên thạc sĩ.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |

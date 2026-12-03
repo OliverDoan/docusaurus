@@ -34,6 +34,14 @@ Hai bạn trẻ về một ngôi làng yên tĩnh trong thung lũng, thong thả
 | 23 | **protect** *(v)* | /prəˈtekt/ | bảo vệ | Local people work hard to **protect** the forest. |
 | 24 | **satisfied** *(adj)* | /ˈsætɪsfaɪd/ | hài lòng | They went home tired but **satisfied**. |
 
+## Chuyện chêm
+
+Kỳ nghỉ này, hai đứa về một **part** hẻo lánh phía Bắc, nơi có **range** núi cao bao quanh những ngọn **hill** thấp. Ngôi làng nằm gọn trong **valley**, đường xuống khá **steep** nhưng làng thì **quiet** lạ thường. Chúng tôi đi bộ **leisurely**, **explore** từng ngõ nhỏ.
+
+Một bà **neighbour** của homestay vui vẻ cho **permission** vào thăm nhà sàn. Bà kể về **custom** cưới hỏi, chỉ cho xem **architecture** mái lá và những món **handicraft** đan tay. Người ở đây **grow** lúa nước, cày bừa vẫn nhờ con **buffalo**, cả làng **rely** vào mùa vụ.
+
+Hôm sau hai đứa vào **rainforest** sau núi. **Bug** nhiều đến mức tôi **hardly** dám mở miệng. Đường mòn trơn trượt khá **dangerous**, nhưng bạn gái tôi **brave** hơn tôi nhiều, cứ thế đi trước. **Nature** ở đây còn nguyên sơ vì dân làng ai cũng có ý thức **protect** rừng. Về đến homestay, cả hai đều **satisfied**.
+
 ## Nhóm từ liên quan
 
 | Nhóm từ | Liên hệ | Mẹo nhớ |
