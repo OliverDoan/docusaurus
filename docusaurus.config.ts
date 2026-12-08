@@ -3,6 +3,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import crypto from 'crypto';
 import dotenv from 'dotenv';
+import flattenSingleDocCategories from './plugins/flatten-single-doc-categories';
 
 // Load .env.local for local development
 dotenv.config({ path: '.env.local' });
@@ -61,6 +62,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
+          sidebarItemsGenerator: flattenSingleDocCategories,
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
